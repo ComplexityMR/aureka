@@ -1,10 +1,51 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AU Navigator AI</title><link rel="stylesheet" href="/style.css">
-<header><strong>AU Navigator AI</strong> &nbsp; / &nbsp; Independent AUReka prototype</header>
-<main><b>DISCOVERY &nbsp; / &nbsp; ARTICLE SEARCH</b>
-<h1>Explore savings accounts</h1>
-<p>Search a small selection of AU Bank articles. General information only. Never enter personal or banking details.</p>
-<form><input aria-label="Search articles" required maxlength="250" placeholder="Try savings account"><button>Search</button></form>
-<section aria-live="polite"></section>
-<a href="https://www.au.bank.in/" rel="noreferrer">Visit AU Bank for official help ↗</a>
-</main><script src="/app.js"></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>AU Navigator AI</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong>AU Navigator AI</strong><span>Independent AUReka prototype</span>
+  </header>
+  <main>
+    <div class="bar">
+      <label
+        >Language
+        <select id="lang">
+          <option>English</option>
+          <option>हिन्दी</option>
+          <option>Hinglish</option>
+        </select></label
+      ><button id="clear">Clear chat</button>
+    </div>
+    <h1>What would you like to know?</h1>
+    <p id="intro">
+      Explore a selection of AU Bank pages. General information only. Never
+      share private details.
+    </p>
+    <div id="history" aria-live="polite"></div>
+    <form>
+      <label for="q" id="label">Ask a question</label>
+      <div class="line">
+        <input
+          id="q"
+          autocomplete="off"
+          required
+          maxlength="250"
+          placeholder="Try savings account"
+        /><button id="mic" type="button">Voice</button
+        ><button class="primary">Ask ↑</button>
+      </div>
+    </form>
+    <p role="status" id="status"></p>
+    <div id="suggest"></div>
+    <footer>
+      <a href="https://www.au.bank.in/" target="_blank" rel="noreferrer"
+        >Official AU Bank website ↗</a
+      ><span>Source excerpts in English</span>
+    </footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>

@@ -1,0 +1,21 @@
+# Architecture and release review
+## Local data flow
+Sitemap roots from robots → bounded worker → Cheerio text selection → SHA-256 versions → SQLite snapshot pointer → topic and optional vector ranking → independent literal check → text-only UI. Node owns the API and starts a separate refresh process. The single-writer job constraint prevents concurrent refresh publication. The lab supplies its own evidence directly to the gate. It never writes to the index.
+
+## Threat model
+Unauthenticated visitors can inject text, impersonate instructions or flood requests. The service binds loopback, checks host and origin, caps bodies, uses a global budget, returns plain excerpts and exposes no execution tools. Session context is a caller-provided topic. No raw request logging. Browser history is in memory. Public text and model vectors remain on disk. Private inputs, raw data and tokens are ignored by Git. Malicious pages can still contain misleading text. Pattern filters are incomplete, the local token has no role separation, and the global budget can starve other users. No TLS or production exposure. Never submit credentials. Consent for speech is separate from application use.
+
+## Evaluation
+cases.tsv contains pipe-delimited expected route and EN, Hindi, mixed variants. The greater-than sign separates turns. Groups are 8 discovery, 6 comparison or eligibility, 6 ambiguous or follow-up, 5 secure or unsupported and 5 adversarial. evaluate.mjs scores final-turn status and checks literal citation membership against indexed passages. Corpus hashes identify the local run. Base is the parent checkout when working changes are present. Do not equate literal matches with support. initial.json preserves six Hindi failures. lexical.json is a development rerun after fixes. These cases are exposed to developers. No held-out claim accuracy, independent human scores or recall estimates. Load is one warm local burst per size after the text cases, one request per user. Zero paid inference charges locally. Electricity per request would be measured average watts divided by throughput and 3,600,000 times local price per kWh, excluding hardware and idle costs. Power has not been measured.
+
+Reviewer worksheet columns per case and blinded output should include reviewer, case, language, snapshot, required fact, qualifiers, evidence ID, supported, missing, correctly routed, task success and effort. Two reviewers should independently freeze required facts from source pages before scoring. Divide correct required facts by required facts, unsupported claims by emitted claims, supporting citations by citations, and relevant retrieved IDs in top five by gold IDs. Empty denominator means unavailable. Record disagreement separately. Collect four consented clips per language and annotate reference, transcript, word errors and intent. Do not commit raw voice.
+
+## Finale proposal only
+Separate development, evaluation and production. Mumbai HTTPS gateway → horizontally scalable API → private PostgreSQL with pgvector and snapshot keyed cache. Scheduler → queue → restricted worker with retry limits and dead letters. Use approved on-demand inference, SSO with MFA, temporary least privilege roles, private storage and managed secrets. Alarm on latency, failed refresh, stale pages and spend. Short log retention, multi-zone database and tested encrypted backup restoration. Tag resources, check spending twice daily against the team USD 100 cap, stop experiments well before USD 90, remove stacks and storage after use. No cloud deployment or spend.
+
+## Demonstration and review
+1. Open /demo, ask Bachat khata, then AU Royale PAN and Documents? Inspect the checked timestamp and official page.
+2. Show editable voice only with explicit consent on a supported device. Type instead when unavailable.
+3. In /lab introduce and resolve a synthetic fee conflict. Explain why identical scope matters and why this does not establish semantic support.
+4. Ask for an unknown fee and a balance. Show official help. Inspect /admin coverage and previous fresh snapshots privately.
+5. Explain the 90 development routes and unmeasured quality gaps. Record a clean rehearsal without tokens. Review the draft deck, history and licences, approve visibility, verify public access, then submit manually through HackerEarth. No submission or merge has occurred.

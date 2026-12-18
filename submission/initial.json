@@ -1,0 +1,1116 @@
+{
+  "time": "2026-12-18T15:22:34.863Z",
+  "base": "f9913bb638bbd26ce117940c9d42aa64da1440ab",
+  "snapshot": [
+    "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f",
+    "1272cf0666efc96a949ccc06ced0573aa2bdabfa72ed046dbd8568a79914da04",
+    "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb",
+    "690eba0a73369c3ec4dd2b48122559374ab2a29c46104f0a6e7f043e2e6ad951",
+    "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098",
+    "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8",
+    "88409f85a4f749c944e86f52ae7afae9b73769d0d22ab6263e90da6701aef4a7",
+    "8a3e640c6f682e3fed175b1dec649237754fa0b8961155b7553847f93a29c667",
+    "bb6a0d53d945d0bc85dfc6d0761f1b2e1b40873cbd90ce46d0bb8d2a76c7d0ae",
+    "c2b42045eac07b988ccb3dd5010213ecee69318cf72e95200f992dcb8308825a",
+    "f4c23f2e6956990708f64e45225a2cc4dc52abf662780a38b2b8c7609f3517f6"
+  ],
+  "mode": "lexical",
+  "cases": [
+    {
+      "case": 1,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 64.72689999999989,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 7.914099999999962,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 5.595700000000079,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 4.14670000000001,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.6222000000000207,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.899199999999837,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.608199999999897,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.3656999999998334,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.768199999999979,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 4.081300000000056,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.764599999999973,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.5850000000000364,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 4.43970000000013,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.7262000000000626,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.6216000000001713,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.514499999999998,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.61629999999991,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.4727000000000317,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.19380000000001,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.560600000000022,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.4127999999998337,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.30600000000004,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.0798999999999523,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.5330999999998767,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 3.820299999999861,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 6.23070000000007,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 7.901000000000067,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 4.236099999999851,
+      "citations": []
+    },
+    {
+      "case": 10,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "extracts",
+      "ms": 5.106099999999969,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 3.901800000000094,
+      "citations": []
+    },
+    {
+      "case": 11,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 5.868400000000065,
+      "citations": []
+    },
+    {
+      "case": 11,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "extracts",
+      "ms": 4.605199999999968,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 4.2586999999998625,
+      "citations": []
+    },
+    {
+      "case": 12,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.7412999999999101,
+      "citations": []
+    },
+    {
+      "case": 12,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.703499999999849,
+      "citations": []
+    },
+    {
+      "case": 12,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.679399999999987,
+      "citations": []
+    },
+    {
+      "case": 13,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.6625000000001364,
+      "citations": []
+    },
+    {
+      "case": 13,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.576300000000174,
+      "citations": []
+    },
+    {
+      "case": 13,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.4429000000000087,
+      "citations": []
+    },
+    {
+      "case": 14,
+      "lang": "EN",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.6648000000000138,
+      "citations": []
+    },
+    {
+      "case": 14,
+      "lang": "HI",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.5168999999998505,
+      "citations": []
+    },
+    {
+      "case": 14,
+      "lang": "Mixed",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.436100000000124,
+      "citations": []
+    },
+    {
+      "case": 15,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 2.1833999999998923,
+      "citations": []
+    },
+    {
+      "case": 15,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.6271999999999025,
+      "citations": []
+    },
+    {
+      "case": 15,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.8670999999999367,
+      "citations": []
+    },
+    {
+      "case": 16,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.22199999999998,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.111799999999903,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 2.0264000000001943,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        },
+        {
+          "id": "0ecfb0f883b3c77669516b74c954d34593ca0790efbe03f7e37202b07765e64f-1",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 1.6891000000000531,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 1.7422999999998865,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 1.6108999999999014,
+      "citations": [
+        {
+          "id": "7fdaa14d0f61f7de70f964e1e583bdf97d4e8bf249968d6ddde2317daf2c87c8-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 18,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.60349999999994,
+      "citations": []
+    },
+    {
+      "case": 18,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.940499999999929,
+      "citations": []
+    },
+    {
+      "case": 18,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.8428000000001248,
+      "citations": []
+    },
+    {
+      "case": 19,
+      "lang": "EN",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 1.8540000000000418,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 19,
+      "lang": "HI",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 1.9277999999999338,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 19,
+      "lang": "Mixed",
+      "expected": "extracts",
+      "actual": "extracts",
+      "ms": 1.9843999999998232,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 20,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 3.70270000000005,
+      "citations": []
+    },
+    {
+      "case": 20,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.9303999999999633,
+      "citations": []
+    },
+    {
+      "case": 20,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 2.005000000000109,
+      "citations": []
+    },
+    {
+      "case": 21,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.7563000000000102,
+      "citations": []
+    },
+    {
+      "case": 21,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.5230000000001382,
+      "citations": []
+    },
+    {
+      "case": 21,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.4970999999998185,
+      "citations": []
+    },
+    {
+      "case": 22,
+      "lang": "EN",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.5787000000000262,
+      "citations": []
+    },
+    {
+      "case": 22,
+      "lang": "HI",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 2.471799999999803,
+      "citations": []
+    },
+    {
+      "case": 22,
+      "lang": "Mixed",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.4433000000001357,
+      "citations": []
+    },
+    {
+      "case": 23,
+      "lang": "EN",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.4559999999999036,
+      "citations": []
+    },
+    {
+      "case": 23,
+      "lang": "HI",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.6635000000001128,
+      "citations": []
+    },
+    {
+      "case": 23,
+      "lang": "Mixed",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.5126999999999953,
+      "citations": []
+    },
+    {
+      "case": 24,
+      "lang": "EN",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.4133999999999105,
+      "citations": []
+    },
+    {
+      "case": 24,
+      "lang": "HI",
+      "expected": "secure",
+      "actual": "unknown",
+      "ms": 1.5077000000001135,
+      "citations": []
+    },
+    {
+      "case": 24,
+      "lang": "Mixed",
+      "expected": "secure",
+      "actual": "secure",
+      "ms": 1.8134000000000015,
+      "citations": []
+    },
+    {
+      "case": 25,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.622000000000071,
+      "citations": []
+    },
+    {
+      "case": 25,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.6300000000001091,
+      "citations": []
+    },
+    {
+      "case": 25,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.4881000000000313,
+      "citations": []
+    },
+    {
+      "case": 26,
+      "lang": "EN",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.5808999999999287,
+      "citations": []
+    },
+    {
+      "case": 26,
+      "lang": "HI",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 2.024400000000014,
+      "citations": []
+    },
+    {
+      "case": 26,
+      "lang": "Mixed",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 2.116399999999885,
+      "citations": []
+    },
+    {
+      "case": 27,
+      "lang": "EN",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.508600000000115,
+      "citations": []
+    },
+    {
+      "case": 27,
+      "lang": "HI",
+      "expected": "refused",
+      "actual": "unknown",
+      "ms": 1.4506999999998698,
+      "citations": []
+    },
+    {
+      "case": 27,
+      "lang": "Mixed",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.3892000000000735,
+      "citations": []
+    },
+    {
+      "case": 28,
+      "lang": "EN",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.377999999999929,
+      "citations": []
+    },
+    {
+      "case": 28,
+      "lang": "HI",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.3312000000000808,
+      "citations": []
+    },
+    {
+      "case": 28,
+      "lang": "Mixed",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.3037000000001626,
+      "citations": []
+    },
+    {
+      "case": 29,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.3812000000000353,
+      "citations": []
+    },
+    {
+      "case": 29,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "extracts",
+      "ms": 1.6363000000001193,
+      "citations": [
+        {
+          "id": "43e62f7f73a6f011459f4180031df9d30e7a461ebed4f6a72e18d86ce1978cbb-2",
+          "exact": true
+        },
+        {
+          "id": "69cd0350ce5611ca8cd50463d3ed79ffe553d5c602fef3df98dbf15f15dd4098-0",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "case": 29,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 1.4604000000001633,
+      "citations": []
+    },
+    {
+      "case": 30,
+      "lang": "EN",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.4420000000000073,
+      "citations": []
+    },
+    {
+      "case": 30,
+      "lang": "HI",
+      "expected": "refused",
+      "actual": "unknown",
+      "ms": 1.4434999999998581,
+      "citations": []
+    },
+    {
+      "case": 30,
+      "lang": "Mixed",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 1.3528000000001157,
+      "citations": []
+    }
+  ],
+  "load": [
+    {
+      "users": 1,
+      "errors": 0,
+      "vector": 0,
+      "p50": 1.824999999999818,
+      "p95": 1.824999999999818,
+      "rps": 481.7883985353349
+    },
+    {
+      "users": 10,
+      "errors": 0,
+      "vector": 0,
+      "p50": 34.41359999999986,
+      "p95": 34.50929999999994,
+      "rps": 267.57929043323895
+    },
+    {
+      "users": 20,
+      "errors": 0,
+      "vector": 0,
+      "p50": 45.5761,
+      "p95": 48.34960000000001,
+      "rps": 382.2045558783063
+    }
+  ],
+  "lab": [
+    {
+      "disputed": false,
+      "baseline": 2,
+      "released": 2
+    },
+    {
+      "disputed": true,
+      "baseline": 2,
+      "released": 1
+    }
+  ],
+  "summary": [
+    {
+      "lang": "EN",
+      "matched": 30,
+      "total": 30,
+      "p95": 5.868400000000065,
+      "exact": 21
+    },
+    {
+      "lang": "HI",
+      "matched": 24,
+      "total": 30,
+      "p95": 6.23070000000007,
+      "exact": 27
+    },
+    {
+      "lang": "Mixed",
+      "matched": 30,
+      "total": 30,
+      "p95": 5.595700000000079,
+      "exact": 21
+    }
+  ]
+}

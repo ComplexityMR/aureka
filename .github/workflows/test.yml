@@ -10,5 +10,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test passport.test.mjs
+      - run: npm ci --ignore-scripts
+      - run: node --test
       - run: node --check server.mjs && node --check app.js && node --check crawl.mjs
