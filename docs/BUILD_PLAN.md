@@ -1,0 +1,1 @@
+A discover and index a bounded sample. B retrieve and route. C verify individual claims. D implement customer, speech and iframe journeys. E secure operations. F benchmark and audit. G package and review.

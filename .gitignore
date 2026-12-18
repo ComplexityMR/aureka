@@ -1,0 +1,9 @@
+/_local_inputs/
+.env*
+!.env.example
+node_modules/
+data/
+*.log
+*.db*
+dist/
+test-results/

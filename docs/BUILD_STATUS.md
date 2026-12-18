@@ -1,0 +1,5 @@
+# Development checkpoint A · 18 December 2026
+Private origin initially empty. No previous remote checkpoint. Node 24.13 Windows, Ryzen 5600H, 16 GB RAM, RTX 3050 4 GB. Docker stopped, Ollama empty.
+Verified recursive index plus two maps, 1984 distinct paths after narrow filters, four article URLs indexed in ignored SQLite. Two earlier category pages yielded zero. Main sitemap includes a separate Adobe publishing host excluded from scope. No full coverage denominator. Read all four private references.
+Two synthetic passport tests and six live local API routing checks passed. Forced exit originally caused libuv assertion, resolved with graceful close in smoke.mjs. JS syntax checked. UI unreviewed.
+Next verify source relevance (salary URL had unrelated deposit content), replace paragraph regex and limited robots check with proper parsers before scaling. Add durable versions and worker. All matrix items partial or pending. No verified product facts, semantic retrieval, voice, admin, widget, benchmark, browser audit or submission package. Do not release.
