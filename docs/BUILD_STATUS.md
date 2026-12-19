@@ -1,3 +1,6 @@
+# December 20 · ingestion optimisation
+Verified starting revision a21a647. Job 5 triggered the legacy 24-hour block until at least 2026-12-20 10:39:32 UTC (16:09:32 IST). No bank traffic. Full job 4 remains paused. Schema 6 adds conditional ETag reuse only against the matching active digest, retains PDF discovery and backs off transient errors. Default 3500 ms minimum between requests, CRAWL_DELAY_MS configurable subject to robots and 1500 ms floor. Twelve ingestion tests passed. See ACCESS_REQUEST.md. Next evaluate answer quality on the fresh bounded snapshot.
+
 # December 20 · remediation checkpoint
 Feature branch feature/au-navigator-round3. Last confirmed retrieval push 2ec47d1ff5a72a5351813d7ab320fda6ab685274. Current revision via git log -1 and git ls-remote. Initial tree clean at 4176639. No new AU network requests. No deployment or submission.
 

@@ -18,7 +18,8 @@ create table if not exists runs(job integer primary key, scope text, staged inte
 create table if not exists cooldown(job integer primary key,until_ms integer,code integer);
 create table if not exists inventory(job integer,url text,eligible integer,primary key(job,url));
 create table if not exists attempts(job integer,url text,status text,primary key(job,url));
-pragma user_version=5;`);
+create table if not exists validators(url text primary key,hash text,etag text,pdfs text);
+pragma user_version=6;`);
   return db;
 }
 export function rows(

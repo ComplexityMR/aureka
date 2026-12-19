@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { gunzipSync } from "node:zlib";
@@ -66,6 +67,8 @@ export async function crawl(
   const full = run.scope === "full";
   db.prepare("update runs set paused=0 where job=?").run(id);
   let remaining = Number(env.CRAWL_BATCH || Infinity);
+  const minDelay = Number(env.CRAWL_DELAY_MS || 3500);
+  let pressure = 1;
   let rules,
     stop = false;
   if (!transport) process.once("SIGINT", () => (stop = true));
@@ -75,10 +78,24 @@ export async function crawl(
     if (hops > 4 || (rules && !permitted(url))) throw Error("scope");
     if (!transport)
       await pause(
-        Math.max(1500, 1000 * (rules?.getCrawlDelay(agent) || 0)) * 2 ** retry,
+        Math.max(
+          1500,
+          Number.isFinite(minDelay) ? minDelay : 3500,
+          1000 * (rules?.getCrawlDelay(agent) || 0),
+        ) *
+          pressure *
+          2 ** retry,
       );
+    const cached =
+      rules &&
+      db
+        .prepare(
+          "select v.*,t.title,d.passages from validators v join snapshot s on v.url=s.url and v.hash=s.hash join active a on a.job=s.job join versions d on d.hash=s.hash left join titles t on t.url=s.url and t.job=s.job where v.url=?",
+        )
+        .get(url);
+    const headers = cached ? ["-H", "If-None-Match: " + cached.etag] : [];
     const output = transport
-      ? await transport(url)
+      ? await transport(url, headers)
       : execFileSync(
           "curl.exe",
           [
@@ -90,13 +107,14 @@ export async function crawl(
             "5000000",
             "-A",
             agent,
+            ...headers,
             "-w",
             curlMetadata,
             url,
           ],
           { maxBuffer: 5100000, timeout: 22000 },
         );
-    const { status, body, to, retryAfter } = parseResponse(output);
+    const { status, body, to, retryAfter, etag } = parseResponse(output);
     recordBlock(db, id, status, retryAfter);
     if (rules)
       db.prepare("insert or replace into attempts values(?,?,?)").run(
@@ -106,10 +124,27 @@ export async function crawl(
       );
     db.prepare("update runs set heartbeat=? where job=?").run(Date.now(), id);
     if (to && rules && /^30[12378]$/.test(status)) return get(to, hops + 1);
-    if (["502", "504"].includes(status) && retry < 2)
+    if (["502", "504"].includes(status) && retry < 2) {
+      pressure = Math.min(4, pressure * 1.5);
       return get(url, hops, retry + 1);
+    }
+    pressure = Math.max(1, pressure * 0.95);
+    if (
+      status === "304" &&
+      cached &&
+      createHash("sha256").update(cached.passages).digest("hex") === cached.hash
+    )
+      return {
+        url,
+        reused: {
+          target: url,
+          title: cached.title,
+          passages: JSON.parse(cached.passages),
+          pdfs: JSON.parse(cached.pdfs),
+        },
+      };
     if (status !== "200") throw Error(status);
-    return { body, url };
+    return { body, url, etag };
   }
   try {
     const robot = host + "/robots.txt";
@@ -176,8 +211,8 @@ export async function crawl(
           )
         )
           throw Error("excluded");
-        const { body, url } = await get(link);
-        const page = parseContent(body, url);
+        const { body, url, reused, etag } = await get(link);
+        const page = reused || parseContent(body, url);
         if (page.target.replace(/\/$/, "") !== url.replace(/\/$/, ""))
           throw Error("canonical");
         if (!permitted(page.target)) throw Error("canonical");
@@ -191,6 +226,13 @@ export async function crawl(
           ),
         );
         state = savePage(db, id, page);
+        if (!reused) {
+          db.prepare("delete from validators where url=?").run(url);
+          if (etag && page.target === url)
+            db.prepare(
+              "insert into validators select url,hash,?,? from snapshot where job=? and url=?",
+            ).run(etag, JSON.stringify(page.pdfs), id, url);
+        }
       } catch (e) {
         state = ["excluded", "canonical"].includes(e.message)
           ? e.message
@@ -205,7 +247,7 @@ export async function crawl(
         id,
         link,
       );
-      console.log(id, state, link);
+      console.log(id, state);
       if (["403", "429", "503"].includes(state)) throw Error("blocked");
     }
     const count = db

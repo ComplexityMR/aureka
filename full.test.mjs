@@ -74,3 +74,32 @@ test("full nested scope, robot exclusions, pause, redirect, duplicate, searchabl
   );
   db.close();
 });
+test("conditional recheck accepts only a matching stored validator and reuses the active digest", async () => {
+  const db = open(":memory:");
+  const env = { CRAWL_SCOPE: "full" };
+  let calls = 0;
+  const transport = (url, headers) => {
+    if (url.endsWith("robots.txt"))
+      return Buffer.from(
+        "User-agent: *\nAllow: /\nSitemap: " + host + "/s.xml\n200\n\n",
+      );
+    if (url.endsWith(".xml"))
+      return Buffer.from(
+        "<urlset><url><loc>" + host + "/example</loc></url></urlset>\n200\n\n",
+      );
+    if (++calls === 1)
+      return Buffer.from(
+        '<main><p>Example storage service accepts sealed containers on weekdays.</p></main>\n200\n\n\t"one"',
+      );
+    assert.deepEqual(headers, ["-H", 'If-None-Match: "one"']);
+    return Buffer.from("\n304\n\n");
+  };
+  await crawl(db, transport, env, false);
+  const old = validatedRows(db)[0];
+  await crawl(db, transport, env, false);
+  assert.equal(calls, 2);
+  const fresh = validatedRows(db)[0];
+  assert.equal(fresh.hash, old.hash);
+  assert.notEqual(fresh.job, old.job);
+  db.close();
+});

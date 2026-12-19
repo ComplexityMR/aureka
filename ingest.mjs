@@ -69,12 +69,12 @@ export function enqueue(db, id, links) {
 export function next(db, id) {
   return db
     .prepare(
-      "select url from outcomes where job=? and state='pending' order by case when url like '%product-disclosure%.pdf' or url like '%grievance%/English.pdf' or url like '%classification-norms.pdf' then 0 else 1 end,rowid limit 1",
+      "select url from outcomes where job=? and state='pending' order by case when url like '%product-disclosure%.pdf' or url like '%grievance%/English.pdf' or url like '%classification-norms.pdf' then 0 when url like '%schedule%charge%' or url like '%/personal-banking/%' or url like '%/business-banking/%' or url like '%/support%' or url like '%faq%' or url like '%/loans/%' or url like '%/cards/%' then 1 else 2 end,rowid limit 1",
     )
     .get(id)?.url;
 }
 export const curlMetadata =
-  "\n%{http_code}\n%{redirect_url}\n%header{retry-after}";
+  "\n%{http_code}\n%{redirect_url}\n%header{retry-after}\t%header{etag}";
 export function parseResponse(output) {
   const tail = output.lastIndexOf(10),
     end = output.lastIndexOf(10, tail - 1),
@@ -85,16 +85,18 @@ export function parseResponse(output) {
     .toString()
     .trim();
   if (!/^\d{3}$/.test(status)) throw Error("invalid status");
+  const [retryAfter, tag] = output
+    .subarray(tail + 1)
+    .toString()
+    .split("\t");
   return {
+    ...(tag && /^(W\/)?"[\w.:+-]{1,128}"$/.test(tag) ? { etag: tag } : {}),
     status,
     body: output.subarray(0, start),
     to: output
       .subarray(end + 1, tail)
       .toString()
       .trim(),
-    retryAfter: output
-      .subarray(tail + 1)
-      .toString()
-      .trim(),
+    retryAfter: retryAfter.trim(),
   };
 }
