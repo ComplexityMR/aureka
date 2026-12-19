@@ -20,3 +20,6 @@ All rows remain partial unless a specific test result is given. See REVIEW for s
 |Grounding and conversation|verify-live.mjs checks four service summaries across three locales, mutated and stale evidence, scope and follow-ups. browser.mjs checks multipart eligibility, fees and documents.|13 sources. Human scoring pending.|
 |Voice and embedding widget|voice-check.mjs verifies browser capability, synthetic input, edits, permission errors, late events and zero automatic sends. browser.mjs verifies Escape and focus.|No recorded speech tests.|
 |Walkthrough|record.mjs saves a silent local Chrome run after checking responses and first-frame decoding. deck.mjs uses services.png and benchmark JSON.|Independent usability review pending.|
+
+## December 20 update
+REMEDIATION_AUDIT supersedes earlier gate status. Slides 3–6 map to retrieval.mjs, index-pg.mjs, inference.mjs, dynamic.mjs and support.mjs with retrieval.test, dynamic.test and browser-ai. Slide 7 maps to full.test, store and crawl. Slides 8–9 map to browser, voice-check, voice-score and security.test. Slides 10–12 map to challenge, metrics, review-v1 and load-ai with documented gaps in EVALUATION.md.

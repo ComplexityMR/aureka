@@ -18,7 +18,7 @@ async function update(action) {
     }
     const data = await r.json();
     out.textContent = data.blocked
-      ? "Crawl paused after a site restriction. No retry for 24 hours."
+      ? "Crawl paused after a site restriction. Retry blocked for at least 24 hours."
       : "";
     const current = data.jobs.find((j) => j.id === data.active);
     const summary = document.createElement("article");
@@ -61,6 +61,26 @@ async function update(action) {
         " · " +
         new Date(job.started).toLocaleString() +
         " ";
+      const c = job.coverage;
+      const metrics = document.createElement("p");
+      metrics.textContent = [
+        ["Sitemap", c.discovered],
+        ["Eligible", c.eligible],
+        ["Queued", c.queued],
+        ["Fetched", c.fetched],
+        ["Extracted", c.extracted],
+        ["Indexed", c.documents],
+        ["Chunks", c.chunks],
+        ["Duplicates", c.duplicates],
+        ["Canonical mismatch", c.canonical],
+        ["Failed or empty", c.failed],
+        ["Pending", c.pending],
+        ["Stale", c.stale],
+      ]
+        .filter(([, v]) => v != null)
+        .map(([k, v]) => k + " " + v)
+        .join(" · ");
+      row.append(metrics);
       if (job.id === data.active) row.append("Active");
       else if (job.state === "ready") {
         const button = document.createElement("button");

@@ -16,7 +16,9 @@ create table if not exists titles(job integer,url text,title text,primary key(jo
 create index if not exists queue on outcomes(job,state);
 create table if not exists runs(job integer primary key, scope text, staged integer, paused integer default 0, heartbeat integer);
 create table if not exists cooldown(job integer primary key,until_ms integer,code integer);
-pragma user_version=4;`);
+create table if not exists inventory(job integer,url text,eligible integer,primary key(job,url));
+create table if not exists attempts(job integer,url text,status text,primary key(job,url));
+pragma user_version=5;`);
   return db;
 }
 export function rows(
@@ -43,14 +45,67 @@ export function activate(db, id) {
     .run(id, Date.now() - 86400000);
   if (!result.changes) throw Error("invalid snapshot");
 }
+export function refreshState(db, now = Date.now()) {
+  const last = db
+    .prepare("select min(checked) t from snapshot join active using(job)")
+    .get().t;
+  const recent = db
+    .prepare(
+      "select max(coalesce(finished,started)) t from jobs where state!='ready'",
+    )
+    .get().t;
+  const running = db
+    .prepare(
+      "select 1 from jobs join runs on jobs.id=runs.job where state='running' and heartbeat>?",
+    )
+    .get(now - 600000);
+  return {
+    last,
+    overdue: !last || now - last >= 86400000,
+    due:
+      !running &&
+      (!recent || now - recent >= 3600000) &&
+      (!last || now - last >= 22 * 3600000) &&
+      !blocked(db),
+  };
+}
+export function coverage(db, id) {
+  const inventory = db
+    .prepare(
+      "select count(*) n,sum(eligible) eligible from inventory where job=?",
+    )
+    .get(id);
+  const outcomes = db
+    .prepare(
+      "select count(*) queued,sum(state='pending') pending,sum(state='duplicate') duplicates,sum(state='canonical') canonical,sum(state in ('new','unchanged','duplicate')) extracted,sum(state not in ('new','unchanged','duplicate','pending','excluded') and state not like 'from job %') failed from outcomes where job=?",
+    )
+    .get(id);
+  const indexed = db
+    .prepare(
+      "select count(*) documents,sum(json_array_length(passages)) chunks,sum(checked<=?) stale from snapshot join versions using(hash) where job=?",
+    )
+    .get(Date.now() - 86400000, id);
+  const fetched = db
+    .prepare("select sum(status='200') n from attempts where job=?")
+    .get(id).n;
+  return {
+    ...outcomes,
+    ...indexed,
+    fetched,
+    discovered: inventory.n || null,
+    eligible: inventory.eligible,
+  };
+}
 export function report(db) {
   return {
+    schedule: refreshState(db),
     facts: inspectFacts(rows(db)),
     jobs: db
       .prepare(
         "select jobs.*,runs.scope,runs.staged from jobs left join runs on jobs.id=runs.job order by id desc limit 20",
       )
-      .all(),
+      .all()
+      .map((job) => ({ ...job, coverage: coverage(db, job.id) })),
     active: db.prepare("select job from active").get()?.job,
     sources: rows(db).map(({ passages, ...s }) => ({
       ...s,

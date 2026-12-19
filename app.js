@@ -251,13 +251,18 @@ form.onsubmit = async (event) => {
     recognizer.stop();
     return;
   }
-  const question = q.value.trim();
+  const question = q.value
+    .normalize("NFKC")
+    .replace(/\p{Cf}/gu, "")
+    .trim();
   if (!question) {
     q.focus();
     return;
   }
   if (
-    /otp|pin\b|cvv|password|पासवर्ड|ओटीपी|@|(?:\p{N}[\s.-]*){5}/iu.test(question)
+    /otp|pin\b|cvv|password|passcode|one.time code|पासवर्ड|ओटीपी|@|(?:\p{N}[\s.-]*){5}/iu.test(
+      question,
+    )
   ) {
     form.reset();
     status.textContent = "Please leave out private information.";
@@ -285,7 +290,7 @@ form.onsubmit = async (event) => {
   const send = form.querySelector(".primary");
   send.textContent = tr("Cancel", "रोकें", "Rokein");
   status.textContent = tr(
-    "Checking sources…",
+    "Checking sources… Local AI can take a minute.",
     "स्रोत जाँच रहे हैं…",
     "Sources check kar rahe hain…",
   );
@@ -298,7 +303,7 @@ form.onsubmit = async (event) => {
         context,
         locale,
       }),
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]),
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(125000)]),
     });
     if (!response.ok) throw Error();
     const answer = await response.json();
@@ -321,6 +326,16 @@ form.onsubmit = async (event) => {
       answer.status === "secure" ? "Secure request" : question,
       box,
     );
+    if (answer.degraded)
+      node(
+        "p",
+        tr(
+          "Local AI is busy or unavailable. Try again shortly.",
+          "स्थानीय एआई उपलब्ध नहीं है। थोड़ी देर बाद कोशिश करें।",
+          "Local AI abhi unavailable hai. Thodi der baad try karein.",
+        ),
+        box,
+      );
     if (!answer.messages?.length && answer.status !== "extracts")
       node(
         "p",
@@ -380,6 +395,16 @@ form.onsubmit = async (event) => {
             : tr("Fixed deposit", "सावधि जमा", "Fixed deposit"),
           box,
         );
+      if (row.kind === "generated")
+        node(
+          "small",
+          tr(
+            "AI summary · evidence checked",
+            "एआई सारांश · स्रोत जाँचा गया",
+            "AI summary · source checked",
+          ),
+          box,
+        );
       node("p", row.answer || row.text, box);
       const details = node("details", "", box);
       node(
@@ -425,7 +450,30 @@ form.onsubmit = async (event) => {
       node("h2", message.heading, note);
       node("p", message.body, note);
     }
-    if (answer.messages?.length || answer.status === "secure") {
+    for (const source of answer.links || []) {
+      const link = node("a", source.title + " ↗", box);
+      link.href = source.scope;
+      link.rel = "noreferrer";
+      link.target = "_blank";
+      link.className = "sourceLink";
+      if (source.excerpt) {
+        const excerpt = node("details", "", box);
+        node(
+          "summary",
+          tr(
+            "Original English excerpt",
+            "मूल अंग्रेज़ी अंश",
+            "Original English excerpt",
+          ),
+          excerpt,
+        );
+        node("p", source.excerpt, excerpt).lang = "en";
+      }
+    }
+    if (
+      answer.messages?.length ||
+      ["unknown", "secure"].includes(answer.status)
+    ) {
       const a = node(
         "a",
         tr(

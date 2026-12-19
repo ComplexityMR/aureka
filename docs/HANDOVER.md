@@ -1,3 +1,8 @@
+## December 20 · start here
+Read BUILD_STATUS and REMEDIATION_AUDIT. Docker container au-navigator-pg17 and both Ollama models installed. Keep the database and data/postgres.env private. Use README AI mode. No active Node server required for tests. Model-heavy checks run sequentially. Original paired trace is data/paired-1797714012766.jsonl. The newer trace belongs to the recheck and requires fresh labels. Never overwrite historical grades with new drafts.
+
+After bank restrictions clear, use a small staged full-scope batch with CRAWL_SCOPE=full, STAGE_ONLY=on, CRAWL_BATCH=5 and node crawl.mjs --resume for paused job 4. Inspect the latest paused ID first. Do not auto-activate stale or incomplete versions. Recheck timestamps and index after admin activation with node index-pg.mjs. PG_INDEX=on mirrors newly auto-activated versions. Schema 5 creates inventory and attempts tables without inventing old fetch history. Long-running worker, real speech and held-out judgments remain unverified.
+
 ## Phase 3 checkpoint
 Use Node 24 and Chrome with port 3210 free. Keep AUTO_REFRESH off. Run node --test, node verify-live.mjs, node smoke.mjs, node gate-eval.mjs, node evaluate.mjs, node browser.mjs and node deck.mjs sequentially. Repeat evaluate with EMBEDDINGS=on only with cached weights. Use node record.mjs with Playwright FFmpeg for the silent recording. Scripts after unit tests depend on the fresh local selection. Never replace the dated evidence with results from an expired index.
 

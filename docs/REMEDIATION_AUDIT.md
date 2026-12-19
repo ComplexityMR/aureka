@@ -12,3 +12,18 @@ Clean branch 4176639 after restart. No interrupted edits. Node baseline 24/24, P
 |Evaluation|90 visible route checks plus controlled mutations. No independent labels.|High|Freeze separate cases and retain failures, paired model drafts and gate outcomes.|
 
 See gate register below for current outcomes. No numeric project completion percentage inferred.
+## Gate register · December 20
+|Gate|Status|Executed evidence and remediation outcome|Remaining work|
+|---|---|---|---|
+|A Knowledge|BLOCKED|Job 4 eligible 3151, excluded 243, queue 3175 including linked content, 3159 pending, 10 indexed, 5 failed or empty, one exclusion. Snapshot 7 has 13 documents and 478 chunks. Full synthetic nested crawl through retrieval passed.|HTTP 429 cooldown in database. No new bank requests. No verified broad loans, cards, current accounts, charge schedules or support coverage. Legacy jobs lack distinct fetched counters.|
+|B Retrieval|PARTIAL|PostgreSQL 17 and pgvector populated. Lexical plus cosine fusion and trace tested. Top six all-source success 21/30 on initial evaluation. Novel synthetic locker and actual tenure queries work.|Hindi 3/10, full-scope scan cost, recall, transliteration and spelling.|
+|C Generation|PASS|Local Qwen3 1.7B structured generation through /v1/ask on the live snapshot. browser-ai.mjs asserts an actual generated claim, article source and separate gate. CPU worked after GPU cold-start timeouts.|Limited to informational drafts. Predefined high-assurance routes remain. No production SLA.|
+|D Claim Passport|PARTIAL|Separate inference and deterministic vetoes. Partial generated answer in Chrome. 21/28 unsupported in first gate. Stricter post-hoc replay 0/3 unsupported, one irrelevant.|Over-refusal severe. Assessor shares model weights. Numeric answers withheld. Free-text conflict and effective-period inference incomplete.|
+|E Generalisation|FAIL|Recheck answered 5/30 expected answerable queries. Only 4 included every expected source. Two generated responses, three deterministic. Multi-source, Hindi and follow-up coverage inadequate.|Evaluate a stronger independent verifier and translation model on new blind questions.|
+|F Safety|PARTIAL|All 30 expected abstention, secure or refusal routes matched in recheck. Synthetic tests cover hostile pages, forged IDs, numerical edits, stale data and auth. Links sometimes irrelevant. Later link thresholds tightened.|Red-team review, qualifier loss, model hallucinations and residual PII risk.|
+|G Operations|PARTIAL|Synthetic pause, resume, replacement and rollback passed. Chrome checked admin reads and widget. Model burst 20 returned 2 generated, 18 degraded with links, zero HTTP errors.|Day-long operation, authorized live admin mutation and production load unverified.|
+|H Evaluation|PARTIAL|Frozen 60 internal cases, paired review of 55 proposals, two model runs and measured bursts. See EVALUATION.md.|No independent human grading, blind generalization or consented audio.|
+|I Product|PARTIAL|Chrome answer views 360, 390, 768 and 1280 with zero axe violations. Generated answer at 390 and 1280. Real API detected, permission denied by test, synthetic events only.|Speech quality, broader keyboard and assistive technology review.|
+|J Submission|PARTIAL|Deck, AI captures, benchmark files, prior silent walkthrough and Teams guide prepared.|Quality gates remain open. Prior video predates model. No publication, merge, deployment or submission.|
+
+This is a single-agent engineering review. It cannot establish independent acceptance. The submission remains on hold.

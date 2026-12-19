@@ -131,7 +131,7 @@ export function rank(rows, q, semantic = []) {
     })
     .slice(0, 6);
 }
-export async function retrieve(pages, q) {
+export async function retrieve(pages, q, lexicalOnly = false) {
   const rows = chunks(pages).filter(
     (r) =>
       fresh(r) &&
@@ -142,7 +142,7 @@ export async function retrieve(pages, q) {
       !/@|https?:/i.test(r.text),
   );
   let semantic = [];
-  if (rows.length && process.env.EMBEDDINGS !== "off")
+  if (!lexicalOnly && rows.length && process.env.EMBEDDINGS !== "off")
     try {
       const client = postgres();
       const [vector] = await embed([q], 10000);

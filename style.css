@@ -360,3 +360,9 @@ pre {
     gap: 7px;
   }
 }
+.sourceLink {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #e2dbe8;
+}

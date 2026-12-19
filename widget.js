@@ -1,13 +1,19 @@
 (async () => {
   const script = document.currentScript;
   const origin = new URL(script.src).origin;
-  if (
-    origin !== location.origin ||
-    !(await (await fetch(origin + "/v1/config")).json()).enabled
-  )
+  if (origin !== location.origin) return;
+  try {
+    const response = await fetch(origin + "/v1/config", {
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!response.ok) return;
+    const config = await response.json();
+    if (config.version !== 1 || config.enabled !== true) return;
+  } catch {
     return;
+  }
   const button = document.createElement("button");
-  const label = script.dataset.label || "Open assistant";
+  const label = script.dataset.label?.trim().slice(0, 48) || "Open assistant";
   button.textContent = label;
   button.className =
     "launcher " + (script.dataset.side === "left" ? "left" : "right");

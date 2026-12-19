@@ -70,14 +70,14 @@ function slide(title, lines, image) {
   const width = image ? 6.1 : 11.9;
   if (title.startsWith("From sitemap")) {
     const paths = [
-      ["Content", "Robots and sitemap", "HTML and PDF", "Versioned SQLite"],
+      ["Content", "Robots and sitemap", "HTML and PDF", "SQLite + pgvector"],
       [
         "Question",
         "Widget and Node API",
         "Safety and context",
-        "Evidence selection",
+        "Hybrid top six",
       ],
-      ["Answer", "Claim Passport", "Checked wording", "Citations or limits"],
+      ["Answer", "Qwen3 draft", "Claim Passport", "Citations or limits"],
     ];
     paths.forEach(([label, ...nodes], i) => {
       const y = 2.1 + 1.36 * i;
@@ -98,7 +98,7 @@ function slide(title, lines, image) {
       });
     });
     text(
-      "Optional local embeddings reorder verified candidates. Single answers skip model inference.",
+      "478 passages • 13 documents • Local Qwen3 1.7B and 0.6B embeddings • Narrow answers retain dedicated checks.",
       0.65,
       6.19,
       12,
@@ -298,6 +298,52 @@ slide(
   "admin",
 );
 const run = JSON.parse(readFileSync("submission/lexical.json"));
+slide(
+  "A question beyond the topic rules",
+  [
+    [
+      "Find the passage",
+      "Lexical ranking and multilingual vector search retrieve an article about deposit terms.",
+    ],
+    [
+      "Generate and check",
+      "The local model drafts claims. A second call checks evidence alongside rules for source scope, conditions and wording.",
+    ],
+    [
+      "Show what survived",
+      "In this run one explanation passed. The second claim contained a financial range and was withheld.",
+    ],
+  ],
+  "ai390",
+);
+slide("How much did the gate catch?", [
+  [
+    "Same 55 drafts  /  29 questions",
+    "Single-agent review marked 36 claims unsupported. The first gate still released 21 unsupported claims among 28. Matching a citation alone missed errors.",
+  ],
+  [
+    "Stricter replay  /  3 claims retained",
+    "No retained claim was graded unsupported. One was irrelevant. Only two questions kept a useful claim, down from eleven before filtering.",
+  ],
+  [
+    "Cost of verification",
+    "Initial median verification took 3.94 seconds per drafted case. The stricter replay reused those decisions. Independent bilingual review is pending.",
+  ],
+]);
+slide("Where generalisation falls short", [
+  [
+    "60 agent-authored cases  /  20 per language",
+    "On 30 answerable cases, retrieval found every required source in the first six for 21. English 9 of 10, Hindi 3 of 10, mixed 9 of 10.",
+  ],
+  [
+    "Recheck after reviewing failures",
+    "Only 5 of 30 answerable cases received direct responses. Four included every expected source. All 30 remaining routes matched, but some fallback links were unrelated.",
+  ],
+  [
+    "What needs work",
+    "Broader fresh coverage, independent multilingual entailment and better clarification. These questions became development-visible after the first run.",
+  ],
+]);
 slide("What the development tests measured", [
   [
     "90 route checks   /   30 scenarios in three languages",
@@ -327,10 +373,10 @@ slide("What the development tests measured", [
   ],
 ]);
 const hybrid = JSON.parse(readFileSync("submission/hybrid.json"));
-slide("Local multilingual reranking", [
+slide("Earlier constrained route benchmark", [
   [
     "Qwen3 Embedding 0.6B on CPU",
-    "The local ranker only reorders verified candidates. It ran on " +
+    "In this earlier run, the ranker only reorders verified candidates. It ran on " +
       hybrid.cases.filter((c) => c.mode).length +
       " final answer turns.",
   ],
@@ -345,6 +391,23 @@ slide("Local multilingual reranking", [
     "The savings query has one verified answer. All burst requests skipped vector ranking. The timings measure that single-answer path.",
   ],
 ]);
+const load = JSON.parse(readFileSync("submission/load-ai.json"));
+slide(
+  "Local model under simultaneous requests",
+  load.map((r) => [
+    r.users + " concurrent  /  p95 " + (r.p95 / 1000).toFixed(2) + " seconds",
+    r.generated +
+      " generated responses, " +
+      r.withLinks +
+      " source fallbacks, " +
+      r.errors +
+      " HTTP errors. " +
+      r.rps.toFixed(2) +
+      " responses/s including fallbacks. Node RSS " +
+      r.nodeRssMiB +
+      " MiB.",
+  ]),
+);
 slide("Integration and safety", [
   [
     "Widget",

@@ -1,12 +1,28 @@
 # AU Navigator AI
 Independent AUReka 2026 UC1 prototype by doomslord, Aditya Goel and Manthan Duggar. Public information only. Do not enter personal information. Development build with a bounded sample.
 
-## Existing local demo
+## Current local AI mode
 
-With a fresh local snapshot and installed dependencies, use the following PowerShell commands. No bank crawl or model service is needed.
+Use Node 24, Docker Desktop with Linux containers, Ollama and installed Chrome. A fresh validated SQLite snapshot is required. No customer corpus ships with Git. For this existing installation the images, packages and models are already present. On first setup run npm.cmd ci --ignore-scripts, ollama pull qwen3:1.7b and ollama pull qwen3-embedding:0.6b. Start Docker and Ollama. Build the permitted snapshot only after restrictions clear as described below.
+
+    $env:AUTO_REFRESH='off'
+    $env:EMBEDDINGS='on'
+    $env:GENERATION='on'
+    node local-db.mjs
+    node index-pg.mjs
+    node server.mjs
+
+Wait for PostgreSQL readiness after first container creation. The loopback port is 55432. Keep data/postgres.env and the named Docker volume private. Rebuild the mirror after manual activation or rollback. Missing vectors or Postgres degrade to lexical search. The API loads the current SQLite evidence and matches version-specific references from the mirror. Run node index-pg.mjs "explain tenure diversification" for an operator-only local trace. Use synthetic queries only. Traces include bank excerpts. Never publish them.
+
+The customer endpoint is http://127.0.0.1:3210/. Keep port 3210 free before running scripts that start their own server. Use node browser-ai.mjs for the local generated path and node load-ai.mjs for model bursts. The model can abstain or return different drafts. Read docs/REMEDIATION_AUDIT.md and docs/EVALUATION.md for run boundaries and failures.
+
+## Original constrained demo
+
+With a fresh local snapshot and installed dependencies, use the following PowerShell commands. No bank crawl or model service is needed for these constrained examples.
 
     $env:AUTO_REFRESH = 'off'
     $env:EMBEDDINGS = 'off'
+    $env:GENERATION = 'off'
     node verify-live.mjs
     node server.mjs
 
@@ -27,7 +43,7 @@ Node 24.13, npm, curl.exe and Chrome. Run from repository root in PowerShell.
 
 Visit http://127.0.0.1:3210/ and try AU Royale PAN, then Documents? Use /demo for the widget, /lab for a synthetic disagreement and /admin for operations. Stop with Ctrl+C. Each smoke, browser or benchmark script starts its own listener and needs port 3210 free. Browser tests use installed Chrome. First database open applies the SQLite schema automatically. Data lives under ignored data/. Live checks depend on fresh matching pages. Never publish the database.
 
-For admin testing before starting the server set $env:ADMIN_TOKEN to a unique random local secret of at least 32 characters from a password manager. Enter it only in the local administration view. No admin access by default. No .env loader. Running the server enables a sample sweep on startup when due, then checks every ten minutes for jobs older than 22 hours. AUTO_REFRESH=off disables this. Sleeping machines miss checks. Every excerpt expires after 24 hours.
+For admin testing before starting the server set $env:ADMIN_TOKEN to a unique random local secret of at least 32 characters from a password manager. Enter it only in the local administration view. No admin access by default. No .env loader. Running the server enables a sample sweep on startup when due, then checks every ten minutes for active evidence older than 22 hours subject to backoff, worker locks and cooldown. AUTO_REFRESH=off disables this. Sleeping machines miss checks. Every excerpt expires after 24 hours.
 
 ## Optional local vectors
 With Ollama running, reserve about 640 MB for Qwen3 Embedding 0.6B plus runtime memory.
@@ -38,7 +54,7 @@ With Ollama running, reserve about 640 MB for Qwen3 Embedding 0.6B plus runtime 
     node evaluate.mjs
     node server.mjs
 
-The API reranks multiple eligible topic matches with reciprocal rank fusion. Two in-flight vector calls maximum. Missing vectors, busy runtime or timeout return lexical ordering. The service combines exact quotations with constrained multilingual templates for savings, fixed deposit, digital banking unit and Aadhaar service explanations, an AU Royale document requirement and a PDF locator. There is no free-form LLM or paid API.
+The original benchmark uses GENERATION=off and optional reranking of constrained responses. The current general path retrieves up to six passages using BM25-style lexical scores, multilingual vector distance and reciprocal rank fusion. Ollama drafts structured claims. A separate assessment and deterministic checks control release. Unsupported claims may leave only related source links. Model output is not independently certified.
 
 ## Same-origin integration
 Serve the versioned script and style sheet under the same origin. The host example is demo.html.

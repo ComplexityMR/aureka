@@ -14,7 +14,7 @@ try {
   browser = await chromium.launch({ channel: "chrome" });
   const context = await browser.newContext();
   const page = await context.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(15000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const width of [1280, 360, 390, 768]) {
@@ -189,6 +189,18 @@ try {
       .locator("button.launcher")
       .evaluate((b) => document.activeElement === b),
   );
+  await page.goto(base + "/demo");
+  await page.getByRole("button", { name: "Ask Navigator" }).waitFor();
+  assert.ok(await page.locator("button.launcher.right").isVisible());
+  assert.equal(await page.locator("iframe").count(), 0);
+  await page.route(
+    "**/v1/config",
+    (r) => r.fulfill({ json: { enabled: true, version: 2 } }),
+    { times: 1 },
+  );
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  assert.equal(await page.locator("button.launcher").count(), 0);
   await checkVoice(browser, base);
   await page.goto(base + "/admin");
   await page.locator("#load").click();

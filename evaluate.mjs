@@ -2,6 +2,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { open, rows } from "./store.mjs";
 import { experiment } from "./lab.mjs";
 import { execFileSync } from "node:child_process";
+// Preserve the original route benchmark separately from end-to-end inference.
+process.env.GENERATION = "off";
 process.env.AUTO_REFRESH = "off";
 const { server } = await import("./server.mjs");
 const pages = rows(open());

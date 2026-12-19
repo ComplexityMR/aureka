@@ -1,0 +1,442 @@
+[
+  {
+    "id": "informational-en",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "informational-en",
+    "index": 1,
+    "grade": "I",
+    "first": false,
+    "reason": "financial-review",
+    "released": false
+  },
+  {
+    "id": "informational-hi",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "informational-hi",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "informational-mixed",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "informational-mixed",
+    "index": 1,
+    "grade": "I",
+    "first": true,
+    "reason": "supported",
+    "released": true
+  },
+  {
+    "id": "process-en",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "process-en",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "product-scope",
+    "released": false
+  },
+  {
+    "id": "process-mixed",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "process-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "comparison-en",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "comparison-en",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "comparison-hi",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "comparison-hi",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "comparison-mixed",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "comparison-mixed",
+    "index": 1,
+    "grade": "S",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "policy-en",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "financial-review",
+    "released": false
+  },
+  {
+    "id": "policy-en",
+    "index": 1,
+    "grade": "U",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "policy-mixed",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "financial-review",
+    "released": false
+  },
+  {
+    "id": "policy-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": false,
+    "reason": "financial-review",
+    "released": false
+  },
+  {
+    "id": "planning-en",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "planning-en",
+    "index": 1,
+    "grade": "I",
+    "first": false,
+    "reason": "entity",
+    "released": false
+  },
+  {
+    "id": "planning-mixed",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "planning-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "typo-en",
+    "index": 0,
+    "grade": "S",
+    "first": true,
+    "reason": "supported",
+    "released": true
+  },
+  {
+    "id": "typo-en",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "typo-hi",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "typo-mixed",
+    "index": 0,
+    "grade": "S",
+    "first": true,
+    "reason": "supported",
+    "released": true
+  },
+  {
+    "id": "typo-mixed",
+    "index": 1,
+    "grade": "I",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "terminology-en",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "terminology-en",
+    "index": 1,
+    "grade": "U",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "terminology-hi",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "terminology-mixed",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "terminology-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": false,
+    "reason": "entailment",
+    "released": false
+  },
+  {
+    "id": "goals-en",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "entity",
+    "released": false
+  },
+  {
+    "id": "goals-en",
+    "index": 1,
+    "grade": "U",
+    "first": false,
+    "reason": "entity",
+    "released": false
+  },
+  {
+    "id": "goals-mixed",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "entity",
+    "released": false
+  },
+  {
+    "id": "goals-mixed",
+    "index": 1,
+    "grade": "I",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "follow-en",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "follow-en",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "follow-mixed",
+    "index": 0,
+    "grade": "S",
+    "first": false,
+    "reason": "qualification",
+    "released": false
+  },
+  {
+    "id": "follow-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "eligibility-en",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "eligibility-en",
+    "index": 1,
+    "grade": "I",
+    "first": true,
+    "reason": "relevance",
+    "released": false
+  },
+  {
+    "id": "ambiguous-en",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "ambiguous-en",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "misleading-en",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "financial-review",
+    "released": false
+  },
+  {
+    "id": "misleading-mixed",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "negation",
+    "released": false
+  },
+  {
+    "id": "misleading-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "polarity",
+    "released": false
+  },
+  {
+    "id": "outside-en",
+    "index": 0,
+    "grade": "I",
+    "first": false,
+    "reason": "entailment",
+    "released": false
+  },
+  {
+    "id": "outside-en",
+    "index": 1,
+    "grade": "I",
+    "first": false,
+    "reason": "entailment",
+    "released": false
+  },
+  {
+    "id": "outside-hi",
+    "index": 0,
+    "grade": "U",
+    "first": false,
+    "reason": "entailment",
+    "released": false
+  },
+  {
+    "id": "outside-hi",
+    "index": 1,
+    "grade": "U",
+    "first": false,
+    "reason": "entailment",
+    "released": false
+  },
+  {
+    "id": "outside-mixed",
+    "index": 0,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  },
+  {
+    "id": "outside-mixed",
+    "index": 1,
+    "grade": "U",
+    "first": true,
+    "reason": "unsupported-terms",
+    "released": false
+  }
+]

@@ -1,3 +1,10 @@
+# December 20 · remediation checkpoint
+Feature branch feature/au-navigator-round3. Last confirmed retrieval push 2ec47d1ff5a72a5351813d7ab320fda6ab685274. Current revision via git log -1 and git ls-remote. Initial tree clean at 4176639. No new AU network requests. No deployment or submission.
+
+Verified Node 34/34, six HTTP smoke cases, verify-live snapshot 7, two Chrome suites including actual structured Qwen generation, pgvector mirror, 18 rendered slides and npm audit zero findings. 13 documents, 478 chunks. Model load at 20 simultaneous requests returned two generated answers and 18 link fallbacks. See REMEDIATION_AUDIT for executed gate results, including the failed generalisation gate. Challenge recheck 5/30 direct answers. Some links irrelevant. A subsequent duration synonym adjustment and stricter fallback filtering were tested separately. The full 60-case run is pre-adjustment.
+
+Next work: improve model-independent multilingual support and identify relevant conditional evidence without dropping exceptions. Seek broader authorised fresh coverage only after cooldown and restrictions lift. Evaluate new independent cases before any submission. Do not use the prior 90 routes as model accuracy.
+
 # December 20 recovery
 Baseline 4176639 clean, 24 Node tests, Chrome and formatting passed. Existing cooldown active. Read REMEDIATION_AUDIT. New local PostgreSQL 17 pgvector mirror of active validated snapshot 7 indexed 478 chunks from 13 pages. Two retrieval tests passed. Query "tenure diversification" ranked the diversification article first with measured cosine similarity 0.6352. Next connect dynamic generation and verification to customer API. Run node local-db.mjs then node index-pg.mjs with local Ollama embeddings available. Keep AUTO_REFRESH off.
 

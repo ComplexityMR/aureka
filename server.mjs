@@ -1,10 +1,17 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
-import { open, report, activate, validatedRows, blocked } from "./store.mjs";
+import {
+  open,
+  refreshState,
+  report,
+  activate,
+  validatedRows,
+  blocked,
+} from "./store.mjs";
 import { experiment } from "./lab.mjs";
 import { rerank } from "./vectors.mjs";
-import { ask } from "./search.mjs";
+import { discover } from "./dynamic.mjs";
 const db = open(),
   origin = "http://127.0.0.1:3210";
 const files = {
@@ -22,7 +29,16 @@ let budget = 150,
   child;
 setInterval(() => (budget = 150), 60000).unref();
 function refresh(resume = false) {
-  if (child || blocked(db)) return false;
+  if (
+    child ||
+    blocked(db) ||
+    db
+      .prepare(
+        "select 1 from jobs join runs on jobs.id=runs.job where state='running' and heartbeat>?",
+      )
+      .get(Date.now() - 600000)
+  )
+    return false;
   child = spawn(
     process.execPath,
     resume ? ["crawl.mjs", "--resume"] : ["crawl.mjs"],
@@ -36,8 +52,15 @@ function refresh(resume = false) {
   return true;
 }
 function schedule() {
-  const last = db.prepare("select max(started) t from jobs").get().t;
-  if (!last || Date.now() - last > 22 * 3600000) refresh();
+  if (!refreshState(db).due) return;
+  const paused = db
+    .prepare(
+      "select scope from jobs join runs on jobs.id=runs.job where state='paused' order by jobs.id desc limit 1",
+    )
+    .get();
+  refresh(
+    paused?.scope === (process.env.CRAWL_SCOPE === "full" ? "full" : "sample"),
+  );
 }
 if (process.env.AUTO_REFRESH !== "off") {
   schedule();
@@ -75,6 +98,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.url === "/health")
       return send({
+        overdue: refreshState(db).overdue,
         ready: validatedRows(db).some((r) => Date.now() - r.checked < 86400000),
       });
     if (req.url === "/v1/config")
@@ -109,7 +133,7 @@ const server = createServer(async (req, res) => {
       } else if (/^rollback-\d+$/.test(action))
         activate(db, Number(action.slice(9)));
       else return fail(400);
-      return send(report(db));
+      return send({ ...report(db), blocked: blocked(db) });
     }
     if (req.url !== "/v1/ask" || req.method !== "POST") return fail(404);
     if (req.headers["content-type"] !== "application/json") return fail(415);
@@ -126,16 +150,27 @@ const server = createServer(async (req, res) => {
       question.length > 250
     )
       return fail(400);
-    const candidates = ask(question, validatedRows(db), context, 12, locale);
+    if (
+      (context != null &&
+        (typeof context !== "string" || context.length > 80)) ||
+      (locale != null && !["en", "hi", "mixed", "auto"].includes(locale))
+    )
+      return fail(400);
+    const candidates = await discover(
+      question,
+      validatedRows(db),
+      context,
+      locale,
+    );
     // A single supported answer cannot change rank. Avoid unnecessary inference.
     const answer =
-      candidates.results?.length > 1
+      !candidates.outcome && candidates.results?.length > 1
         ? await rerank(db, question, candidates)
         : candidates;
-    if (answer.results?.length) {
+    if (answer.links?.length || answer.results?.length) {
       const active = db.prepare("select job from active").get()?.job;
       if (
-        answer.results.some(
+        [...(answer.results || []), ...(answer.links || [])].some(
           (row) => row.job !== active || Date.now() - row.checked >= 86400000,
         )
       )
