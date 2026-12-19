@@ -13,6 +13,7 @@ function date(value, fallback) {
   return t;
 }
 export function fact(text) {
+  text = text.replace(/^\[PDF p\.\d+\] /, "");
   const fields = new Map();
   for (const item of text.split(" | ")) {
     const pair = item.split(" = ");
@@ -51,6 +52,7 @@ export function fact(text) {
   return {
     key: JSON.stringify([...scope, type, unit]),
     value,
+    magnitude: Number(value.replace(/[^0-9.]/g, "")),
     unit,
     start,
     end,
@@ -81,13 +83,15 @@ export function inspectFacts(pages, now = Date.now()) {
           ? "future"
           : item.end <= now
             ? "expired"
-            : now - item.checked >= 86400000
+            : !Number.isFinite(item.checked) ||
+                item.checked > now ||
+                now - item.checked >= 86400000
               ? "stale"
               : group.some(
                     (other) =>
                       other.start <= now &&
                       now < other.end &&
-                      other.value !== item.value,
+                      other.magnitude !== item.magnitude,
                   )
                 ? "conflict"
                 : "review";

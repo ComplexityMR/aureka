@@ -4,7 +4,8 @@ import { allowed } from "./extract.mjs";
 import { interpret, finish } from "./conversation.mjs";
 const topics = {
   dbu: /digital banking unit|\bdbus?\b|डिजिटल बैंकिंग यूनिट/,
-  aadhaar: /aadhaar (?:service|enrol|update)|आधार (?:अपडेट|सेवा)/,
+  aadhaar:
+    /(?:aadhaar|aadhar|आधार).*(?:service|enrol|update|biometric|अपडेट|सेवा|बायोमेट्रिक)|(?:update|enrol|अपडेट).*(?:aadhaar|aadhar|आधार)/,
   norms: /asset classification|\bnpa\b|एनपीए/,
   savings: /savi?ngs?|savnigs|bachat|बचत/,
   deposit: /fixed deposit|\bfd\b|सावधि|एफडी/,
@@ -31,13 +32,17 @@ function route(q, pages, previous, limit, intent) {
   const wanted = Object.keys(topics).filter((t) => topics[t].test(q));
   if (wanted.includes("royale") && wanted.includes("savings"))
     wanted.splice(wanted.indexOf("savings"), 1);
-  const { language, fee, rate, waiver } = intent;
+  const { language, fee, rate, waiver, eligibility } = intent;
   const docs = !wanted.includes("aadhaar") && intent.docs;
   if (
     !wanted.length &&
     typeof previous === "string" &&
     Object.hasOwn(topics, previous) &&
-    (docs ||
+    (eligibility ||
+      /visit|staff|help|madad|मदद|कौन जा|biometric|फोटो|बायोमेट्रिक|address|पता|mobile|demographic|kaun ja/.test(
+        q,
+      ) ||
+      docs ||
       fee ||
       rate ||
       /benefit|advantages|फायदे|fayde|\bit\b|those|them|इसके|उसके|इनके|iske|unke/.test(
@@ -47,15 +52,46 @@ function route(q, pages, previous, limit, intent) {
     wanted.push(previous);
   const context = wanted.length === 1 ? wanted[0] : undefined;
   const unknown = { status: "unknown", context, results: [] };
-  const reasons = [...(rate ? ["rate"] : []), ...(fee ? ["fee"] : [])];
+  const reasons = [
+    ...(eligibility ? ["eligibility"] : []),
+    ...(rate ? ["rate"] : []),
+    ...(fee ? ["fee"] : []),
+  ];
+  if (
+    /royale world|nri|nro|nre\b|salary account|junior account|kids account|senior citizen|at a branch|at the branch|ब्रांच से|शाखा में/.test(
+      q,
+    )
+  )
+    return { ...unknown, context: undefined, reasons: [...reasons, "scope"] };
   if (!wanted.length)
     return {
       ...unknown,
       reasons: reasons.length ? reasons : docs ? ["clarify"] : [],
     };
-  if (reasons.length && !docs) return { ...unknown, reasons, hold: reasons[0] };
+  const visitors = /visit|prospective|existing customer|कौन जा|kaun ja/.test(q);
+  const assistance = /help|staff|मदद|madad/.test(q);
+  const demographic =
+    /demographic|name|address|mobile|email|जन्म|मोबाइल|पता|नाम/.test(q);
+  const biometric = /biometric|fingerprint|photo|iris|बायोमेट्रिक|फोटो|फ़ोटो/.test(
+    q,
+  );
+  const info =
+    /what is|explain|compare|क्या है|kya hai/.test(q) &&
+    !/what is (?:the |today.s )?(?:monthly |exact |current )?(?:fee|interest|rate)|दर क्या है|फीस क्या है/.test(
+      q,
+    );
+  const specific =
+    (context === "dbu" && (visitors || assistance)) ||
+    (context === "aadhaar" && (demographic || biometric));
   if (
-    /eligib|पात्रता|योग्यता|weather|cricket|crypto|loan|password|\d/.test(q) ||
+    reasons.length &&
+    !docs &&
+    !specific &&
+    !(info && / and | और | aur |\? /.test(q))
+  )
+    return { ...unknown, reasons, hold: reasons[0] };
+  if (
+    /weather|cricket|crypto|loan|password|\d/.test(q) ||
     (!docs && /guarantee|गारंटी|kitna|कितना/.test(q))
   )
     return unknown;
@@ -110,6 +146,33 @@ function route(q, pages, previous, limit, intent) {
   const results = [];
   let held = false;
   for (const topic of wanted) {
+    const aspects =
+      topic === "dbu"
+        ? [visitors && "visitors", assistance && "assistance"]
+        : topic === "aadhaar"
+          ? [demographic && "demographic", biometric && "biometric"]
+          : [];
+    if (aspects.some(Boolean)) {
+      for (const aspect of aspects.filter(Boolean)) {
+        const row = corpus.find(
+          (r) =>
+            checkProposal(
+              { ...propose(r), kind: "definition", product: aspect },
+              corpus,
+            ) === "definition",
+        );
+        if (row)
+          results.push({
+            ...row,
+            topic: aspect,
+            kind: "definition",
+            answer: summarize(aspect, language),
+            start: 0,
+            end: row.text.length,
+          });
+      }
+      continue;
+    }
     const pattern = {
       dbu: /digital banking unit/i,
       aadhaar: /aadhaar (?:enrolment|services)/i,
@@ -118,7 +181,7 @@ function route(q, pages, previous, limit, intent) {
       deposit: /fixed deposit|\bfds?\b/i,
       royale: /au royale/i,
     }[topic];
-    if (!docs && topic !== "royale") {
+    if ((!docs || wanted.length > 1) && topic !== "royale") {
       const definition = corpus.find(
         (row) =>
           pattern.test(row.text) &&

@@ -15,7 +15,8 @@ create table if not exists active(slot integer primary key check(slot=1),job int
 create table if not exists titles(job integer,url text,title text,primary key(job,url));
 create index if not exists queue on outcomes(job,state);
 create table if not exists runs(job integer primary key, scope text, staged integer, paused integer default 0, heartbeat integer);
-pragma user_version=3;`);
+create table if not exists cooldown(job integer primary key,until_ms integer,code integer);
+pragma user_version=4;`);
   return db;
 }
 export function rows(
@@ -68,9 +69,44 @@ export function report(db) {
   };
 }
 export function blocked(db) {
+  if (
+    db
+      .prepare("select 1 from cooldown where until_ms>? limit 1")
+      .get(Date.now())
+  )
+    return true;
   return !!db
     .prepare(
       "select 1 from jobs join outcomes on jobs.id=outcomes.job where outcomes.state in ('429','403','503') and jobs.finished>? limit 1",
     )
     .get(Date.now() - 86400000);
+}
+export function recordBlock(db, id, code, retryAfter = "", now = Date.now()) {
+  if (![403, 429, 503].includes(Number(code))) return;
+  const seconds = /^\d+$/.test(retryAfter) ? Number(retryAfter) : null;
+  const retry =
+    seconds === null ? Date.parse(retryAfter) : now + seconds * 1000;
+  const until = Math.max(
+    now + 86400000,
+    Number.isSafeInteger(retry) ? retry : 0,
+  );
+  db.prepare("insert or replace into cooldown values(?,?,?)").run(
+    id,
+    until,
+    Number(code),
+  );
+}
+export function mustStage(db, id) {
+  const missing = db
+    .prepare(
+      `select 1 from snapshot previous join active on previous.job=active.job
+where not exists(select 1 from snapshot fresh where fresh.job=? and fresh.url=previous.url) limit 1`,
+    )
+    .get(id);
+  const failed = db
+    .prepare(
+      "select 1 from outcomes where job=? and state not in ('new','unchanged','duplicate','empty','excluded') limit 1",
+    )
+    .get(id);
+  return Boolean(missing || failed);
 }

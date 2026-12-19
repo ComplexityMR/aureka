@@ -1,3 +1,4 @@
+import { checkVoice } from "./voice-check.mjs";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
@@ -139,6 +140,20 @@ try {
   await other.locator("#q").press("Enter");
   await other.getByText("Which account?").waitFor({ timeout: 4000 });
   await other.close();
+  await page.goto(base);
+  await query("Who can visit a DBU and can staff help?");
+  await last.getByText("Staff assistance", { exact: true }).waitFor();
+  assert.equal(await last.locator("details").count(), 2);
+  await reset();
+  await query("AU Royale eligibility, monthly fee and documents?");
+  await last.getByText("Eligibility", { exact: true }).waitFor();
+  await last.getByText("Monthly fee", { exact: true }).waitFor();
+  await last.getByText(/For opening an AU Royale/).waitFor();
+  await reset();
+  await query("Aadhaar mobile update, biometric and charges?");
+  await last.getByText("Biometrics", { exact: true }).waitFor();
+  assert.equal(await last.locator("details").count(), 2);
+  await page.screenshot({ path: "submission/services.png", fullPage: true });
   await page.goto(base + "/lab");
   await page
     .locator("#answer")
@@ -159,10 +174,22 @@ try {
     .filter({ hasText: /Monthly fee/ })
     .waitFor();
   await page.goto(base + "/demo");
-  await page.locator(".launcher").click();
+  await page.locator("button.launcher").click();
   await page.frameLocator("iframe").locator("#q").waitFor();
   await page.locator("button").click();
   assert.equal(await page.locator("iframe").isVisible(), false);
+  await page.locator("button.launcher").focus();
+  await page.keyboard.press("Enter");
+  const framed = page.frameLocator("iframe").locator("#q");
+  await framed.focus();
+  await framed.press("Escape");
+  await page.locator("iframe").waitFor({ state: "hidden" });
+  assert.ok(
+    await page
+      .locator("button.launcher")
+      .evaluate((b) => document.activeElement === b),
+  );
+  await checkVoice(browser, base);
   await page.goto(base + "/admin");
   await page.locator("#load").click();
   await page.getByText(/401/).waitFor();

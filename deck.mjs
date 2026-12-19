@@ -206,7 +206,7 @@ slide(
     ],
     [
       "Voice input",
-      "Browser speech requires consent and may send audio outside the device. Review the transcript before sending.",
+      "Speech may leave the device with consent. We tested controls with synthetic events. Audio accuracy remains unmeasured.",
     ],
   ],
   "hindi",
@@ -247,6 +247,24 @@ slide(
   ],
   "pdf",
 );
+slide(
+  "One question, two rows of evidence",
+  [
+    [
+      "Aadhaar updates",
+      "The assistant reads separate rows for personal details and biometrics. Each answer keeps the applicability condition.",
+    ],
+    [
+      "Check the original",
+      "Expand either Claim Passport to see the English row behind that part of the answer.",
+    ],
+    [
+      "Charges remain open",
+      "The service list cannot establish a current fee. The customer gets a separate notice and an official link.",
+    ],
+  ],
+  "services",
+);
 slide("From sitemap to source inspector", [
   [
     "01    Content path",
@@ -270,7 +288,7 @@ slide(
     ],
     [
       "Rate-limited refresh",
-      "An HTTP 429 stopped the last sweep. The incomplete job stayed inactive.",
+      "An HTTP 429 stopped the last sweep. The partial job stayed inactive. Retry deadlines and missing source checks protect the last snapshot.",
     ],
     [
       "Operations",

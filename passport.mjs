@@ -98,6 +98,26 @@ export function checkProposal(claim, corpus) {
   return conflict ? "conflict" : "documents";
 }
 const definitions = {
+  visitors: {
+    path: "/digital-banking-units",
+    support:
+      /^Both existing and prospective customers can visit a Digital Banking Unit\.$/i,
+  },
+  assistance: {
+    path: "/digital-banking-units",
+    support:
+      /^DBUs offer digital self-service facilities along with staff assistance wherever required\.$/i,
+  },
+  demographic: {
+    path: "/aadhaar-services",
+    support:
+      /^Service = Demographic Update \| What you can do = Update details such as Name, Address, Date of Birth, Mobile Number, Gender and Email ID, as applicable$/i,
+  },
+  biometric: {
+    path: "/aadhaar-services",
+    support:
+      /^Service = Biometric Update \| What you can do = Update photograph, fingerprints and\/or iris biometrics, as applicable$/i,
+  },
   savings: {
     path: "/blogs/open-2-savings-account-in-same-bank",
     support:

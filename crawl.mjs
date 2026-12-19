@@ -3,9 +3,23 @@ import { gunzipSync } from "node:zlib";
 import { setTimeout as pause } from "node:timers/promises";
 import robotsParser from "robots-parser";
 import { indexVectors } from "./vectors.mjs";
-import { open, activate, rows, blocked } from "./store.mjs";
+import {
+  open,
+  activate,
+  rows,
+  blocked,
+  recordBlock,
+  mustStage,
+} from "./store.mjs";
 import { host, allowed, parseMap } from "./extract.mjs";
-import { enqueue, next, parseContent, savePage } from "./ingest.mjs";
+import {
+  enqueue,
+  next,
+  parseContent,
+  savePage,
+  curlMetadata,
+  parseResponse,
+} from "./ingest.mjs";
 
 const db = open(),
   agent = "AUNavigatorResearch/1.0";
@@ -16,6 +30,9 @@ if (blocked(db))
 db.prepare(
   "update jobs set state='paused' where state='running' and id in (select job from runs where heartbeat<?) and exists(select 1 from outcomes where job=jobs.id and state='pending')",
 ).run(Date.now() - 600000);
+db.prepare(
+  "update jobs set state='interrupted' where state='running' and started<? and id not in (select job from runs where heartbeat>=?)",
+).run(Date.now() - 3600000, Date.now() - 600000);
 const resume = process.argv.includes("--resume");
 const id = resume
   ? db.prepare("select max(id) id from jobs where state='paused'").get().id
@@ -62,26 +79,18 @@ async function get(url, hops = 0, retry = 0) {
       "-A",
       agent,
       "-w",
-      "\n%{http_code}\n%{redirect_url}",
+      curlMetadata,
       url,
     ],
     { maxBuffer: 5100000, timeout: 22000 },
   );
-  const end = output.lastIndexOf(10),
-    start = output.lastIndexOf(10, end - 1);
-  const status = output
-      .subarray(start + 1, end)
-      .toString()
-      .trim(),
-    to = output
-      .subarray(end + 1)
-      .toString()
-      .trim();
-  if (to && rules) return get(to, hops + 1);
+  const { status, body, to, retryAfter } = parseResponse(output);
+  recordBlock(db, id, status, retryAfter);
+  if (to && rules && /^30[12378]$/.test(status)) return get(to, hops + 1);
   if (["502", "504"].includes(status) && retry < 2)
     return get(url, hops, retry + 1);
   if (status !== "200") throw Error(status);
-  return { body: output.subarray(0, start), url };
+  return { body, url };
 }
 try {
   const robot = host + "/robots.txt";
@@ -172,11 +181,7 @@ try {
     .prepare("select count(*) n from snapshot where job=?")
     .get(id).n;
   if (!count) throw Error("empty");
-  if (
-    db
-      .prepare("select count(*) n from outcomes where job=? and state='failed'")
-      .get(id).n > 0
-  )
+  if (mustStage(db, id))
     db.prepare("update runs set staged=1 where job=?").run(id);
   if (process.env.EMBEDDINGS === "on")
     await indexVectors(db, rows(db, id)).catch(() =>

@@ -73,3 +73,28 @@ export function next(db, id) {
     )
     .get(id)?.url;
 }
+export const curlMetadata =
+  "\n%{http_code}\n%{redirect_url}\n%header{retry-after}";
+export function parseResponse(output) {
+  const tail = output.lastIndexOf(10),
+    end = output.lastIndexOf(10, tail - 1),
+    start = output.lastIndexOf(10, end - 1);
+  if (start < 0 || start >= end || end >= tail) throw Error("invalid response");
+  const status = output
+    .subarray(start + 1, end)
+    .toString()
+    .trim();
+  if (!/^\d{3}$/.test(status)) throw Error("invalid status");
+  return {
+    status,
+    body: output.subarray(0, start),
+    to: output
+      .subarray(end + 1, tail)
+      .toString()
+      .trim(),
+    retryAfter: output
+      .subarray(tail + 1)
+      .toString()
+      .trim(),
+  };
+}

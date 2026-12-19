@@ -1,3 +1,11 @@
+# Phase 3 · 19 December 2026 · current
+Started from verified origin d204586 on feature/au-navigator-round3. Use git log -1 and git ls-remote origin refs/heads/feature/au-navigator-round3 for the new checkpoint. Earlier entries below are historical.
+
+- Verified 24 Node tests, six smoke routes, snapshot 7 live checks and Chrome journeys. The 13 selected sources were fresh during the run. HTTP 429 cooldown prevented expansion. No new bank requests. Retry-After persistence, staging, merged HTML and aligned text PDF tables were tested offline. Live discovery recovery and a full daily cycle remain unverified.
+- DBU visitors and assistance, Aadhaar personal and biometric changes now have separate qualified summaries and English evidence. Eligibility, document requirements and costs have distinct notices. Unsupported variants lose context. Numeric data remains review-only. Chrome verified conversation reset, cross-tab isolation, simulated 503 recovery, PDF locator, synthetic conflict, widget keyboard exit and admin read. Axe reported zero violations on the tested answer view at 360, 390, 768 and 1280 px. Chrome exposed speech recognition with microphone permission denied in the test context. Synthetic events verified editing, language mapping, cancellation and fallback. No speech accuracy measurement.
+- Both modes matched 30/30 known routes per language and checked 42 citations each. Lexical 20-request savings burst p95 was 63.9 ms with zero HTTP errors. This skips vector inference. Claim Passport retained the observed claim and rejected seven mutations. Human answer quality remains unscored. See submission for the current deck, captures, JSON and silent WebM.
+- Next work depends on permitted fresh evidence and independent bilingual assessment. Check cooldown before any network operation. Assess recording consent and real microphone behavior separately. No visibility change, cloud deployment, merge or submission.
+
 # 19 December 2026 · conversational answers and UX
 Continued from confirmed remote d97d5a2 on feature/au-navigator-round3. No crawl, deployment, paid API, generation model download or submission. Reused snapshot 7 with 13 sources. Keep AUTO_REFRESH off for the demo and respect the existing cooldown.
 

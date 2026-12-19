@@ -22,7 +22,17 @@ const node = (tag, text, parent) => {
 function suggestions() {
   el("suggest").replaceChildren();
   for (const text of [
-    tr("Savings account", "बचत खाता", "Bachat khata"),
+    ...(context === "dbu"
+      ? [
+          tr("Who can visit?", "कौन जा सकता है?", "Kaun ja sakta hai?"),
+          tr("Can staff help?", "मदद मिलती है?", "Staff se madad?"),
+        ]
+      : context === "aadhaar"
+        ? [
+            tr("Mobile number update?", "मोबाइल नंबर अपडेट?", "Mobile update?"),
+            tr("Biometric updates?", "बायोमेट्रिक अपडेट?", "Biometric updates?"),
+          ]
+        : [tr("Savings account", "बचत खाता", "Bachat khata")]),
     tr("Fixed deposit", "सावधि जमा", "FD kya hai"),
     ...(context === "royale"
       ? [
@@ -33,7 +43,15 @@ function suggestions() {
             "Bina documents ke khol sakta hoon?",
           ),
         ]
-      : ["AU Royale PAN"]),
+      : [
+          "AU Royale PAN",
+          ...(context
+            ? []
+            : [
+                tr("Digital Banking Unit", "डिजिटल बैंकिंग यूनिट", "DBU kya hai"),
+                tr("Aadhaar services", "आधार सेवा", "Aadhaar services kya hai"),
+              ]),
+        ]),
   ]) {
     node("button", text, el("suggest")).onclick = () => {
       if (request) return;
@@ -84,12 +102,14 @@ function localize() {
   if (!recognizer) el("mic").textContent = tr("Voice", "बोलें", "Bolein");
   suggestions();
 }
-lang.onchange = localize;
+lang.onchange = () => {
+  cancelVoice();
+  localize();
+};
 localize();
 el("clear").onclick = () => {
   request?.abort();
-  recognizer?.abort();
-  recognizer = null;
+  cancelVoice();
   clearTimeout(expire);
   history.replaceChildren();
   context = undefined;
@@ -100,42 +120,126 @@ el("clear").onclick = () => {
   localize();
   q.focus();
 };
-el("mic").onclick = () => {
+const mic = el("mic");
+function resetVoice(voice) {
+  if (recognizer !== voice) return;
+  recognizer = null;
+  mic.setAttribute("aria-pressed", "false");
+  mic.textContent = tr("Voice", "बोलें", "Bolein");
+}
+function cancelVoice() {
+  const current = recognizer;
+  if (!current) return;
+  resetVoice(current);
+  current.abort();
+  status.textContent = tr(
+    "Recording cancelled.",
+    "रिकॉर्डिंग रद्द की गई।",
+    "Recording cancel hui.",
+  );
+}
+window.addEventListener("pagehide", cancelVoice);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) cancelVoice();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && recognizer) {
+    event.preventDefault();
+    cancelVoice();
+  }
+});
+mic.onclick = () => {
   if (recognizer) {
     recognizer.stop();
     return;
   }
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Speech) {
-    status.textContent = "Voice unavailable. Please type.";
+    status.textContent = tr(
+      "Voice unavailable in this browser. Please type.",
+      "इस ब्राउज़र में वॉइस उपलब्ध नहीं है। कृपया टाइप करें।",
+      "Browser mein voice available nahi hai. Type karein.",
+    );
     return;
   }
   if (
     !confirm(
-      "Your browser may send audio to an external speech service. Avoid private details. Mixed speech may be inaccurate. Continue?",
+      tr(
+        "Your browser may send audio to an external speech service. Avoid private details. Review the transcript before sending. Continue?",
+        "ब्राउज़र आपकी आवाज़ बाहरी सेवा को भेज सकता है। निजी जानकारी न बोलें। भेजने से पहले जाँचें। जारी रखें?",
+        "Browser audio ko external service par bhej sakta hai. Private details na bolein. Bhejne se pehle check karein. Continue?",
+      ),
     )
   )
     return;
-  const voice = new Speech();
-  recognizer = voice;
-  voice.lang = languageIndex() ? "hi-IN" : "en-IN";
-  voice.onresult = (e) => {
-    if (recognizer !== voice) return;
-    q.value = e.results[0][0].transcript.slice(0, 250);
-    q.focus();
-    status.textContent = "Review your transcript before sending.";
-  };
-  voice.onerror = () =>
-    (status.textContent = "Voice unavailable. Retry or type.");
-  const timer = setTimeout(() => voice.stop(), 20000);
-  voice.onend = () => {
+  let voice,
+    timer,
+    received = false;
+  function failure(code) {
+    if (voice && recognizer !== voice) return;
     clearTimeout(timer);
-    recognizer = null;
-    el("mic").textContent = tr("Voice", "बोलें", "Bolein");
-  };
-  el("mic").textContent = "Stop";
-  status.textContent = "Listening…";
-  voice.start();
+    if (voice) resetVoice(voice);
+    status.textContent =
+      code === "not-allowed" ||
+      code === "service-not-allowed" ||
+      code === "NotAllowedError"
+        ? tr(
+            "Microphone or speech permission denied. Please type.",
+            "माइक्रोफ़ोन की अनुमति नहीं मिली। टाइप करें।",
+            "Mic permission nahi mili. Type karein.",
+          )
+        : code === "no-speech"
+          ? tr(
+              "No speech detected. Retry or type.",
+              "आवाज़ सुनाई नहीं दी। फिर कोशिश करें।",
+              "Awaaz nahi mili. Phir try karein.",
+            )
+          : tr(
+              "Speech unavailable. Retry or type.",
+              "वॉइस सेवा उपलब्ध नहीं है। टाइप करें।",
+              "Voice service unavailable. Type karein.",
+            );
+  }
+  try {
+    voice = new Speech();
+    recognizer = voice;
+    voice.lang = languageIndex() ? "hi-IN" : "en-IN";
+    voice.interimResults = false;
+    voice.continuous = false;
+    voice.onresult = (e) => {
+      if (recognizer !== voice) return;
+      const transcript = e.results?.[0]?.[0]?.transcript?.trim();
+      if (!transcript) return;
+      received = true;
+      q.value = transcript.slice(0, q.maxLength);
+      status.textContent = tr(
+        "Review your transcript before sending.",
+        "भेजने से पहले शब्दों की जाँच करें।",
+        "Bhejne se pehle transcript check karein.",
+      );
+      q.focus();
+    };
+    voice.onerror = (e) => failure(e.error);
+    voice.onend = () => {
+      clearTimeout(timer);
+      if (recognizer !== voice) return;
+      if (!received) failure("no-speech");
+      else resetVoice(voice);
+    };
+    mic.setAttribute("aria-pressed", "true");
+    mic.textContent = tr("Stop", "रोकें", "Rokein");
+    status.textContent = tr(
+      "Listening… Escape to cancel.",
+      "सुन रहे हैं… रद्द करने के लिए Escape दबाएँ।",
+      "Sun rahe hain… Escape se cancel karein.",
+    );
+    timer = setTimeout(() => {
+      if (recognizer === voice) voice.stop();
+    }, 20000);
+    voice.start();
+  } catch (error) {
+    failure(error.name);
+  }
 };
 form.onsubmit = async (event) => {
   event.preventDefault();
@@ -143,7 +247,15 @@ form.onsubmit = async (event) => {
     request.abort();
     return;
   }
+  if (recognizer) {
+    recognizer.stop();
+    return;
+  }
   const question = q.value.trim();
+  if (!question) {
+    q.focus();
+    return;
+  }
   if (
     /otp|pin\b|cvv|password|पासवर्ड|ओटीपी|@|(?:\p{N}[\s.-]*){5}/iu.test(question)
   ) {
@@ -232,7 +344,22 @@ form.onsubmit = async (event) => {
         box,
       );
     for (const row of answer.results || []) {
-      if (row.kind === "documents")
+      const aspect = {
+        visitors: tr("Who can visit", "कौन जा सकता है", "Kaun ja sakta hai"),
+        assistance: tr(
+          "Staff assistance",
+          "कर्मचारियों की मदद",
+          "Staff ki madad",
+        ),
+        demographic: tr(
+          "Personal details",
+          "व्यक्तिगत विवरण",
+          "Personal details",
+        ),
+        biometric: tr("Biometrics", "बायोमेट्रिक जानकारी", "Biometrics"),
+      }[row.topic];
+      if (aspect) node("h2", aspect, box);
+      else if (row.kind === "documents")
         node(
           "h2",
           tr(

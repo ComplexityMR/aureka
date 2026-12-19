@@ -29,6 +29,26 @@ export function render(row, decision, language) {
   }[language];
 }
 const summaries = {
+  visitors: [
+    "Existing and prospective customers can both visit a Digital Banking Unit.",
+    "मौजूदा ग्राहक और जो लोग ग्राहक बनना चाहते हैं, दोनों डिजिटल बैंकिंग यूनिट जा सकते हैं।",
+    "Existing customers aur jo customer banna chahte hain, dono Digital Banking Unit ja sakte hain.",
+  ],
+  assistance: [
+    "DBUs offer self-service facilities and staff assistance when needed.",
+    "डिजिटल बैंकिंग यूनिट में आप स्वयं सेवा का उपयोग कर सकते हैं और ज़रूरत पड़ने पर कर्मचारियों की मदद ले सकते हैं।",
+    "DBU mein aap self-service use kar sakte hain aur zaroorat par staff se madad le sakte hain.",
+  ],
+  demographic: [
+    "Depending on what applies to you, Aadhaar updates can include your name, address, date of birth, mobile number, gender and email address.",
+    "आपके मामले में लागू होने पर आधार में नाम, पता, जन्म तिथि, मोबाइल नंबर, लिंग और ईमेल पता अपडेट किए जा सकते हैं।",
+    "Jahan applicable ho, Aadhaar mein naam, address, date of birth, mobile number, gender aur email update ho sakte hain.",
+  ],
+  biometric: [
+    "Biometric updates can include a photograph, fingerprints or iris details, as applicable.",
+    "जहाँ लागू हो, बायोमेट्रिक अपडेट में फ़ोटो, उँगलियों के निशान या आँखों की आइरिस का विवरण शामिल हो सकता है।",
+    "Jahan applicable ho, biometric update mein photo, fingerprints ya iris details shamil ho sakti hain.",
+  ],
   savings: [
     "A savings account lets you keep money in a bank, earn interest on your deposits and access your money when you need it.",
     "बचत खाते में आप पैसे जमा कर सकते हैं। जमा रकम पर ब्याज मिलता है और ज़रूरत पड़ने पर आप पैसे निकाल सकते हैं।",

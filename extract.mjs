@@ -1,3 +1,4 @@
+import { htmlRows } from "./tables.mjs";
 import { load } from "cheerio";
 export const host = "https://www.au.bank.in";
 export const allowed = (url) =>
@@ -49,17 +50,7 @@ export function extract(html, url) {
   const clean = (e) => $(e).text().replace(/\s+/g, " ").trim();
   const tables = [];
   body.find("table").each((_, table) => {
-    const rows = $(table)
-      .find("tr")
-      .toArray()
-      .map((r) => $(r).children("th,td").toArray().map(clean));
-    const columns = rows.shift();
-    if (!columns?.length || $(table).find("[rowspan],[colspan]").length) return;
-    for (const cells of rows)
-      if (cells.length === columns.length && cells.every(Boolean))
-        tables.push(
-          cells.map((cell, i) => columns[i] + " = " + cell).join(" | "),
-        );
+    tables.push(...htmlRows($, table));
   });
   const text = body
     .find("p,li,div:not(:has(div,p,li,table))")

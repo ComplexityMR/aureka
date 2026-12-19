@@ -1,3 +1,8 @@
+## Phase 3 checkpoint
+Use Node 24 and Chrome with port 3210 free. Keep AUTO_REFRESH off. Run node --test, node verify-live.mjs, node smoke.mjs, node gate-eval.mjs, node evaluate.mjs, node browser.mjs and node deck.mjs sequentially. Repeat evaluate with EMBEDDINGS=on only with cached weights. Use node record.mjs with Playwright FFmpeg for the silent recording. Scripts after unit tests depend on the fresh local selection. Never replace the dated evidence with results from an expired index.
+
+Schema 4 adds cooldown deadlines. Respect existing throttling even with an empty new database. After restrictions lift, validate a small staged update and compare retained URLs, outcomes and exact service rows before activation. No OCR or reliable reconstruction of irregular tables. A disappearing row must cause abstention. Consult BUILD_STATUS for current results. Older handover items below describe previous checkpoints.
+
 # Continuation
 Read BUILD_STATUS, requirements-traceability and REVIEW first. Keep feature/au-navigator-round3 and inspect git status and remote before edits. Run README commands with the local server stopped. Avoid refreshing if an existing fresh snapshot is needed for comparison. Store schema is applied by open(). The original pages table is unused. The active pointer selects current evidence. A version hash addresses the full cleaned paragraph array. The lab has no path into customer rows.
 

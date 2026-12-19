@@ -29,7 +29,12 @@ test("same scope conflicts and dates use India civil time", () => {
   const dated = [
     row + " | Valid until = 2026-12-18",
     other + " | Effective from = 2026-12-19",
-  ].map(page);
+  ].map((text, i) => ({
+    ...page(text, i),
+    checked: Date.parse("2026-12-18T18:29Z"),
+  }));
+  assert.equal(inspectFacts([page(row, 0)], now - 1)[0].reason, "stale");
+  assert.equal(inspectFacts([page(row, 0)], now + 86400000)[0].reason, "stale");
   assert.deepEqual(
     inspectFacts(dated, Date.parse("2026-12-18T18:30Z")).map((x) => x.reason),
     ["expired", "review"],

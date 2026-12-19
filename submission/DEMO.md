@@ -23,3 +23,6 @@ Open http://127.0.0.1:3210/ in Chrome. Share the customer window only. Use synth
 The deck and images were produced from local snapshot 7. Thirteen selected sources were available. The bank blocked the last crawl with HTTP 429. The 90 development cases score the final route, not translation or factual correctness. Exact citation membership checks the URL, version and text in the snapshot. The offline mutation test has one observed document claim and seven deliberately invalid variants. No independent human or voice accuracy result is available.
 
 Before release, ask two reviewers to independently check factual support, omitted qualifiers, language naturalness and effort. Record a clean run and review the release checklist in docs/REVIEW.md. No deployment or submission has been performed.
+
+## Optional service walkthrough
+Ask “Aadhaar mobile update, biometric and charges?” Expand both citations to compare the original service rows. The fee stays withheld. Clear the chat, ask “Who can visit a DBU?” and follow with “Can staff help?” Select Hindi to repeat. In /demo, Escape returns focus to the launcher. The silent demo.webm shows the December 19 desktop session with synthetic conflict data at the end. It includes no microphone or admin credentials. The browser voice checks use synthetic events only.

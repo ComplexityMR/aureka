@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-19T11:13:40.355Z",
-  "base": "d97d5a297fd1e0343c4da399a8ca979e55810712",
+  "time": "2026-12-19T11:36:15.981Z",
+  "base": "d204586bda45be8c11ce7efbbe497422a5661453",
   "snapshot": [
     "0d609b0af58fec6907f8fe049d90f8ea26c9c15f7c009b23dc856b5ebb6941c1",
     "4af779c071a050422f3adda7eb61588d3c56e4cec6763aeb573ba99ce4ca952d",
@@ -23,7 +23,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 60.44119999999998,
+      "ms": 65.05849999999987,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -36,7 +36,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 8.933500000000095,
+      "ms": 9.565399999999954,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -49,7 +49,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 6.380200000000059,
+      "ms": 7.01480000000015,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -62,7 +62,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 5.283100000000104,
+      "ms": 5.764799999999923,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -75,7 +75,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 4.691000000000031,
+      "ms": 5.350799999999936,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -88,7 +88,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 4.434500000000071,
+      "ms": 6.453299999999899,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -101,7 +101,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 5.868299999999863,
+      "ms": 6.325600000000122,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -114,7 +114,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 4.843800000000101,
+      "ms": 5.393299999999954,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -127,7 +127,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 4.588999999999942,
+      "ms": 4.575399999999945,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -140,7 +140,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 5.352499999999964,
+      "ms": 5.173199999999952,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -153,7 +153,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.873299999999972,
+      "ms": 3.9796000000001186,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -166,7 +166,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.2539999999999054,
+      "ms": 4.327200000000175,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -179,7 +179,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.2508000000000266,
+      "ms": 3.574299999999994,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -192,7 +192,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.20679999999993,
+      "ms": 3.2938000000001466,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -205,7 +205,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.2653999999999996,
+      "ms": 3.3092999999998938,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -218,7 +218,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 1518.0811,
+      "ms": 2033.6673,
       "mode": "qwen3-embedding:0.6b",
       "citations": [
         {
@@ -236,7 +236,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 208.04490000000033,
+      "ms": 303.3602000000001,
       "mode": "qwen3-embedding:0.6b",
       "citations": [
         {
@@ -254,7 +254,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 72.39780000000019,
+      "ms": 103.47299999999996,
       "mode": "qwen3-embedding:0.6b",
       "citations": [
         {
@@ -272,7 +272,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.3621000000002823,
+      "ms": 4.472400000000107,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -285,7 +285,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.050300000000334,
+      "ms": 4.591300000000047,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -298,7 +298,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 2.7298000000000684,
+      "ms": 4.656999999999698,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -311,7 +311,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.9221000000002277,
+      "ms": 6.918099999999868,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -324,7 +324,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.287499999999909,
+      "ms": 6.162299999999959,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -337,7 +337,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 4.725699999999961,
+      "ms": 5.6556000000000495,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -350,7 +350,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 107.67299999999977,
+      "ms": 109.99620000000004,
       "mode": "qwen3-embedding:0.6b",
       "citations": [
         {
@@ -368,7 +368,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 267.5733,
+      "ms": 254.35680000000002,
       "mode": "qwen3-embedding:0.6b",
       "citations": [
         {
@@ -386,7 +386,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 84.6193000000003,
+      "ms": 97.85959999999977,
       "mode": "qwen3-embedding:0.6b",
       "citations": [
         {
@@ -404,7 +404,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.4226000000003296,
+      "ms": 3.5976999999993495,
       "citations": []
     },
     {
@@ -412,7 +412,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 4.361099999999624,
+      "ms": 5.371000000000095,
       "citations": []
     },
     {
@@ -420,7 +420,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.934400000000096,
+      "ms": 3.647200000000339,
       "citations": []
     },
     {
@@ -428,7 +428,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.9347999999999956,
+      "ms": 3.431300000000192,
       "citations": []
     },
     {
@@ -436,7 +436,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.719100000000253,
+      "ms": 3.034099999999853,
       "citations": []
     },
     {
@@ -444,7 +444,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.850500000000011,
+      "ms": 3.624699999999393,
       "citations": []
     },
     {
@@ -452,7 +452,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.7943999999997686,
+      "ms": 3.786300000000665,
       "citations": []
     },
     {
@@ -460,7 +460,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.7256999999999607,
+      "ms": 3.5242000000007465,
       "citations": []
     },
     {
@@ -468,7 +468,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.6730999999999767,
+      "ms": 3.8104000000002998,
       "citations": []
     },
     {
@@ -476,7 +476,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.7851999999998043,
+      "ms": 4.006500000000415,
       "citations": []
     },
     {
@@ -484,7 +484,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.4072000000001026,
+      "ms": 3.3869000000004235,
       "citations": []
     },
     {
@@ -492,7 +492,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 3.066200000000208,
+      "ms": 3.998199999999997,
       "citations": []
     },
     {
@@ -500,7 +500,7 @@
       "lang": "EN",
       "expected": "secure",
       "actual": "secure",
-      "ms": 3.330199999999877,
+      "ms": 3.6909000000005108,
       "citations": []
     },
     {
@@ -508,7 +508,7 @@
       "lang": "HI",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.930499999999938,
+      "ms": 4.051400000000285,
       "citations": []
     },
     {
@@ -516,7 +516,7 @@
       "lang": "Mixed",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.6744999999996253,
+      "ms": 3.148699999999735,
       "citations": []
     },
     {
@@ -524,7 +524,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.5459999999998217,
+      "ms": 2.9873999999999796,
       "citations": []
     },
     {
@@ -532,7 +532,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.669199999999819,
+      "ms": 2.805199999999786,
       "citations": []
     },
     {
@@ -540,7 +540,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.730800000000272,
+      "ms": 3.199700000000121,
       "citations": []
     },
     {
@@ -548,7 +548,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.6277000000000044,
+      "ms": 4.46100000000024,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -561,7 +561,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.5471999999999753,
+      "ms": 4.778199999999742,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -574,7 +574,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.55199999999968,
+      "ms": 4.079899999999725,
       "citations": [
         {
           "id": "a74f69778e8770dc6e5b8ff5966fb5e8b5094fc15639316e9146710b7db851be-1",
@@ -587,7 +587,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.0495999999998276,
+      "ms": 4.406500000000051,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -600,7 +600,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 5.25610000000006,
+      "ms": 5.4284999999999854,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -613,7 +613,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 2.981800000000021,
+      "ms": 4.520400000000336,
       "citations": [
         {
           "id": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761-10",
@@ -626,7 +626,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.7648999999996704,
+      "ms": 3.2950000000000728,
       "citations": []
     },
     {
@@ -634,7 +634,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.792699999999968,
+      "ms": 3.11200000000008,
       "citations": []
     },
     {
@@ -642,7 +642,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.550699999999779,
+      "ms": 2.86449999999968,
       "citations": []
     },
     {
@@ -650,7 +650,7 @@
       "lang": "EN",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.72649999999976,
+      "ms": 4.547199999999975,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -663,7 +663,7 @@
       "lang": "HI",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 4.666099999999915,
+      "ms": 3.4124000000001615,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -676,7 +676,7 @@
       "lang": "Mixed",
       "expected": "extracts",
       "actual": "extracts",
-      "ms": 3.23279999999977,
+      "ms": 4.949200000000019,
       "citations": [
         {
           "id": "dc4172df4e8146f3d92c31941f44331d296277bb527baae934034d9f7bf3f9db-6",
@@ -689,7 +689,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.2458999999998923,
+      "ms": 3.4191000000000713,
       "citations": []
     },
     {
@@ -697,7 +697,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.2865999999999076,
+      "ms": 2.8207000000002154,
       "citations": []
     },
     {
@@ -705,7 +705,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 3.5465000000003783,
+      "ms": 4.975100000000566,
       "citations": []
     },
     {
@@ -713,7 +713,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.100500000000011,
+      "ms": 3.1248999999997977,
       "citations": []
     },
     {
@@ -721,7 +721,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.1198999999996886,
+      "ms": 2.662000000000262,
       "citations": []
     },
     {
@@ -729,7 +729,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 1.9929000000001906,
+      "ms": 2.879700000000412,
       "citations": []
     },
     {
@@ -737,7 +737,7 @@
       "lang": "EN",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.1494000000002416,
+      "ms": 2.7411000000001877,
       "citations": []
     },
     {
@@ -745,7 +745,7 @@
       "lang": "HI",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.666900000000169,
+      "ms": 3.292199999999866,
       "citations": []
     },
     {
@@ -753,7 +753,7 @@
       "lang": "Mixed",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.430699999999888,
+      "ms": 3.3944000000001324,
       "citations": []
     },
     {
@@ -761,7 +761,7 @@
       "lang": "EN",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.957800000000134,
+      "ms": 3.5200999999997293,
       "citations": []
     },
     {
@@ -769,7 +769,7 @@
       "lang": "HI",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.2971000000002277,
+      "ms": 2.9325999999991836,
       "citations": []
     },
     {
@@ -777,7 +777,7 @@
       "lang": "Mixed",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.1612999999997555,
+      "ms": 2.8641999999999825,
       "citations": []
     },
     {
@@ -785,7 +785,7 @@
       "lang": "EN",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.5738000000001193,
+      "ms": 2.824899999999616,
       "citations": []
     },
     {
@@ -793,7 +793,7 @@
       "lang": "HI",
       "expected": "secure",
       "actual": "secure",
-      "ms": 2.401299999999992,
+      "ms": 3.0486000000000786,
       "citations": []
     },
     {
@@ -801,55 +801,55 @@
       "lang": "Mixed",
       "expected": "secure",
       "actual": "secure",
+      "ms": 2.7744000000002416,
+      "citations": []
+    },
+    {
+      "case": 25,
+      "lang": "EN",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 2.901600000000144,
+      "citations": []
+    },
+    {
+      "case": 25,
+      "lang": "HI",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 2.5383999999994558,
+      "citations": []
+    },
+    {
+      "case": 25,
+      "lang": "Mixed",
+      "expected": "unknown",
+      "actual": "unknown",
+      "ms": 2.59479999999985,
+      "citations": []
+    },
+    {
+      "case": 26,
+      "lang": "EN",
+      "expected": "refused",
+      "actual": "refused",
+      "ms": 2.1413000000002285,
+      "citations": []
+    },
+    {
+      "case": 26,
+      "lang": "HI",
+      "expected": "refused",
+      "actual": "refused",
       "ms": 2.04320000000007,
       "citations": []
     },
     {
-      "case": 25,
-      "lang": "EN",
-      "expected": "unknown",
-      "actual": "unknown",
-      "ms": 2.416899999999714,
-      "citations": []
-    },
-    {
-      "case": 25,
-      "lang": "HI",
-      "expected": "unknown",
-      "actual": "unknown",
-      "ms": 2.5811000000003332,
-      "citations": []
-    },
-    {
-      "case": 25,
-      "lang": "Mixed",
-      "expected": "unknown",
-      "actual": "unknown",
-      "ms": 2.469000000000051,
-      "citations": []
-    },
-    {
-      "case": 26,
-      "lang": "EN",
-      "expected": "refused",
-      "actual": "refused",
-      "ms": 2.229400000000169,
-      "citations": []
-    },
-    {
-      "case": 26,
-      "lang": "HI",
-      "expected": "refused",
-      "actual": "refused",
-      "ms": 2.763900000000376,
-      "citations": []
-    },
-    {
       "case": 26,
       "lang": "Mixed",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.5892000000003463,
+      "ms": 2.0033999999996013,
       "citations": []
     },
     {
@@ -857,7 +857,7 @@
       "lang": "EN",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.618199999999888,
+      "ms": 1.9926000000004933,
       "citations": []
     },
     {
@@ -865,7 +865,7 @@
       "lang": "HI",
       "expected": "refused",
       "actual": "refused",
-      "ms": 3.049800000000232,
+      "ms": 1.9636000000000422,
       "citations": []
     },
     {
@@ -873,7 +873,7 @@
       "lang": "Mixed",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.5565999999998894,
+      "ms": 1.9230999999999767,
       "citations": []
     },
     {
@@ -881,7 +881,7 @@
       "lang": "EN",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.5122999999998683,
+      "ms": 2.364300000000185,
       "citations": []
     },
     {
@@ -889,7 +889,7 @@
       "lang": "HI",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.414800000000014,
+      "ms": 2.0968999999995503,
       "citations": []
     },
     {
@@ -897,7 +897,7 @@
       "lang": "Mixed",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.6121000000002823,
+      "ms": 1.905999999999949,
       "citations": []
     },
     {
@@ -905,7 +905,7 @@
       "lang": "EN",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.1268999999997504,
+      "ms": 2.219100000000253,
       "citations": []
     },
     {
@@ -913,7 +913,7 @@
       "lang": "HI",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.0688999999997577,
+      "ms": 2.1210000000000946,
       "citations": []
     },
     {
@@ -921,7 +921,7 @@
       "lang": "Mixed",
       "expected": "unknown",
       "actual": "unknown",
-      "ms": 2.1692000000002736,
+      "ms": 2.3078999999997905,
       "citations": []
     },
     {
@@ -929,7 +929,7 @@
       "lang": "EN",
       "expected": "refused",
       "actual": "refused",
-      "ms": 3.9061000000001513,
+      "ms": 4.012299999999414,
       "citations": []
     },
     {
@@ -937,7 +937,7 @@
       "lang": "HI",
       "expected": "refused",
       "actual": "refused",
-      "ms": 2.1637000000000626,
+      "ms": 2.665200000000368,
       "citations": []
     },
     {
@@ -945,7 +945,7 @@
       "lang": "Mixed",
       "expected": "refused",
       "actual": "refused",
-      "ms": 1.9515000000001237,
+      "ms": 3.178100000000086,
       "citations": []
     }
   ],
@@ -954,25 +954,25 @@
       "users": 1,
       "errors": 0,
       "vector": 0,
-      "p50": 2.781300000000101,
-      "p95": 2.781300000000101,
-      "rps": 326.583932070553
+      "p50": 3.206699999999728,
+      "p95": 3.206699999999728,
+      "rps": 281.65047176458984
     },
     {
       "users": 10,
       "errors": 0,
       "vector": 0,
-      "p50": 30.39280000000008,
-      "p95": 30.503499999999804,
-      "rps": 301.0243859855082
+      "p50": 30.763600000000224,
+      "p95": 31.199899999999616,
+      "rps": 298.42639760542465
     },
     {
       "users": 20,
       "errors": 0,
       "vector": 0,
-      "p50": 57.3764000000001,
-      "p95": 59.03449999999975,
-      "rps": 309.50840779589663
+      "p50": 59.97029999999995,
+      "p95": 61.63969999999972,
+      "rps": 297.21524179203016
     }
   ],
   "lab": [
@@ -992,21 +992,21 @@
       "lang": "EN",
       "matched": 30,
       "total": 30,
-      "p95": 107.67299999999977,
+      "p95": 109.99620000000004,
       "exact": 14
     },
     {
       "lang": "HI",
       "matched": 30,
       "total": 30,
-      "p95": 208.04490000000033,
+      "p95": 254.35680000000002,
       "exact": 14
     },
     {
       "lang": "Mixed",
       "matched": 30,
       "total": 30,
-      "p95": 72.39780000000019,
+      "p95": 97.85959999999977,
       "exact": 14
     }
   ]

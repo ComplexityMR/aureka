@@ -11,3 +11,8 @@ December 19. Replaced the ingestion topic filter with broad extraction and kept 
 The original scorer rewarded Video Banking even for generic savings queries. Its broad interest filter suppressed the definition itself. Separate the concepts of earning interest and quoting a rate. Match the product, source path and supporting language before rendering bounded summaries. A change to the source wording can cause a conservative miss. Explicitly decline unverified financial terms or exceptions. Keep source text available for review.
 
 The Ryzen laptop with 16 GB RAM and 4 GB VRAM already runs the optional CPU embedding model. No generative model is cached for this application. A new model would add memory, latency and a verification burden for six narrow topic families. Keep local generation deterministic and skip reranking single answers. The optional vector path can change order only after verification. No new dependency or model was installed.
+
+## Phase 3
+Require explicit row alignment before labeling PDF fields. Propagate only bounded rectangular HTML spans. Keep ambiguous rows out of financial review and compare amounts within an exact product, segment, condition and unit. The midnight date fixture now uses a check one minute before evaluation because future timestamps fail freshness. Separate assertions cover future and day-old evidence. Stage refreshes with missing prior URLs or unsuccessful outcomes. Respect longer retry deadlines across restarts.
+
+Use narrow service-specific source patterns and multilingual summaries so the original applicability condition survives. Clear unsupported variant context. Keep the Web Speech API behind explicit consent and transcript review. Synthetic recognition events are isolated in browser testing.
