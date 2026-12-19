@@ -6,10 +6,23 @@
   />
   <title>AU Navigator AI</title
   ><link rel="stylesheet" href="/style.css" />
-  <header>
-    <strong>AU Navigator AI</strong><span>Independent AUReka prototype</span>
+  <header class="mast">
+    <strong
+      ><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <circle
+          cx="18"
+          cy="18"
+          r="16"
+          stroke="currentColor"
+          stroke-width="1.5"
+          fill="none"
+        />
+        <path fill="#ff984b" d="M28 7 21 21 9 27 15 14Z" />
+        <circle cx="18" cy="18" r="3" fill="#411665" /></svg
+      >AU Navigator AI</strong
+    ><span>Independent AUReka prototype</span>
   </header>
-  <main>
+  <main class="chat">
     <div class="bar">
       <label
         >Language
@@ -17,6 +30,7 @@
           <option>English</option>
           <option>हिन्दी</option>
           <option>Hinglish</option>
+          <option selected>Auto</option>
         </select></label
       ><button id="clear">Clear chat</button>
     </div>
@@ -25,8 +39,13 @@
       Explore a selection of AU Bank pages. General information only. Never
       share private details.
     </p>
-    <div id="history" aria-live="polite"></div>
-    <form>
+    <div
+      id="history"
+      role="log"
+      aria-label="Conversation"
+      aria-live="polite"
+    ></div>
+    <form id="compose">
       <label for="q" id="label">Ask a question</label>
       <div class="line">
         <input
@@ -34,7 +53,7 @@
           autocomplete="off"
           required
           maxlength="250"
-          placeholder="Try savings account"
+          placeholder="What is a savings account?"
         /><button id="mic" type="button">Voice</button
         ><button class="primary">Ask ↑</button>
       </div>

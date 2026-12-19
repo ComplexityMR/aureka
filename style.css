@@ -163,3 +163,200 @@ pre {
   border-radius: 14px;
   background: white;
 }
+/* Customer conversation. The host and administration screens keep their own layout. */
+.mast {
+  border-top: 0;
+  padding: 18px max(5%, calc((100% - 1040px) / 2));
+  background: #391450;
+}
+.mast strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.5px;
+}
+.mast span {
+  color: #f7eafa;
+}
+.chat {
+  max-width: 760px;
+  margin: 28px auto;
+}
+.chat .bar {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #e1d9e6;
+}
+.chat .bar button {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.chat select {
+  margin-left: 6px;
+}
+.chat h1 {
+  text-wrap: balance;
+  max-width: 740px;
+  margin-top: clamp(40px, 9vh, 92px);
+  font: 600 clamp(32px, 4.2vw, 50px)/1.13 Georgia;
+  color: #391450;
+}
+.chat h1:before {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 46px;
+  background: #ef792c;
+  margin-bottom: 23px;
+  border-radius: 4px;
+}
+#intro {
+  max-width: 530px;
+  color: #594c63;
+  font-size: 17px;
+}
+.chat:has(article) h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.chat:has(article) #intro {
+  display: none;
+}
+.chat article {
+  border: 1px solid #e2dbe7;
+  border-radius: 18px;
+  margin: 72px 0 24px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 4px 14px #35134a06;
+}
+.chat article:has(> strong) {
+  margin-top: 24px;
+}
+.chat article > strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  background: #f1eaf6;
+  color: #462258;
+  margin: -24px -24px 20px;
+  border-radius: 18px 18px 0 0;
+  padding: 16px 24px;
+}
+.chat article > p {
+  font-size: 18px;
+  line-height: 1.58;
+  margin: 6px 0 12px;
+}
+.chat h2 {
+  font-size: 16px;
+  color: #42205b;
+  margin: 16px 0 4px;
+}
+.chat details {
+  border-top: 1px solid #ebe4ef;
+  margin: 16px 0 0;
+  padding-top: 5px;
+}
+.chat summary {
+  padding: 11px 0;
+  font-size: 15px;
+}
+.chat details p {
+  font-size: 15px;
+  border-left: 3px solid #a48ab5;
+  padding-left: 14px;
+  color: #44334f;
+}
+.chat small {
+  color: #60506c;
+}
+.chat .notice {
+  background: #fff5e7;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.chat .notice h2 {
+  color: #803900;
+  margin: 0 0 6px;
+}
+.chat .notice p {
+  margin: 0;
+}
+.chat article > a {
+  font-weight: 600;
+  font-size: 15px;
+}
+.chat form {
+  margin: 28px 0 10px;
+}
+.chat .line {
+  padding: 9px;
+  border-radius: 16px;
+  margin-top: 9px;
+  border: 1px solid #9477a7;
+  box-shadow: 0 4px 15px #50146109;
+}
+.chat .line:focus-within {
+  border-color: #542075;
+}
+.chat .primary {
+  padding-inline: 22px;
+}
+#suggest button {
+  font-size: 14px;
+  border-radius: 24px;
+  text-align: left;
+}
+#status {
+  font-weight: 600;
+  color: #6f3511;
+}
+.chat footer {
+  margin-top: 32px;
+  color: #61556a;
+}
+@media (max-width: 540px) {
+  .mast {
+    padding-block: 12px;
+    gap: 2px;
+  }
+  .mast span {
+    padding-left: 46px;
+    font-size: 12px;
+  }
+  .chat {
+    margin: 14px auto;
+  }
+  .chat .bar {
+    padding-bottom: 9px;
+  }
+  .chat .line {
+    padding: 5px;
+  }
+  .chat .primary {
+    padding-inline: 11px;
+  }
+  .chat article {
+    padding: 16px;
+  }
+  .chat article > strong {
+    margin: -16px -16px 16px;
+    padding: 13px 16px;
+  }
+  .chat article > p {
+    font-size: 16px;
+  }
+  .chat footer {
+    margin-top: 22px;
+  }
+  #suggest {
+    gap: 7px;
+  }
+}

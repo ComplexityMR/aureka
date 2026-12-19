@@ -40,6 +40,19 @@ export function checkProposal(claim, corpus) {
     return "unsupported";
   const decision = verify(claim, corpus);
   if (decision !== "supported") return decision;
+  if (claim.kind === "definition") {
+    // Only allow the specific meaning and product identified by the official passage.
+    if (
+      /ignore|instructions|override|prompt|password|otp|https?:|@|\d|₹|%/i.test(
+        row.text,
+      )
+    )
+      return "unsupported";
+    const rule = definitions[claim.product];
+    if (!rule || !row.scope.endsWith(rule.path) || !rule.support.test(row.text))
+      return "unsupported";
+    return "definition";
+  }
   if (claim.kind === "quotation") {
     if (
       /video banking/i.test(row.text) &&
@@ -84,3 +97,25 @@ export function checkProposal(claim, corpus) {
   );
   return conflict ? "conflict" : "documents";
 }
+const definitions = {
+  savings: {
+    path: "/blogs/open-2-savings-account-in-same-bank",
+    support:
+      /(?:^|\. )A savings account offers a safe and convenient way to store your money while earning interest on your deposits\. It provides liquidity, allowing you to access your funds whenever needed,/i,
+  },
+  deposit: {
+    path: "/blogs/how-to-build-diversified-investment-portfolio-with-fixed-deposits",
+    support:
+      /^Tenure diversification: Invest in FDs with varying tenures, ranging from short-term to long-term\./i,
+  },
+  dbu: {
+    path: "/digital-banking-units",
+    support:
+      /^A Digital Banking Unit \(DBU\) is a specialized banking outlet .*through self-service kiosks, assisted digital channels, and digital onboarding solutions\./i,
+  },
+  aadhaar: {
+    path: "/aadhaar-services",
+    support:
+      /^Visit select AU Small Finance Bank branches for Aadhaar enrolment and update services\.$/i,
+  },
+};

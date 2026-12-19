@@ -1,4 +1,16 @@
-# 19 December 2026 · ingestion and evidence release
+# 19 December 2026 · conversational answers and UX
+Continued from confirmed remote d97d5a2 on feature/au-navigator-round3. No crawl, deployment, paid API, generation model download or submission. Reused snapshot 7 with 13 sources. Keep AUTO_REFRESH off for the demo and respect the existing cooldown.
+
+## Completed and checked
+- The four manual prompts now have local Chrome regression coverage. Extracted definitions are gated by topic, source path, semantic wording patterns, content digest and age. Separate notices cover unsupported fees, rates and document exceptions. The 15-minute in-memory topic and locale state is isolated per tab.
+- node --test passed 20 tests, smoke.mjs passed six HTTP checks, verify-live.mjs passed and gate-eval.mjs kept the observed claim and rejected seven deliberate changes. Missing embeddings were simulated. Playwright verified the widget, lab, admin read, expanded English evidence, fee split, Hindi, Hinglish, auto language, follow-up, clear, independent tab and retry after simulated 503. Axe reported no violations in the answer view at 360, 390, 768 and 1280. Fixed a hidden heading, an ambiguous test locator and a regression on bare product searches.
+- Both modes matched 90/90 previously seen routes. Each returned 42 citations matching local text, URL and hash. No independent correctness or language rating. Six final turns used vector ranking in hybrid mode. Twenty simultaneous savings queries had no HTTP errors and lexical p95 55.7 ms. This one-answer workload bypassed vector inference. See submission JSON files.
+- Prettier passed. PowerPoint rendered all 13 slides locally. Inspected the exports and rechecked revised slides. See submission/DEMO.md and new definition, multipart, Hindi and rate screenshots.
+
+## Outstanding
+The local selection expires 24 hours after each check. No full-corpus claim. Constrained summaries depend on specific source wording and may abstain after revisions. Ambiguous and uncommon questions, auto language and mixed-script phrases still need wider testing. No independently scored held-out answers, consented microphone recordings or final demo recording. Next task is a bilingual blind evaluation of source support, qualifiers and task success. Review the bank restriction before future refreshes. No public release approval.
+
+## Archive · 19 December 2026 · ingestion and evidence release
 Previous verified branch head 4ae9da630e484d9a415044578a9b2d7d3c10f7b7. No cloud or submission.
 
 ## Verified

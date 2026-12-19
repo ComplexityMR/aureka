@@ -1,7 +1,18 @@
 # AU Navigator AI
 Independent AUReka 2026 UC1 prototype by doomslord, Aditya Goel and Manthan Duggar. Public information only. Do not enter personal information. Development build with a bounded sample.
 
-## Local Windows setup
+## Existing local demo
+
+With a fresh local snapshot and installed dependencies, use the following PowerShell commands. No bank crawl or model service is needed.
+
+    $env:AUTO_REFRESH = 'off'
+    $env:EMBEDDINGS = 'off'
+    node verify-live.mjs
+    node server.mjs
+
+See [the demonstration guide](submission/DEMO.md) for exact prompts. Auto detects Hindi and common Roman Hindi patterns. Explicit language selection takes precedence. The tab retains its topic and language for follow-ups. Clear chat erases the conversation, and the visible history expires after 15 minutes of inactivity. A new turn checks current evidence again. No conversation is persisted by the server.
+
+## Fresh Windows setup after crawl restrictions are cleared
 Node 24.13, npm, curl.exe and Chrome. Run from repository root in PowerShell.
 
     npm.cmd ci --ignore-scripts
@@ -27,7 +38,7 @@ With Ollama running, reserve about 640 MB for Qwen3 Embedding 0.6B plus runtime 
     node evaluate.mjs
     node server.mjs
 
-The API reranks eligible topic matches with reciprocal rank fusion. Two in-flight vector calls maximum. Missing vectors, busy runtime or timeout return lexical ordering. The service combines exact quotations with constrained multilingual templates for a verified AU Royale document requirement. There is no free-form LLM or paid API.
+The API reranks multiple eligible topic matches with reciprocal rank fusion. Two in-flight vector calls maximum. Missing vectors, busy runtime or timeout return lexical ordering. The service combines exact quotations with constrained multilingual templates for savings, fixed deposit, digital banking unit and Aadhaar service explanations, an AU Royale document requirement and a PDF locator. There is no free-form LLM or paid API.
 
 ## Same-origin integration
 Serve the versioned script and style sheet under the same origin. The host example is demo.html.
@@ -38,7 +49,7 @@ Serve the versioned script and style sheet under the same origin. The host examp
 Use left for alternate placement. Set WIDGET=off and restart to disable new launchers. Host CSS is shared and needs scoping before integration with another site. The iframe loads on first click. Voice uses browser SpeechRecognition after consent, may transmit audio externally and requires user review before sending. Type when unavailable.
 
 ## HTTP contract
-GET /health returns ready. GET /v1/config returns enabled and version. POST /v1/ask accepts application/json with question (1–250 characters), optional locale (en, hi, mixed) and optional context (savings, deposit, royale, dbu, aadhaar, norms). Returns status extracts, secure, refused or unknown, optional context, mode and results. Each result carries text, scope URL, id, snapshot job, hash and checked epoch milliseconds. Display answer as text and retain text for the original evidence. A locator can specify page. A hold signals a withheld fee or conflict. GET /v1/admin requires Bearer authentication and returns jobs, active, sources and outcomes. POST also requires matching Origin and X-Action refresh, pause, resume or rollback-N. GET /v1/lab/clear and /v1/lab/conflict return synthetic decisions only. Errors include 400 invalid, 401 missing token, 403 origin, 409 busy, 413 size, 415 content type and 429 shared budget.
+GET /health returns ready. GET /v1/config returns enabled and version. POST /v1/ask accepts application/json with question (1–250 characters), optional locale (en, hi, mixed) and optional context (savings, deposit, royale, dbu, aadhaar, norms). Returns status extracts, secure, refused or unknown, optional context, mode and results. Each result carries text, scope URL, id, snapshot job, hash and checked epoch milliseconds. Display answer as text and retain text for the original evidence. A locator can specify page. The language field identifies the answer locale. messages contains localized limitations with code, heading and body. Use official as the next-step link, never as proof of a withheld amount. The legacy hold field remains for fee and conflict checks. GET /v1/admin requires Bearer authentication and returns jobs, active, sources and outcomes. POST also requires matching Origin and X-Action refresh, pause, resume or rollback-N. GET /v1/lab/clear and /v1/lab/conflict return synthetic decisions only. Errors include 400 invalid, 401 missing token, 403 origin, 409 busy, 413 size, 415 content type and 429 shared budget.
 
 Run node deck.mjs to rebuild the editable draft from submission assets. See docs/BUILD_STATUS.md before any release.
 

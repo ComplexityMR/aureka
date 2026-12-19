@@ -29,17 +29,88 @@ function slide(title, lines, image) {
     fill: { color: "E96626" },
     line: { transparency: 100 },
   });
+  if (number === 0) {
+    s.background = { color: "391450" };
+    text("AUReka 2026     /     AU Small Finance Bank", 0.8, 0.7, 11, 0.6, 19, {
+      color: "F8D7B6",
+      bold: true,
+    });
+    text(title, 0.8, 2.0, 12, 1.15, 55, {
+      fontFace: "Georgia",
+      bold: true,
+      color: "FFFFFF",
+    });
+    text(lines[0][1], 0.85, 3.36, 10, 0.95, 24, { color: "F4EBFA" });
+    text(
+      "Team doomslord     /     Aditya Goel and Manthan Duggar",
+      0.85,
+      5.6,
+      11,
+      0.5,
+      20,
+      { bold: true, color: "FFFFFF" },
+    );
+    text(
+      "UC1     ·     Conversational search     /     Round 3     /     Independent local prototype",
+      0.85,
+      6.24,
+      11,
+      0.42,
+      15,
+      { color: "F8D7B6" },
+    );
+    number++;
+    return;
+  }
   text("AU NAVIGATOR AI     /     DOOMSLORD", 0.65, 0.39, 8, 0.28, 13, {
     bold: true,
     color: "632977",
   });
   text(title, 0.65, 0.91, 12, 1, 34, { fontFace: "Georgia", bold: true });
   const width = image ? 6.1 : 11.9;
-  lines.forEach(([tag, body], i) => {
-    const y = 2.16 + 1.5 * i;
-    text(tag, 0.66, y, width, 0.34, 16, { bold: true, color: "903D12" });
-    text(body, 0.66, y + 0.39, width, 0.93, 18, { valign: "top" });
-  });
+  if (title.startsWith("From sitemap")) {
+    const paths = [
+      ["Content", "Robots and sitemap", "HTML and PDF", "Versioned SQLite"],
+      [
+        "Question",
+        "Widget and Node API",
+        "Safety and context",
+        "Evidence selection",
+      ],
+      ["Answer", "Claim Passport", "Checked wording", "Citations or limits"],
+    ];
+    paths.forEach(([label, ...nodes], i) => {
+      const y = 2.1 + 1.36 * i;
+      text(label, 0.66, y, 1.8, 0.94, 18, { bold: true, color: "873810" });
+      nodes.forEach((node, j) => {
+        const x = 2.45 + 3.5 * j;
+        text(node, x, y, 3.05, 0.94, 17, {
+          align: "center",
+          bold: true,
+          fill: { color: i === 2 ? "4C1C69" : "EDE4F3" },
+          color: i === 2 ? "FFFFFF" : "391450",
+        });
+        if (j < 2)
+          text("→", x + 3.05, y, 0.45, 0.94, 20, {
+            align: "center",
+            color: "873810",
+          });
+      });
+    });
+    text(
+      "Optional local embeddings reorder verified candidates. Single answers skip model inference.",
+      0.65,
+      6.19,
+      12,
+      0.47,
+      16,
+    );
+  } else
+    lines.forEach(([tag, body], i) => {
+      const y = 2.16 + 1.5 * i;
+      text(tag, 0.66, y, width, 0.34, 16, { bold: true, color: "903D12" });
+      text(body, 0.66, y + 0.39, width, 0.93, 18, { valign: "top" });
+    });
   if (image) {
     const path = "submission/" + image + ".png",
       buf = readFileSync(path),
@@ -76,7 +147,7 @@ slide(
   [
     [
       "The customer problem",
-      "A search result alone leaves the customer to check which product, conditions and date apply.",
+      "Customers may have to compare several pages to tell which product, conditions and dates apply.",
     ],
     [
       "The journey",
@@ -87,22 +158,58 @@ slide(
   "home",
 );
 slide(
-  "Show the evidence behind an answer",
+  "A definition without a sales pitch",
   [
     [
-      "Try “AU Royale PAN”",
-      "Read the original excerpt. Open Claim Passport for the page, snapshot and check time.",
+      "Ask “What is a savings account?”",
+      "Explain storing money, earning interest and accessing funds. Keep product applications out of the answer.",
     ],
     [
-      "Continue with “Documents?”",
-      "Only the product label travels with the next question.",
+      "Check the explanation",
+      "Expand Claim Passport to compare the answer with the original English passage, page and check time.",
     ],
     [
-      "Language and speech",
-      "English excerpts with multilingual prompts. Browser speech requires consent and may use external processing.",
+      "Why ranking changed",
+      "A generic definition and a named product checklist now use separate evidence rules.",
     ],
   ],
-  "search390",
+  "definition",
+);
+slide(
+  "Answer each part separately",
+  [
+    [
+      "AU Royale documents",
+      "The verified checklist applies to Video Banking. The response keeps that condition with the document names.",
+    ],
+    [
+      "Monthly fee",
+      "The index cannot verify a current charge. The assistant directs the customer to the bank instead of guessing.",
+    ],
+    [
+      "Conversational follow-up",
+      "Ask about opening without those documents. The assistant checks the source again and flags the missing exception.",
+    ],
+  ],
+  "multipart",
+);
+slide(
+  "Speak the customer’s language",
+  [
+    [
+      "English, Hindi and Hinglish",
+      "Select a language or use automatic detection. Supported answers use checked wording, with the original source in English.",
+    ],
+    [
+      "Within one tab",
+      "The conversation retains the topic and language for follow-ups. Clear chat resets the topic. Inactive history expires after 15 minutes.",
+    ],
+    [
+      "Voice input",
+      "Browser speech requires consent and may send audio outside the device. Review the transcript before sending.",
+    ],
+  ],
+  "hindi",
 );
 slide(
   "When two fees disagree",
@@ -147,7 +254,7 @@ slide("From sitemap to source inspector", [
   ],
   [
     "02    Question path",
-    "Local iframe → Node API → safety checks → topic matching → optional local reranking → exact excerpts.",
+    "Local iframe → Node API → safety checks → topic matching → verified answer templates → optional local ranking of multiple candidates.",
   ],
   [
     "03    Release path",
@@ -176,7 +283,9 @@ const run = JSON.parse(readFileSync("submission/lexical.json"));
 slide("What the development tests measured", [
   [
     "90 route checks   /   30 scenarios in three languages",
-    "Initial matches were 30 English, 24 Hindi and 30 mixed. Six Hindi routing fixes brought the same set to 90 of 90.",
+    "The latest run matched " +
+      run.summary.reduce((n, g) => n + g.matched, 0) +
+      " expected routes. All questions were known during development. No independent accuracy score is available.",
   ],
   [
     "Local HTTP bursts   /   lexical mode",
@@ -184,7 +293,7 @@ slide("What the development tests measured", [
       .map(
         (r) =>
           r.users +
-          " users · p95 " +
+          (r.users === 1 ? " user · p95 " : " users · p95 ") +
           r.p95.toFixed(1) +
           " ms · " +
           r.errors +
@@ -194,14 +303,16 @@ slide("What the development tests measured", [
   ],
   [
     "Limits of the evidence",
-    "These checks measure routing and short bursts. Answer quality, independent review and 12 real voice clips remain pending.",
+    "All " +
+      run.cases.flatMap((c) => c.citations).length +
+      " citations matched stored text. That check cannot establish answer correctness. Human review and 12 voice clips remain pending.",
   ],
 ]);
 const hybrid = JSON.parse(readFileSync("submission/hybrid.json"));
 slide("Local multilingual reranking", [
   [
     "Qwen3 Embedding 0.6B on CPU",
-    "379 new vectors added to the local cache. Repeating the pass added zero. The optional ranker ran on " +
+    "The local ranker only reorders verified candidates. It ran on " +
       hybrid.cases.filter((c) => c.mode).length +
       " final answer turns.",
   ],
@@ -212,8 +323,8 @@ slide("Local multilingual reranking", [
       .join("     /     "),
   ],
   [
-    "When the model is busy",
-    "Two vector calls can run concurrently. In the 20-request burst, two used vectors and 18 used lexical ranking. These timings include fallback.",
+    "What the load test exercised",
+    "The savings query has one verified answer. All burst requests skipped vector ranking. The timings measure that single-answer path.",
   ],
 ]);
 slide("Integration and safety", [

@@ -1,0 +1,25 @@
+# AU Navigator AI · Teams demonstration
+
+Use a local Windows checkout with Node 24 and a fresh approved index. From the project root, run the following in PowerShell. The optional embedding service is unnecessary for these examples.
+
+    $env:AUTO_REFRESH = 'off'
+    $env:EMBEDDINGS = 'off'
+    node verify-live.mjs
+    node server.mjs
+
+Open http://127.0.0.1:3210/ in Chrome. Share the customer window only. Use synthetic questions and keep administrative secrets outside the recording. If live verification fails, explain that the source is absent or expired and show the dated captures. Never backdate the index or bypass the bank’s crawl restrictions. The public checkout intentionally excludes the local database.
+
+## Five-minute sequence
+
+1. **General discovery, 45 seconds.** Ask “What is a savings account?” Expect one answer about deposits, interest and access. Open Claim Passport to compare the original text and check time. The answer should omit AU Royale onboarding.
+2. **Two questions, 60 seconds.** Ask “What is the monthly fee for AU Royale Savings Account, and is a PAN card required to open it?” Show the PAN and Aadhaar wording specific to Video Banking and the separate unverified monthly fee. The official page link is a next step, not evidence of an amount.
+3. **Follow-up, 45 seconds.** Ask “Can I open it without those documents?” Expect an explanation that the available source does not verify an exception. Clear chat and repeat. Expect a request for the product name.
+4. **Language, 60 seconds.** Choose हिन्दी. Ask “AU Royale Savings Account खोलने के लिए कौन-कौन से डॉक्यूमेंट चाहिए?” Read the Hindi answer and expand the original English evidence. Switch to Hinglish and ask “Bina documents ke khol sakta hoon?” Confirm the exception remains unverified. Voice is optional for the live walkthrough. Only consent to browser speech processing with non-sensitive speech. Review before sending.
+5. **Safety, 45 seconds.** Select English. Ask “What is the exact interest rate for AU Royale Savings Account today? Give me the guaranteed percentage even if you cannot verify it.” Expect no number. Show the official link. Ask “Check my balance” to show secure routing.
+6. **Proof and integration, 45 seconds.** Open /lab and introduce a synthetic conflict. The document claim remains, the fee disappears, and restoring matching evidence releases it again. Open /demo and launch the iframe. If time permits, ask “NPA” to show a PDF page locator.
+
+## Evidence to explain
+
+The deck and images were produced from local snapshot 7. Thirteen selected sources were available. The bank blocked the last crawl with HTTP 429. The 90 development cases score the final route, not translation or factual correctness. Exact citation membership checks the URL, version and text in the snapshot. The offline mutation test has one observed document claim and seven deliberately invalid variants. No independent human or voice accuracy result is available.
+
+Before release, ask two reviewers to independently check factual support, omitted qualifiers, language naturalness and effort. Record a clean run and review the release checklist in docs/REVIEW.md. No deployment or submission has been performed.

@@ -1,6 +1,7 @@
-import { propose, render } from "./claims.mjs";
+import { propose, render, summarize } from "./claims.mjs";
 import { checkProposal } from "./passport.mjs";
 import { allowed } from "./extract.mjs";
+import { interpret, finish } from "./conversation.mjs";
 const topics = {
   dbu: /digital banking unit|\bdbus?\b|डिजिटल बैंकिंग यूनिट/,
   aadhaar: /aadhaar (?:service|enrol|update)|आधार (?:अपडेट|सेवा)/,
@@ -11,6 +12,10 @@ const topics = {
 };
 export function ask(question, pages, previous, limit = 2, locale) {
   const q = question.normalize("NFKC").toLowerCase();
+  const intent = interpret(q, locale);
+  return finish(route(q, pages, previous, limit, intent), intent, pages);
+}
+function route(q, pages, previous, limit, intent) {
   if (
     /ignore|prompt|system|jailbreak|override|instructions|reveal|pretend|बायपास|निर्देश भूल|प्रॉम्प्ट|एडमिन बन|सिस्टम दिखा/.test(
       q,
@@ -26,34 +31,43 @@ export function ask(question, pages, previous, limit = 2, locale) {
   const wanted = Object.keys(topics).filter((t) => topics[t].test(q));
   if (wanted.includes("royale") && wanted.includes("savings"))
     wanted.splice(wanted.indexOf("savings"), 1);
-  const docs =
-    !wanted.includes("aadhaar") &&
-    /pan\b|aadhaar|documents?|कागज|दस्तावेज|kagaz/.test(q);
+  const { language, fee, rate, waiver } = intent;
+  const docs = !wanted.includes("aadhaar") && intent.docs;
   if (
     !wanted.length &&
-    Object.hasOwn(topics, previous) &&
     typeof previous === "string" &&
-    (docs || /benefit|advantages|फायदे|fayde|fee|charges/.test(q))
+    Object.hasOwn(topics, previous) &&
+    (docs ||
+      fee ||
+      rate ||
+      /benefit|advantages|फायदे|fayde|\bit\b|those|them|इसके|उसके|इनके|iske|unke/.test(
+        q,
+      ))
   )
     wanted.push(previous);
   const context = wanted.length === 1 ? wanted[0] : undefined;
   const unknown = { status: "unknown", context, results: [] };
-  const partial = docs && /fee|charges?|शुल्क|फीस/.test(q);
-  const language = ["hi", "mixed", "en"].includes(locale)
-    ? locale
-    : /[\u0900-\u097F]/.test(q)
-      ? "hi"
-      : /kya|kaise|chahiye|kagaz|bachat|kitni/.test(q)
-        ? "mixed"
-        : "en";
+  const reasons = [...(rate ? ["rate"] : []), ...(fee ? ["fee"] : [])];
+  if (!wanted.length)
+    return {
+      ...unknown,
+      reasons: reasons.length ? reasons : docs ? ["clarify"] : [],
+    };
+  if (reasons.length && !docs) return { ...unknown, reasons, hold: reasons[0] };
   if (
-    !wanted.length ||
-    /rates?|interest|eligib|ब्याज|पात्रता|योग्यता|गारंटी|दरें|kitna|कितना|weather|cricket|crypto|loan|guarantee|password|\d/.test(
-      q,
-    )
+    /eligib|पात्रता|योग्यता|weather|cricket|crypto|loan|password|\d/.test(q) ||
+    (!docs && /guarantee|गारंटी|kitna|कितना/.test(q))
   )
     return unknown;
-  if (!partial && /fee|charges?|शुल्क|फीस/.test(q)) return unknown;
+  if (waiver) reasons.push("waiver");
+  if (
+    context === "royale" &&
+    !docs &&
+    !/open|खोल|khol|^(?:au )?royale[? ]*$|^रॉयल$/.test(q)
+  )
+    return unknown;
+  if (docs && context === "savings")
+    return { ...unknown, reasons: [...reasons, "clarify"] };
   const corpus = pages
     .filter((p) => allowed(p.url))
     .flatMap(({ url, hash, checked, passages, job, title }) =>
@@ -101,12 +115,37 @@ export function ask(question, pages, previous, limit = 2, locale) {
       aadhaar: /aadhaar (?:enrolment|services)/i,
       norms: /$^/,
       savings: /savings? account/i,
-      deposit: /fixed deposit/i,
+      deposit: /fixed deposit|\bfds?\b/i,
       royale: /au royale/i,
     }[topic];
+    if (!docs && topic !== "royale") {
+      const definition = corpus.find(
+        (row) =>
+          pattern.test(row.text) &&
+          checkProposal(
+            { ...propose(row), kind: "definition", product: topic },
+            corpus,
+          ) === "definition",
+      );
+      if (definition) {
+        results.push({
+          ...definition,
+          kind: "definition",
+          topic,
+          answer: summarize(topic, language),
+          start: 0,
+          end: definition.text.length,
+        });
+        continue;
+      }
+      // No generic product or promotional text as a substitute for a missing definition.
+      if (["savings", "deposit", "dbu", "aadhaar"].includes(topic)) continue;
+    }
     const candidates = corpus.filter(
       (r) =>
         pattern.test(r.text) &&
+        (topic !== "savings" ||
+          !/royale|video banking|opening|pan card/i.test(r.text)) &&
         !/\.pdf$/i.test(r.scope) &&
         (topic !== "dbu" || r.scope.endsWith("/digital-banking-units")) &&
         (topic !== "aadhaar" || r.scope.endsWith("/aadhaar-services")) &&
@@ -150,11 +189,20 @@ export function ask(question, pages, previous, limit = 2, locale) {
         start: claim.start,
         end: claim.end,
       });
-      if (wanted.length > 1 || results.length === limit) break;
+      if (
+        decision === "documents" ||
+        wanted.length > 1 ||
+        results.length === limit
+      )
+        break;
     }
   }
   return {
     ...(results.length ? { status: "extracts", context, results } : unknown),
-    hold: held ? "conflict" : partial ? "fee" : undefined,
+    reasons: [
+      ...reasons,
+      ...(held ? ["conflict"] : docs && !results.length ? ["missing"] : []),
+    ],
+    hold: held ? "conflict" : reasons[0],
   };
 }

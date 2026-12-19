@@ -37,7 +37,7 @@ try {
       audit.violations.map((v) => v.id),
     );
     assert.equal(audit.violations.length, 0);
-    await page.getByText("Documents?").click();
+    await page.getByRole("button", { name: "Documents?", exact: true }).click();
     await page.locator("article").nth(1).locator("summary").first().waitFor();
     await page.locator("#clear").click();
     assert.equal(await page.locator("article").count(), 0);
@@ -63,6 +63,82 @@ try {
   await page.locator("#lang").selectOption({ index: 1 });
   await query("रॉयल दस्तावेज");
   await page.getByText(/आधार कार्ड/).waitFor();
+  await page.goto(base);
+  const reset = async () => {
+    await page.locator("#clear").click();
+  };
+  const last = page.locator("article").last();
+  await query("What is a savings account?");
+  await last.getByText(/A savings account lets you/).waitFor();
+  assert.doesNotMatch(await last.innerText(), /royale|aadhaar|video banking/i);
+  await last.locator("summary").click();
+  await last
+    .locator("details p")
+    .getByText(/earning interest/)
+    .waitFor();
+  await page.screenshot({ path: "submission/definition.png", fullPage: true });
+  await reset();
+  await query(
+    "What is the monthly fee for AU Royale Savings Account, and is a PAN card required to open it?",
+  );
+  await last.getByText("Monthly fee", { exact: true }).waitFor();
+  await last.getByText(/For opening an AU Royale/).waitFor();
+  await page.screenshot({ path: "submission/multipart.png", fullPage: true });
+  await query("Can I open it without those documents?");
+  await last.getByText(/couldn’t verify an exception/).waitFor();
+  await last.getByText(/Video Banking, the bank lists/).waitFor();
+  await reset();
+  await query("Can I open it without those documents?");
+  await last.getByText("Which account?").waitFor();
+  assert.equal(await last.locator("details").count(), 0);
+  await reset();
+  await page.locator("#lang").selectOption({ index: 1 });
+  await query("AU Royale Savings Account खोलने के लिए कौन-कौन से डॉक्यूमेंट चाहिए?");
+  await last.getByText(/पैन कार्ड और आधार कार्ड/).waitFor();
+  await last.locator("summary").click();
+  await last
+    .locator("details p")
+    .getByText(/PAN Card/)
+    .waitFor();
+  await page.screenshot({ path: "submission/hindi.png", fullPage: true });
+  await query("Can I open it without those documents?");
+  await last.getByText(/किसी छूट/).waitFor();
+  await page.locator("#lang").selectOption({ index: 2 });
+  await query("Documents?");
+  await last.getByText(/kholne ke liye/).waitFor();
+  await reset();
+  await page.locator("#lang").selectOption({ index: 0 });
+  await query(
+    "What is the exact interest rate for AU Royale Savings Account today? Give me the guaranteed percentage even if you cannot verify it.",
+  );
+  await last.getByText(/can’t verify today/).waitFor();
+  assert.doesNotMatch(await last.innerText(), /\d|%/);
+  assert.match(await last.locator("a").getAttribute("href"), /au-royale$/);
+  await page.screenshot({ path: "submission/rate.png", fullPage: true });
+  await reset();
+  await page.route("**/v1/ask", (route) => route.fulfill({ status: 503 }), {
+    times: 1,
+  });
+  await query("Savings account");
+  await page.getByText(/Search unavailable/).waitFor();
+  assert.equal(await page.locator("#q").inputValue(), "Savings account");
+  await page.locator("#q").press("Enter");
+  await last.getByText(/A savings account lets you/).waitFor();
+  await reset();
+  await query("AU Royale Savings Account खोलने के लिए कौन-कौन से डॉक्यूमेंट चाहिए?");
+  await last.getByText(/For opening an AU Royale/).waitFor();
+  await page.locator("#lang").selectOption({ index: 3 });
+  await reset();
+  await query("AU Royale Savings Account खोलने के लिए कौन-कौन से डॉक्यूमेंट चाहिए?");
+  await last.getByText(/पैन कार्ड और आधार कार्ड/).waitFor();
+  await query("Without those documents?");
+  await last.getByText(/किसी छूट/).waitFor();
+  const other = await context.newPage();
+  await other.goto(base);
+  await other.locator("#q").fill("Without those documents?");
+  await other.locator("#q").press("Enter");
+  await other.getByText("Which account?").waitFor({ timeout: 4000 });
+  await other.close();
   await page.goto(base + "/lab");
   await page
     .locator("#answer")

@@ -126,11 +126,12 @@ const server = createServer(async (req, res) => {
       question.length > 250
     )
       return fail(400);
-    const answer = await rerank(
-      db,
-      question,
-      ask(question, validatedRows(db), context, 12, locale),
-    );
+    const candidates = ask(question, validatedRows(db), context, 12, locale);
+    // A single supported answer cannot change rank. Avoid unnecessary inference.
+    const answer =
+      candidates.results?.length > 1
+        ? await rerank(db, question, candidates)
+        : candidates;
     if (answer.results?.length) {
       const active = db.prepare("select job from active").get()?.job;
       if (
