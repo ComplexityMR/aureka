@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
-import { open, report, activate, rows } from "./store.mjs";
+import { open, report, activate, validatedRows, blocked } from "./store.mjs";
 import { experiment } from "./lab.mjs";
 import { rerank } from "./vectors.mjs";
 import { ask } from "./search.mjs";
@@ -21,12 +21,16 @@ const files = {
 let budget = 150,
   child;
 setInterval(() => (budget = 150), 60000).unref();
-function refresh() {
-  if (child) return false;
-  child = spawn(process.execPath, ["crawl.mjs"], {
-    windowsHide: true,
-    stdio: "ignore",
-  });
+function refresh(resume = false) {
+  if (child || blocked(db)) return false;
+  child = spawn(
+    process.execPath,
+    resume ? ["crawl.mjs", "--resume"] : ["crawl.mjs"],
+    {
+      windowsHide: true,
+      stdio: "ignore",
+    },
+  );
   child.once("error", () => (child = null));
   child.once("exit", () => (child = null));
   return true;
@@ -71,7 +75,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.url === "/health")
       return send({
-        ready: rows(db).some((r) => Date.now() - r.checked < 86400000),
+        ready: validatedRows(db).some((r) => Date.now() - r.checked < 86400000),
       });
     if (req.url === "/v1/config")
       return send({ enabled: process.env.WIDGET !== "off", version: 1 });
@@ -86,12 +90,22 @@ const server = createServer(async (req, res) => {
         req.headers.authorization !== "Bearer " + key
       )
         return fail(401);
-      if (req.method === "GET") return send(report(db));
+      if (req.method === "GET")
+        return send({ ...report(db), blocked: blocked(db) });
       if (req.method !== "POST" || req.headers.origin !== origin)
         return fail(403);
       const action = req.headers["x-action"];
-      if (action === "refresh") {
-        if (!refresh()) return fail(409);
+      if (action === "pause") {
+        if (
+          !db
+            .prepare(
+              "update runs set paused=1 where job in (select id from jobs where state='running')",
+            )
+            .run().changes
+        )
+          return fail(409);
+      } else if (action === "refresh" || action === "resume") {
+        if (!refresh(action === "resume")) return fail(409);
       } else if (/^rollback-\d+$/.test(action))
         activate(db, Number(action.slice(9)));
       else return fail(400);
@@ -105,7 +119,7 @@ const server = createServer(async (req, res) => {
       data += chunk;
       if (data.length > 1500) return fail(413);
     }
-    const { question, context } = JSON.parse(data);
+    const { question, context, locale } = JSON.parse(data);
     if (
       typeof question !== "string" ||
       !question.trim() ||
@@ -115,7 +129,7 @@ const server = createServer(async (req, res) => {
     const answer = await rerank(
       db,
       question,
-      ask(question, rows(db), context, 12),
+      ask(question, validatedRows(db), context, 12, locale),
     );
     if (answer.results?.length) {
       const active = db.prepare("select job from active").get()?.job;

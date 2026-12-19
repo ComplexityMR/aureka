@@ -1,4 +1,15 @@
-# 18 December 2026 · implementation checkpoint
+# 19 December 2026 · ingestion and evidence release
+Previous verified branch head 4ae9da630e484d9a415044578a9b2d7d3c10f7b7. No cloud or submission.
+
+## Verified
+Version 3 schema, durable URL outcomes, page titles, content hashes, canonical checks, bounded text PDF subprocess, simple HTML tables and protected pause/resume controls. Job 3 extracted 12 distinct pages from 25 attempts. Job 4 discovered 3151 filtered sitemap paths plus linked PDFs. It paused at 12 and resumed for four more. 3159 entries still pending including additional PDF discoveries. One linked file carried a restriction label. Removed its unpublished content, excluded the path and added classification checks. One policy PDF was unreadable. No restricted text was activated.
+Job 5 stopped on HTTP 429. Job 6 failed a negative control when changed evidence fell through to a quotation. Fixed the fallback. Job 7 is active with ten selected records from job 3 and three from job 4, including a page-specific public PDF citation. Check times preserved. No source from failed jobs. 13 selected records does not imply full coverage.
+All 16 automated tests, six API smoke checks, verify-live and Chrome/axe at four widths passed. Verified Hindi template, partial release and PDF link. Offline gate mutation test retained one observed claim and rejected seven corruptions. No live numeric rows met the strict fact schema. The 90 known route examples matched in both modes. 379 new vectors, 0 on repeat. Hybrid 20-user burst p95 142 ms, zero HTTP errors, two vector calls and 18 lexical fallbacks. npm audit clean, Prettier passed. Updated 11-slide draft and screenshots. Slide XML count checked, slide rendering not verified.
+
+## Blocker and next work
+Respect the bank block. Job 5 finished around 16:08 IST on 19 Dec. Do not retry before the 24-hour local cooldown expires and scope is reviewed. Job 4 remains paused. A long pause means earlier rows will become stale, so start a new staged sweep when permitted if the first rows are overdue. Check failed extractions and coverage before publication. No all-site SLA demonstrated. Next independent work includes stricter topic matching, broader fact schemas, PDF layout and scanned-page review, blind human gold labels, real voice tests and recording. No general LLM synthesis, semantic entailment or production approval. See README and requirements-traceability.
+
+## Archive · 18 December 2026 · implementation checkpoint
 Initial verified remote f9913bb on feature/au-navigator-round3. Private origin initially empty. Preflight and all four references reviewed. Windows Node 24.13, Ryzen 5600H, 16 GB RAM and RTX 3050 4 GB. Docker offline.
 
 ## Executed

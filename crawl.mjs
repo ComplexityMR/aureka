@@ -1,36 +1,62 @@
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { setTimeout as pause } from "node:timers/promises";
 import robotsParser from "robots-parser";
 import { indexVectors } from "./vectors.mjs";
-import { open, activate, rows } from "./store.mjs";
-import { host, allowed, parseMap, extract } from "./extract.mjs";
+import { open, activate, rows, blocked } from "./store.mjs";
+import { host, allowed, parseMap } from "./extract.mjs";
+import { enqueue, next, parseContent, savePage } from "./ingest.mjs";
+
 const db = open(),
   agent = "AUNavigatorResearch/1.0";
-db.prepare(
-  "update jobs set state='interrupted' where state='running' and started<?",
-).run(Date.now() - 3600000);
-const id = db
-  .prepare("insert into jobs(started,state) values(?,'running')")
-  .run(Date.now()).lastInsertRowid;
-let rules;
-function permitted(url) {
-  return (
-    allowed(url) &&
-    rules.isAllowed(url, agent) === true &&
-    !url.includes("sample-homepage")
+if (blocked(db))
+  throw Error(
+    "Crawl paused after a site block. Review scope before retrying after 24 hours.",
   );
-}
-async function get(url, hops = 0) {
+db.prepare(
+  "update jobs set state='paused' where state='running' and id in (select job from runs where heartbeat<?) and exists(select 1 from outcomes where job=jobs.id and state='pending')",
+).run(Date.now() - 600000);
+const resume = process.argv.includes("--resume");
+const id = resume
+  ? db.prepare("select max(id) id from jobs where state='paused'").get().id
+  : db
+      .prepare("insert into jobs(started,state) values(?,'running')")
+      .run(Date.now()).lastInsertRowid;
+if (
+  resume &&
+  (!id ||
+    !db
+      .prepare("update jobs set state='running' where id=? and state='paused'")
+      .run(id).changes)
+)
+  throw Error("No paused run");
+if (!resume)
+  db.prepare("insert into runs values(?,?,?,0,?)").run(
+    id,
+    process.env.CRAWL_SCOPE === "full" ? "full" : "sample",
+    Number(process.env.STAGE_ONLY === "on"),
+    Date.now(),
+  );
+const run = db.prepare("select * from runs where job=?").get(id);
+const full = run.scope === "full";
+db.prepare("update runs set paused=0 where job=?").run(id);
+let remaining = Number(process.env.CRAWL_BATCH || Infinity);
+let rules,
+  stop = false;
+process.on("SIGINT", () => (stop = true));
+const permitted = (url) => allowed(url) && rules.isAllowed(url, agent) === true;
+async function get(url, hops = 0, retry = 0) {
   if (hops > 4 || (rules && !permitted(url))) throw Error("scope");
-  await pause(Math.max(1500, 1000 * (rules?.getCrawlDelay(agent) || 0)));
+  await pause(
+    Math.max(1500, 1000 * (rules?.getCrawlDelay(agent) || 0)) * 2 ** retry,
+  );
   const output = execFileSync(
     "curl.exe",
     [
       "-q",
       "-sS",
       "--max-time",
-      "15",
+      "18",
       "--max-filesize",
       "5000000",
       "-A",
@@ -39,82 +65,130 @@ async function get(url, hops = 0) {
       "\n%{http_code}\n%{redirect_url}",
       url,
     ],
-    { encoding: "utf8", maxBuffer: 5100000 },
+    { maxBuffer: 5100000, timeout: 22000 },
   );
-  const [, body, status, to] = output.match(/^([\s\S]*)\n(\d{3})\n(.*)$/);
+  const end = output.lastIndexOf(10),
+    start = output.lastIndexOf(10, end - 1);
+  const status = output
+      .subarray(start + 1, end)
+      .toString()
+      .trim(),
+    to = output
+      .subarray(end + 1)
+      .toString()
+      .trim();
   if (to && rules) return get(to, hops + 1);
+  if (["502", "504"].includes(status) && retry < 2)
+    return get(url, hops, retry + 1);
   if (status !== "200") throw Error(status);
-  return { body, url };
+  return { body: output.subarray(0, start), url };
 }
 try {
   const robot = host + "/robots.txt";
-  rules = robotsParser(robot, (await get(robot)).body);
-  const maps = new Set(rules.getSitemaps().filter(allowed)),
-    pages = new Set();
-  let excluded = 0;
-  for (const map of maps) {
-    if (maps.size > 10) throw Error("limit");
-    const { nested, urls } = parseMap((await get(map)).body);
-    for (const url of urls)
-      if (permitted(url)) (nested ? maps : pages).add(url);
-      else excluded++;
-  }
-  db.prepare("update jobs set eligible=?,excluded=? where id=?").run(
-    pages.size,
-    excluded,
-    id,
-  );
-  const sample = new Set(
-    [
+  rules = robotsParser(robot, (await get(robot)).body.toString());
+  if (!resume) {
+    const maps = new Set(rules.getSitemaps().filter(allowed)),
+      pages = new Set();
+    let excluded = 0;
+    for (const map of maps) {
+      if (maps.size > 100) throw Error("limit");
+      const { body } = await get(map);
+      const xml =
+        body[0] === 31 ? gunzipSync(body, { maxOutputLength: 15000000 }) : body;
+      const { nested, urls } = parseMap(xml.toString());
+      for (const url of urls)
+        if (permitted(url)) (nested ? maps : pages).add(url);
+        else excluded++;
+    }
+    db.prepare("update jobs set eligible=?,excluded=? where id=?").run(
+      pages.size,
+      excluded,
+      id,
+    );
+    const sample = [
+      /\/digital-banking-units$/,
+      /\/aadhaar-services$/,
       /premium-banking.*savings-account/,
       /personal-banking.*savings-account/,
       /personal-banking.*fixed-deposit/,
       /blogs.*savings-account/,
       /blogs.*fixed-deposit/,
+      /\.pdf$/i,
     ].flatMap((pattern) =>
       [...pages].filter((x) => pattern.test(x)).slice(0, 5),
-    ),
-  );
-  for (const link of sample) {
-    let state = "failed";
-    try {
-      const { body, url } = await get(link);
-      const passages = extract(body, url);
-      if (passages.length) {
-        const data = JSON.stringify(passages),
-          hash = createHash("sha256").update(data).digest("hex");
-        const changed = db
-          .prepare("insert or ignore into versions values(?,?)")
-          .run(hash, data).changes;
-        state = db
-          .prepare("insert or ignore into snapshot values(?,?,?,?)")
-          .run(id, url, hash, Date.now()).changes
-          ? changed
-            ? "new"
-            : "unchanged"
-          : "duplicate";
-      } else state = "empty";
-    } catch (e) {
-      state = /^\d{3}$/.test(e.message) ? e.message : "failed";
+    );
+    enqueue(db, id, full ? pages : sample);
+  }
+  let link;
+  while ((link = next(db, id))) {
+    db.prepare("update runs set heartbeat=? where job=?").run(Date.now(), id);
+    if (
+      stop ||
+      remaining-- <= 0 ||
+      db.prepare("select paused from runs where job=?").get(id).paused
+    ) {
+      db.prepare("update jobs set state='paused' where id=?").run(id);
+      process.exit(0);
     }
-    db.prepare("insert into outcomes values(?,?,?)").run(id, link, state);
-    console.log(state, link);
+    let state;
+    try {
+      if (
+        /signator|direct-selling-agent|employee|unclaimed|defaulter/i.test(link)
+      )
+        throw Error("excluded");
+      const { body, url } = await get(link);
+      const page = parseContent(body, url);
+      if (page.target.replace(/\/$/, "") !== url.replace(/\/$/, ""))
+        throw Error("canonical");
+      if (!permitted(page.target)) throw Error("canonical");
+      enqueue(
+        db,
+        id,
+        page.pdfs.filter(
+          (u) =>
+            permitted(u) &&
+            (full || /asset-classification-norms\.pdf$/i.test(u)),
+        ),
+      );
+      state = savePage(db, id, page);
+    } catch (e) {
+      state = ["excluded", "canonical"].includes(e.message)
+        ? e.message
+        : /^\d{3}$/.test(e.message)
+          ? e.message
+          : /\.pdf$/i.test(link)
+            ? "unreadable-pdf"
+            : "failed";
+    }
+    db.prepare("update outcomes set state=? where job=? and url=?").run(
+      state,
+      id,
+      link,
+    );
+    console.log(id, state, link);
     if (["403", "429", "503"].includes(state)) throw Error("blocked");
   }
   const count = db
     .prepare("select count(*) n from snapshot where job=?")
     .get(id).n;
   if (!count) throw Error("empty");
-  db.prepare("update jobs set finished=?,state='ready' where id=?").run(
-    Date.now(),
-    id,
-  );
+  if (
+    db
+      .prepare("select count(*) n from outcomes where job=? and state='failed'")
+      .get(id).n > 0
+  )
+    db.prepare("update runs set staged=1 where job=?").run(id);
   if (process.env.EMBEDDINGS === "on")
     await indexVectors(db, rows(db, id)).catch(() =>
       console.warn("Lexical fallback"),
     );
-  activate(db, id);
-  console.log({ eligible: pages.size, excluded, count, id });
+  db.prepare("update jobs set finished=?,state='ready' where id=?").run(
+    Date.now(),
+    id,
+  );
+  if (!db.prepare("select staged from runs where job=?").get(id).staged)
+    activate(db, id);
+  console.log({ count, id });
 } catch (e) {
   db.prepare("update jobs set finished=?,state='failed' where id=?").run(
     Date.now(),

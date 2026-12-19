@@ -6,6 +6,8 @@ Node 24.13, npm, curl.exe and Chrome. Run from repository root in PowerShell.
 
     npm.cmd ci --ignore-scripts
     node crawl.mjs
+    node verify-live.mjs
+    node gate-eval.mjs
     node --test
     node smoke.mjs
     node browser.mjs
@@ -25,7 +27,7 @@ With Ollama running, reserve about 640 MB for Qwen3 Embedding 0.6B plus runtime 
     node evaluate.mjs
     node server.mjs
 
-The API reranks eligible topic matches with reciprocal rank fusion. Two in-flight vector calls maximum. Missing vectors, busy runtime or timeout return lexical ordering. This is extractive search. No generative model or paid API is configured.
+The API reranks eligible topic matches with reciprocal rank fusion. Two in-flight vector calls maximum. Missing vectors, busy runtime or timeout return lexical ordering. The service combines exact quotations with constrained multilingual templates for a verified AU Royale document requirement. There is no free-form LLM or paid API.
 
 ## Same-origin integration
 Serve the versioned script and style sheet under the same origin. The host example is demo.html.
@@ -36,6 +38,15 @@ Serve the versioned script and style sheet under the same origin. The host examp
 Use left for alternate placement. Set WIDGET=off and restart to disable new launchers. Host CSS is shared and needs scoping before integration with another site. The iframe loads on first click. Voice uses browser SpeechRecognition after consent, may transmit audio externally and requires user review before sending. Type when unavailable.
 
 ## HTTP contract
-GET /health returns ready. GET /v1/config returns enabled and version. POST /v1/ask accepts application/json with question (1–250 characters) and optional context (savings, deposit, royale). Returns status extracts, secure, refused or unknown, optional context, mode and results. Each result carries text, scope URL, id, snapshot job, hash and checked epoch milliseconds. GET /v1/admin requires Bearer authentication and returns jobs, active, sources and outcomes. POST also requires matching Origin and X-Action refresh or rollback-N. GET /v1/lab/clear and /v1/lab/conflict return synthetic decisions only. Errors include 400 invalid, 401 missing token, 403 origin, 409 busy, 413 size, 415 content type and 429 shared budget.
+GET /health returns ready. GET /v1/config returns enabled and version. POST /v1/ask accepts application/json with question (1–250 characters), optional locale (en, hi, mixed) and optional context (savings, deposit, royale, dbu, aadhaar, norms). Returns status extracts, secure, refused or unknown, optional context, mode and results. Each result carries text, scope URL, id, snapshot job, hash and checked epoch milliseconds. Display answer as text and retain text for the original evidence. A locator can specify page. A hold signals a withheld fee or conflict. GET /v1/admin requires Bearer authentication and returns jobs, active, sources and outcomes. POST also requires matching Origin and X-Action refresh, pause, resume or rollback-N. GET /v1/lab/clear and /v1/lab/conflict return synthetic decisions only. Errors include 400 invalid, 401 missing token, 403 origin, 409 busy, 413 size, 415 content type and 429 shared budget.
 
 Run node deck.mjs to rebuild the editable draft from submission assets. See docs/BUILD_STATUS.md before any release.
+
+## Scope and recovery
+The bank returned HTTP 429 on 19 December. No further requests were sent in that run. Do not retry while restrictions apply. Local job history enforces a 24-hour cooldown for recorded 403, 429 and 503 outcomes. During the cooldown use existing fresh evidence, or run node --test on a clean checkout. The checkout intentionally has no bank content and cannot reconstruct the demo offline. Live validation requires the specific pages and public PDF to remain retrievable. When the last successful check is older than a day, expect abstentions.
+
+Default discovery follows public robots sitemaps on www.au.bank.in, limits HTML to a sample and follows the linked education PDF if available. To process the broader filtered queue only when permitted, set CRAWL_SCOPE=full and STAGE_ONLY=on in the environment before running node crawl.mjs. CRAWL_BATCH limits the number of URL outcomes per invocation. Ctrl+C requests a pause between pages. Run node crawl.mjs --resume to continue the latest paused queue after reviewing scope. Resume reads robots again. Stop on a new restriction. Admin status exposes pending counts and recent URL outcomes. The default automatic cadence applies only to the configured scope.
+
+Use node verify-live.mjs N to check a ready version before activating it in /admin. The local maintenance command node curate.mjs A B accepts reviewed job IDs. It builds a separate selection from ready records and three explicitly selected public service paths in a paused job. Review the source rows first. It excludes failed jobs, preserves source timestamps, checks content digests, runs live validation and leaves publication to the operator. Job IDs are machine-specific. Never treat a curated selection as a completed sweep.
+
+Try AU Royale PAN and monthly fee, NPA, Digital Banking Unit and Aadhaar services. node gate-eval.mjs records a mutation test, separate from the 90 routing examples. PDF.js provides isolated text extraction, pdf-lib creates synthetic test documents. See package-lock.json for versions and licences.

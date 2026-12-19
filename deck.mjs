@@ -122,10 +122,28 @@ slide(
   ],
   "lab",
 );
+slide(
+  "Evidence checks on downloaded pages",
+  [
+    [
+      "One real claim, seven controlled changes",
+      "The gate retained the observed document requirement and rejected all seven altered cases.",
+    ],
+    [
+      "A PDF citation with a page number",
+      "The assistant points to the document heading. It withholds financial thresholds and incomplete table rows.",
+    ],
+    [
+      "What remains unmeasured",
+      "This offline stress test cannot estimate real-world hallucination rates. Independent review remains pending.",
+    ],
+  ],
+  "pdf",
+);
 slide("From sitemap to source inspector", [
   [
     "01    Content path",
-    "Robots and sitemap checks → sequential HTML extraction → content hashes → versioned SQLite snapshots.",
+    "Robots and sitemap checks → HTML and PDF extraction → content hashes → versioned SQLite snapshots.",
   ],
   [
     "02    Question path",
@@ -141,11 +159,11 @@ slide(
   [
     [
       "3,151 filtered paths",
-      "A bounded run sampled 25 URLs. Eleven distinct pages entered snapshot 2.",
+      "The local release uses 13 selected sources, including a PDF. Full coverage remains unverified.",
     ],
     [
-      "12 empty  •  2 duplicates",
-      "Empty means no qualifying excerpt. It does not imply the original page was blank.",
+      "Rate-limited refresh",
+      "An HTTP 429 stopped the last sweep. The incomplete job stayed inactive.",
     ],
     [
       "Operations",
@@ -183,7 +201,7 @@ const hybrid = JSON.parse(readFileSync("submission/hybrid.json"));
 slide("Local multilingual reranking", [
   [
     "Qwen3 Embedding 0.6B on CPU",
-    "80 unique passages indexed. A second pass reused all 80. The optional ranker ran on " +
+    "379 new vectors added to the local cache. Repeating the pass added zero. The optional ranker ran on " +
       hybrid.cases.filter((c) => c.mode).length +
       " final answer turns.",
   ],

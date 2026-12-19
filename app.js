@@ -108,7 +108,11 @@ form.onsubmit = async (event) => {
     const response = await fetch("/v1/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, context }),
+      body: JSON.stringify({
+        question,
+        context,
+        locale: ["en", "hi", "mixed"][lang.selectedIndex],
+      }),
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]),
     });
     if (!response.ok) throw Error();
@@ -143,7 +147,7 @@ form.onsubmit = async (event) => {
       box,
     );
     for (const row of answer.results || []) {
-      node("p", row.text, box);
+      node("p", row.answer || row.text, box);
       const details = node("details", "", box);
       node("summary", "Claim Passport · Inspect source", details);
       node(
@@ -158,14 +162,28 @@ form.onsubmit = async (event) => {
       );
       node(
         "p",
-        "The excerpt above comes from this page. Check the original for current terms and linked steps.",
+        row.kind === "documents" || row.kind === "locator"
+          ? row.text
+          : "Check the original for current terms and linked steps.",
         details,
       );
       const a = node("a", new URL(row.scope).pathname + " ↗", details);
-      a.href = row.scope;
+      a.href = row.scope + (row.page ? "#page=" + row.page : "");
       a.rel = "noreferrer";
       a.target = "_blank";
     }
+    if (answer.hold)
+      node(
+        "p",
+        answer.hold === "fee"
+          ? tr(
+              "Fee withheld. I could not verify current charges.",
+              "शुल्क की पुष्टि नहीं हुई।",
+              "Fee verify nahi hui.",
+            )
+          : "The sources differ. Check directly with the bank.",
+        box,
+      );
     q.value = "";
     status.textContent = "";
     suggestions();

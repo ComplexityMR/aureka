@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { inspectFacts } from "./facts.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 export function open(path = "data/index.db") {
@@ -10,7 +12,10 @@ create table if not exists outcomes(job integer,url text,state text,primary key(
 create table if not exists versions(hash text primary key, passages text);
 create table if not exists snapshot(job integer,url text,hash text,checked integer,primary key(job,url),unique(job,hash));
 create table if not exists active(slot integer primary key check(slot=1),job integer);
-pragma user_version=1;`);
+create table if not exists titles(job integer,url text,title text,primary key(job,url));
+create index if not exists queue on outcomes(job,state);
+create table if not exists runs(job integer primary key, scope text, staged integer, paused integer default 0, heartbeat integer);
+pragma user_version=3;`);
   return db;
 }
 export function rows(
@@ -18,8 +23,16 @@ export function rows(
   job = db.prepare("select job from active").get()?.job ?? 0,
 ) {
   return db
-    .prepare("select * from snapshot join versions using(hash) where job=?")
+    .prepare(
+      "select snapshot.*,versions.passages,titles.title from snapshot join versions using(hash) left join titles using(job,url) where snapshot.job=?",
+    )
     .all(job);
+}
+export function validatedRows(db) {
+  return rows(db).filter(
+    (row) =>
+      createHash("sha256").update(row.passages).digest("hex") === row.hash,
+  );
 }
 export function activate(db, id) {
   const result = db
@@ -31,14 +44,33 @@ export function activate(db, id) {
 }
 export function report(db) {
   return {
-    jobs: db.prepare("select * from jobs order by id desc limit 20").all(),
+    facts: inspectFacts(rows(db)),
+    jobs: db
+      .prepare(
+        "select jobs.*,runs.scope,runs.staged from jobs left join runs on jobs.id=runs.job order by id desc limit 20",
+      )
+      .all(),
     active: db.prepare("select job from active").get()?.job,
     sources: rows(db).map(({ passages, ...s }) => ({
       ...s,
       stale: Date.now() - s.checked >= 86400000,
     })),
+    counts: db
+      .prepare(
+        "select job,state,count(*) n from outcomes group by job,state order by job desc limit 120",
+      )
+      .all(),
     outcomes: db
-      .prepare("select * from outcomes order by job desc limit 100")
+      .prepare(
+        "select * from outcomes where state!='pending' order by job desc,rowid desc limit 200",
+      )
       .all(),
   };
+}
+export function blocked(db) {
+  return !!db
+    .prepare(
+      "select 1 from jobs join outcomes on jobs.id=outcomes.job where outcomes.state in ('429','403','503') and jobs.finished>? limit 1",
+    )
+    .get(Date.now() - 86400000);
 }

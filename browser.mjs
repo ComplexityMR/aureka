@@ -43,6 +43,26 @@ try {
     assert.equal(await page.locator("article").count(), 0);
     await page.locator("#mic").click();
   }
+  await page.goto(base);
+  async function query(question) {
+    await page.locator("#q").fill(question);
+    await page.locator("#q").press("Enter");
+  }
+  await query("AU Royale PAN and monthly fee");
+  await page.getByText(/Fee withheld/).waitFor();
+  await page.getByText(/For opening an AU Royale/).waitFor();
+  await page.locator("#clear").click();
+  await query("NPA");
+  await page.locator("summary").click();
+  assert.match(
+    await page.locator("details a").getAttribute("href"),
+    /\.pdf#page=1$/,
+  );
+  await page.screenshot({ path: "submission/pdf.png", fullPage: true });
+  await page.locator("#clear").click();
+  await page.locator("#lang").selectOption({ index: 1 });
+  await query("रॉयल दस्तावेज");
+  await page.getByText(/आधार कार्ड/).waitFor();
   await page.goto(base + "/lab");
   await page
     .locator("#answer")

@@ -17,14 +17,18 @@ async function update(action) {
       return;
     }
     const data = await r.json();
-    out.textContent = "";
+    out.textContent = data.blocked
+      ? "Crawl paused after a site restriction. No retry for 24 hours."
+      : "";
     const current = data.jobs.find((j) => j.id === data.active);
     const summary = document.createElement("article");
     summary.textContent = current
       ? data.sources.length +
         " indexed / " +
         current.eligible +
-        " eligible · " +
+        (current.scope === "reviewed"
+          ? " selected for local review · "
+          : " eligible · ") +
         current.excluded +
         " excluded · " +
         data.sources.filter((s) => s.stale).length +
@@ -32,6 +36,21 @@ async function update(action) {
         new Date(current.finished).toLocaleString()
       : "No active snapshot";
     list.append(summary);
+    const facts = document.createElement("details"),
+      label = document.createElement("summary");
+    label.textContent =
+      data.facts.length +
+      " scoped numeric rows · " +
+      data.facts.filter((f) => f.reason === "conflict").length +
+      " flagged conflicts";
+    facts.append(label);
+    for (const fact of data.facts) {
+      const row = document.createElement("p");
+      row.textContent =
+        fact.reason + " · " + fact.unit + " · " + fact.id + " · " + fact.url;
+      facts.append(row);
+    }
+    list.append(facts);
     for (const job of data.jobs) {
       const row = document.createElement("section");
       row.textContent =
@@ -45,20 +64,31 @@ async function update(action) {
       if (job.id === data.active) row.append("Active");
       else if (job.state === "ready") {
         const button = document.createElement("button");
-        button.textContent = "Restore snapshot " + job.id;
+        button.textContent =
+          (job.staged ? "Activate staged snapshot " : "Restore snapshot ") +
+          job.id;
         button.onclick = () => update("rollback-" + job.id);
         row.append(button);
+      }
+      if (
+        ["paused", "running"].includes(job.state) &&
+        data.jobs.find((j) => j.state === job.state).id === job.id
+      ) {
+        const action = job.state === "running" ? "pause" : "resume",
+          control = document.createElement("button");
+        control.textContent =
+          action === "pause" ? "Pause crawl" : "Resume crawl";
+        control.onclick = () => update(action);
+        row.append(control);
       }
       const outcomes = data.outcomes.filter((o) => o.job === job.id);
       const details = document.createElement("details"),
         label = document.createElement("summary");
       label.textContent =
-        outcomes.length +
-        " recorded URLs · " +
-        outcomes.filter((o) => o.state === "empty").length +
-        " empty · " +
-        outcomes.filter((o) => o.state === "duplicate").length +
-        " duplicate";
+        data.counts
+          .filter((c) => c.job === job.id)
+          .map((c) => c.n + " " + c.state)
+          .join(" · ") + " · recent outcomes";
       details.append(label);
       for (const o of outcomes) {
         const p = document.createElement("p");

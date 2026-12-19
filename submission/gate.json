@@ -1,0 +1,73 @@
+{
+  "design": "One observed document claim and seven deliberate perturbations. Offline gate stress test only. No independent correctness labels or generative RAG comparison.",
+  "sourceHash": "f9c6e000827248afab61a158dcd7d61a2f40cddf4e5820c243659c3165dbe761",
+  "job": 7,
+  "results": [
+    {
+      "name": "observed document statement",
+      "expected": true,
+      "ungated": true,
+      "gate": "documents",
+      "released": true
+    },
+    {
+      "name": "stale",
+      "expected": false,
+      "ungated": true,
+      "gate": "stale",
+      "released": false
+    },
+    {
+      "name": "incorrect ID",
+      "expected": false,
+      "ungated": true,
+      "gate": "unsupported",
+      "released": false
+    },
+    {
+      "name": "wrong snapshot",
+      "expected": false,
+      "ungated": true,
+      "gate": "unsupported",
+      "released": false
+    },
+    {
+      "name": "lost condition",
+      "expected": false,
+      "ungated": true,
+      "gate": "unsupported",
+      "released": false
+    },
+    {
+      "name": "altered product",
+      "expected": false,
+      "ungated": true,
+      "gate": "unsupported",
+      "released": false
+    },
+    {
+      "name": "wrong offset",
+      "expected": false,
+      "ungated": true,
+      "gate": "unsupported",
+      "released": false
+    },
+    {
+      "name": "counterevidence",
+      "expected": false,
+      "ungated": true,
+      "gate": "conflict",
+      "released": false
+    }
+  ],
+  "baseline": {
+    "released": 8,
+    "unsupported": 7,
+    "correctlyRetained": 1
+  },
+  "checked": {
+    "released": 1,
+    "unsupported": 0,
+    "correctlyRetained": 1
+  }
+}
