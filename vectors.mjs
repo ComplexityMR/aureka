@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 export const model = "qwen3-embedding:0.6b";
-const key = (text) => createHash("sha256").update(text).digest("hex");
+export const key = (text) => createHash("sha256").update(text).digest("hex");
 let busy = 0;
-async function embed(input, timeout) {
+export async function embed(input, timeout) {
   const result = await fetch("http://127.0.0.1:11434/api/embed", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

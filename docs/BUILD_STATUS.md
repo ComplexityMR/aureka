@@ -1,3 +1,6 @@
+# December 20 recovery
+Baseline 4176639 clean, 24 Node tests, Chrome and formatting passed. Existing cooldown active. Read REMEDIATION_AUDIT. New local PostgreSQL 17 pgvector mirror of active validated snapshot 7 indexed 478 chunks from 13 pages. Two retrieval tests passed. Query "tenure diversification" ranked the diversification article first with measured cosine similarity 0.6352. Next connect dynamic generation and verification to customer API. Run node local-db.mjs then node index-pg.mjs with local Ollama embeddings available. Keep AUTO_REFRESH off.
+
 # Phase 3 · 19 December 2026 · current
 Started from verified origin d204586 on feature/au-navigator-round3. Use git log -1 and git ls-remote origin refs/heads/feature/au-navigator-round3 for the new checkpoint. Earlier entries below are historical.
 
