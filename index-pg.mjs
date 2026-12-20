@@ -1,11 +1,18 @@
-import { open, validatedRows } from "./store.mjs";
+import { open, validatedRows, rows as snapshot } from "./store.mjs";
 import { indexVectors, key, model } from "./vectors.mjs";
 import { postgres, chunks, retrieve, normalize } from "./retrieval.mjs";
 const db = open(),
-  pages = validatedRows(db),
+  staged = process.argv[2] === "--stage" ? Number(process.argv[3]) : null,
+  pages = staged ? snapshot(db, staged) : validatedRows(db),
   rows = chunks(pages);
 if (!rows.length) throw Error("Empty index");
-if (process.argv[2]) {
+if (
+  staged &&
+  (!db.prepare("select 1 from jobs where id=? and state='ready'").get(staged) ||
+    pages.some((p) => key(p.passages) !== p.hash))
+)
+  throw Error("Invalid release");
+if (process.argv[2] && !staged) {
   const q = normalize(process.argv.slice(2).join(" "));
   console.log(JSON.stringify({ q, hits: await retrieve(pages, q) }, null, 2));
 } else {

@@ -1,3 +1,4 @@
+import { key as digest } from "./vectors.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { open, activate, rows } from "./store.mjs";
@@ -25,14 +26,18 @@ test("scope and extraction", () => {
 });
 test("current pointer, rollback, failed and stale snapshots and lock", () => {
   const db = open(":memory:");
-  db.exec("insert into versions values('abc','[]')");
+  const content = JSON.stringify([
+    "Synthetic source for snapshot recovery testing.",
+  ]);
+  db.prepare("insert into versions values(?,?)").run(digest(content), content);
   for (const id of [1, 2, 3, 4]) {
     db.prepare("insert into jobs(id,state) values(?,?)").run(
       id,
       id === 3 ? "failed" : "ready",
     );
-    db.prepare("insert into snapshot values(?,'url','abc',?)").run(
+    db.prepare("insert into snapshot values(?,'url',?,?)").run(
       id,
+      digest(content),
       id === 4 ? 0 : Date.now(),
     );
   }

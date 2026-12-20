@@ -1,6 +1,14 @@
 // A compositional search vocabulary. Never translate source text with this dictionary.
 const concepts = new Map();
 for (const line of [
+  "priority प्रायोरिटी",
+  "plus प्लस",
+  "fincare फिनकेयर",
+  "imperial इम्पीरियल",
+  "prime प्राइम",
+  "business व्यवसाय बिजनेस",
+  "selected चयनित चुनिंदा",
+  "locations स्थानों जगहों",
   "aadhaar आधार aadhar",
   "banking बैंकिंग",
   "account खाता खाते खातों खाता khata",

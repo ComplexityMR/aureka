@@ -23,6 +23,24 @@ const unsafe = (t) =>
   /https?:|www\.|[<>@]|\.com\b|\.in\b|you should|recommend|transfer money|click here|contact me|advice|send me|मेरी सलाह/i.test(
     t,
   );
+// Never substitute a sibling variant when a page lists several product notices.
+export function variantMatch(query, row) {
+  if (!/^[^:]{3,90}: this product variant\b/i.test(row.text)) return true;
+  const label = terms(row.text.split(":")[0]),
+    q = terms(query);
+  return (
+    label.every((t) => q.includes(t)) &&
+    [
+      "plus",
+      "pro",
+      "business",
+      "savings",
+      "priority",
+      "prime",
+      "imperial",
+    ].every((t) => !q.includes(t) || label.includes(t))
+  );
+}
 export async function checkDraft(c, question, rows, provider = ollama) {
   if (
     !c ||
@@ -199,7 +217,9 @@ export async function discover(
           ? q + " " + topic
           : q;
     profile.intent = performance.now() - startTurn;
-    const hits = await retrieve(pages, query, busy, profile);
+    const hits = (await retrieve(pages, query, busy, profile)).filter((h) =>
+      variantMatch(query, h.row),
+    );
     const span = (chosen = 0) => {
       const start = performance.now();
       const answer = extractAnswer(base, query, hits, chosen, audit);

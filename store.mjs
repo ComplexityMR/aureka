@@ -19,7 +19,9 @@ create table if not exists cooldown(job integer primary key,until_ms integer,cod
 create table if not exists inventory(job integer,url text,eligible integer,primary key(job,url));
 create table if not exists attempts(job integer,url text,status text,primary key(job,url));
 create table if not exists validators(url text primary key,hash text,etag text,pdfs text);
-pragma user_version=6;`);
+create table if not exists releases(job integer primary key);
+insert or ignore into releases select job from active;
+pragma user_version=7;`);
   return db;
 }
 export function rows(
@@ -39,12 +41,35 @@ export function validatedRows(db) {
   );
 }
 export function activate(db, id) {
+  const run = db.prepare("select scope,staged from runs where job=?").get(id);
+  if (
+    run?.staged &&
+    !db.prepare("select 1 from releases where job=?").get(id) &&
+    (db
+      .prepare(
+        "select 1 from snapshot s join active using(job) where not exists(select 1 from snapshot t where t.job=? and t.url=s.url) limit 1",
+      )
+      .get(id) ||
+      db
+        .prepare("select 1 from outcomes where job=? and state='pending'")
+        .get(id))
+  )
+    throw Error("incomplete snapshot");
+  if (
+    rows(db, id).some(
+      (r) =>
+        createHash("sha256").update(r.passages).digest("hex") !== r.hash ||
+        r.checked > Date.now(),
+    )
+  )
+    throw Error("invalid snapshot");
   const result = db
     .prepare(
       `insert or replace into active select 1,id from jobs where id=? and state='ready' and (select min(checked) from snapshot where job=jobs.id)>?`,
     )
     .run(id, Date.now() - 86400000);
   if (!result.changes) throw Error("invalid snapshot");
+  db.prepare("insert or ignore into releases values(?)").run(id);
 }
 export function refreshState(db, now = Date.now()) {
   const last = db

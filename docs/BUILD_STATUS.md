@@ -1,3 +1,7 @@
+# Offline expansion · 20 December 2026
+
+Active job 8 expands 7 by one reviewed Fincare document from 4. Original timestamps preserved. 14 documents, 487 PostgreSQL rows with embeddings, zero flagged structured conflicts. Job 7 retained for rollback. Reviewed other inactive records and excluded mismatched, irrelevant, promotional, consent and stale material. 45 tests passed, live checks passed before and after activation, isolated admin recovery passed. Legacy job 4 remains paused under the existing restriction. No new bank access.
+
 # Latest decision · 20 December 2026
 
 Verified GitHub bafd4256ee34381be43dfcb73630eb18da8221e7 following e019c11 and 59f5c6e. See QUALITY_RELEASE.md for latest gate decisions. V5 fresh 9 complete, one partial, five source-only of 15. 9/9 negative routes. No real voice or independent scoring. Deck rendered in local PowerPoint, 21 slides, no detected height overflow. Job 4 worker PID 27420 observed waiting. Next check staged progress and restrictions, then validate fresh data and review guarded table attribution before any numeric expansion. No submission.
