@@ -1,3 +1,6 @@
+# 20 December · recovered quality checkpoint
+Resumed from 701427b. Preserved the interrupted working tree and all four evaluation series. Reported browser failure did not reproduce. Tool recorded TurnAborted. Separate runs of browser.mjs and browser-ai.mjs exited 0 including actual generation, two-source Hindi journey (854 ms), axe, widget and admin. 40 Node tests passed. admin-check.mjs passed in isolation. Formatting and JS syntax clean. PostgreSQL 478 rows. No bank traffic, no cloud calls. Snapshot 7 earliest expiry 16:02:54 IST precedes cooldown floor 16:09:32 IST. New experiments in submission, raw paired traces under ignored data. Next reconcile answer-level reviews with URLs and refresh the slide deck. No release approval.
+
 # December 20 · ingestion optimisation
 Verified starting revision a21a647. Job 5 triggered the legacy 24-hour block until at least 2026-12-20 10:39:32 UTC (16:09:32 IST). No bank traffic. Full job 4 remains paused. Schema 6 adds conditional ETag reuse only against the matching active digest, retains PDF discovery and backs off transient errors. Default 3500 ms minimum between requests, CRAWL_DELAY_MS configurable subject to robots and 1500 ms floor. Twelve ingestion tests passed. See ACCESS_REQUEST.md. Next evaluate answer quality on the fresh bounded snapshot.
 

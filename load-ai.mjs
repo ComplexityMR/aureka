@@ -23,6 +23,7 @@ try {
             error: !response.ok,
             links: !!answer.links?.length,
             degraded: !!answer.degraded,
+            extracted: answer.results?.some((r) => r.kind === "span") || false,
             generated:
               answer.results?.some((r) => r.kind === "generated") || false,
           };
@@ -43,6 +44,7 @@ try {
       errors: rows.filter((r) => r.error).length,
       withLinks: rows.filter((r) => r.links).length,
       degraded: rows.filter((r) => r.degraded).length,
+      extracted: rows.filter((r) => r.extracted).length,
       generated: rows.filter((r) => r.generated).length,
       nodeRssMiB: Math.round(process.memoryUsage().rss / 1048576),
     };
@@ -50,7 +52,7 @@ try {
     load.push(stats);
   }
   writeFileSync(
-    "submission/load-ai.json",
+    "submission/load-quality.json",
     JSON.stringify(load, null, 2) + "\n",
   );
 } finally {

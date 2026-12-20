@@ -58,7 +58,7 @@ function route(q, pages, previous, limit, intent) {
     ...(fee ? ["fee"] : []),
   ];
   if (
-    /royale world|nri|nro|nre\b|salary account|junior account|kids account|senior citizen|at a branch|at the branch|ब्रांच से|शाखा में/.test(
+    /royale world|\b(?:nri|nro|nre)\b|salary account|junior account|kids account|senior citizen|at a branch|at the branch|ब्रांच से|शाखा में/.test(
       q,
     )
   )

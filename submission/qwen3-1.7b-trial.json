@@ -1,0 +1,47 @@
+[
+  {
+    "model": "qwen3:1.7b",
+    "q": "Can I nominate somebody for my deposit?",
+    "target": 3,
+    "selected": 3,
+    "ms": 7938,
+    "bytes": 1886629395,
+    "quantization": "Q4_K_M"
+  },
+  {
+    "model": "qwen3:1.7b",
+    "q": "पासबुक छपवाने की सुविधा कहाँ है?",
+    "target": 1,
+    "selected": 1,
+    "ms": 2994,
+    "bytes": 1886629395,
+    "quantization": "Q4_K_M"
+  },
+  {
+    "model": "qwen3:1.7b",
+    "q": "Fingerprints badalne ke liye kaunsi service?",
+    "target": 2,
+    "selected": 2,
+    "ms": 2729,
+    "bytes": 1886629395,
+    "quantization": "Q4_K_M"
+  },
+  {
+    "model": "qwen3:1.7b",
+    "q": "Which identity papers should be originals?",
+    "target": 4,
+    "selected": 4,
+    "ms": 3046,
+    "bytes": 1886629395,
+    "quantization": "Q4_K_M"
+  },
+  {
+    "model": "qwen3:1.7b",
+    "q": "Do you offer drone insurance?",
+    "target": 0,
+    "selected": 0,
+    "ms": 2622,
+    "bytes": 1886629395,
+    "quantization": "Q4_K_M"
+  }
+]

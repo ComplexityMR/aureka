@@ -44,6 +44,32 @@ try {
     });
   }
   await page.locator("#clear").click();
+  await page.locator("#lang").selectOption({ index: 1 });
+  const before = Date.now();
+  const quote = await submit(
+    "डीबीयू में पासबुक प्रिंट और आधार फोटो अपडेट की जानकारी दें",
+  );
+  assert.equal(quote.results.length, 2);
+  assert.equal(quote.language, "hi");
+  assert.equal(new Set(quote.results.map((r) => r.scope)).size, 2);
+  await page.locator("summary").first().waitFor();
+  console.log("Two-source browser journey ms", Date.now() - before);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+    );
+    assert.deepEqual(
+      (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+      [],
+    );
+    await page.screenshot({
+      path: "submission/evidence" + width + ".png",
+      fullPage: true,
+    });
+  }
+  await page.locator("#clear").click();
+  await page.locator("#lang").selectOption({ index: 0 });
   const held = await submit(
     "What are the current charges for biometric updates at Aadhaar centres?",
   );

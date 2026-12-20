@@ -1,0 +1,1 @@
+case_id,language,reviewer_id,blind_arm,expected_action,required_facts,source_version,returned_claims,entailed_claims,unsupported_claims,irrelevant_claims,missing_conditions,required_facts_present,correct_action,translation_1_to_5,task_success,notes

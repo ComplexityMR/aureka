@@ -395,6 +395,15 @@ form.onsubmit = async (event) => {
             : tr("Fixed deposit", "सावधि जमा", "Fixed deposit"),
           box,
         );
+      if (row.kind === "span") {
+        const source = node(
+          "h2",
+          row.title?.split("|")[0].trim() || new URL(row.scope).pathname,
+          box,
+        );
+        source.lang = "en";
+        node("small", row.heading, box);
+      }
       if (row.kind === "generated")
         node(
           "small",
@@ -405,7 +414,23 @@ form.onsubmit = async (event) => {
           ),
           box,
         );
-      node("p", row.answer || row.text, box);
+      if (
+        row.kind === "span" &&
+        row.text.includes(" | ") &&
+        row.text.split(" | ").every((cell) => cell.split(" = ").length === 2)
+      ) {
+        const dl = node("dl", "", box);
+        dl.className = "evidenceRows";
+        dl.lang = "en";
+        for (const cell of row.text.split(" | ")) {
+          const [field, value] = cell.split(" = ");
+          node("dt", field, dl);
+          node("dd", value, dl);
+        }
+      } else {
+        const reply = node("p", row.answer || row.text, box);
+        if (row.kind === "span") reply.lang = "en";
+      }
       const details = node("details", "", box);
       node(
         "summary",
@@ -428,9 +453,11 @@ form.onsubmit = async (event) => {
       );
       node(
         "p",
-        row.kind !== "quotation"
-          ? row.text
-          : "Check the original for current terms and linked steps.",
+        row.kind === "span"
+          ? "Exact source passage shown above."
+          : row.kind !== "quotation"
+            ? row.text
+            : "Check the original for current terms and linked steps.",
         details,
       );
       details.querySelector("p").lang = "en";

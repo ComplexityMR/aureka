@@ -105,7 +105,7 @@ export function interpret(q, locale) {
   const eligibility =
     /eligib|qualify|who can open|पात्रता|योग्यता|कौन खोल|kaun khol/.test(q);
   const waiver =
-    /without|instead of|alternative document|waive.*document|बिना|विकल्प|\bbina\b/.test(
+    /without|instead of|alternative document|waive.*document|बिना|दस्तावेज.*विकल्प|वैकल्पिक दस्तावेज|\bbina\b/.test(
       q,
     );
   const docs =

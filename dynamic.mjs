@@ -1,3 +1,5 @@
+import { terms } from "./language.mjs";
+import { extractAnswer } from "./evidence.mjs";
 import { alignment } from "./support.mjs";
 import {
   fresh,
@@ -14,7 +16,7 @@ import { verify } from "./passport.mjs";
 const money =
   /[₹$%€£\p{N}]|\b(?:inr|rs|guaranteed|free|waived|zero|percent|rupees?|unlimited|always|never|mandatory|eligible|eligibility|must)\b|शुल्क|मुफ्त|प्रतिशत|गारंटी|पात्रता|अनिवार्य/iu;
 const risky =
-  /\b(?:if|unless|except|only|not|no|subject to|provided|applicable|required|may|might|minimum|maximum|up to|conditional|eligible|excluding)\b/i;
+  /\b(?:typically|generally|usually|often|if|unless|except|only|not|no|subject to|provided|applicable|required|may|might|minimum|maximum|up to|conditional|eligible|excluding)\b/i;
 const unsafe = (t) =>
   hostile(normalize(t)) ||
   sensitive(t) ||
@@ -64,6 +66,17 @@ export async function checkDraft(c, question, rows, provider = ollama) {
     !/\b(?:not|no|without)\b/i.test(row.text)
   )
     return "negation";
+  const aspects = terms(question).filter((t) =>
+    /^(passbook|statement|overdraft|collateral|address|mobile|cash|withdrawal|register|loan|insurance|renewal|nominate|biometric|photograph|original|liquidity|premium|debit|overdraft|grievance|credit|locker)$/.test(
+      t,
+    ),
+  );
+  if (
+    aspects.some(
+      (a) => !terms(row.text).includes(a) || !terms(c.text).includes(a),
+    )
+  )
+    return "attribute";
   const block = alignment(question, c.text, row);
   if (block) return block;
   return (await provider.verify(question, c.text, row))
@@ -79,6 +92,9 @@ export async function discover(
   provider = ollama,
   audit,
 ) {
+  const startTurn = performance.now();
+  const profile = {};
+  if (audit) audit.profile = profile;
   const q = normalize(question);
   const base = ask(q, pages, context, 12, locale);
   if (base.status === "secure" || sensitive(q))
@@ -95,6 +111,13 @@ export async function discover(
     )
   )
     return { status: "refused", language: base.language };
+  if (
+    /\b(?:guaranteed returns?|risk.free|double|triple|unlimited|free forever)\b|दोगुन|दुगुन|जोखिम मुक्त/i.test(
+      q,
+    ) &&
+    !base.hold
+  )
+    return { ...base, status: "unknown", results: [], outcome: "insufficient" };
   if (process.env.GENERATION === "off") return base;
   if (
     !context &&
@@ -124,21 +147,27 @@ export async function discover(
     };
   }
   // Keep constrained narrow definitions, channel checklists and date-sensitive holds on their existing path.
+  const compound =
+    /(?:\bdbus?\b|डिजिटल बैंकिंग यूनिट|डीबीयू)/i.test(q) &&
+    /(?:aadh?aar|आधार)/i.test(q);
   if (
-    (base.context === "royale" && base.hold) ||
-    base.results?.some(
-      (r) =>
-        ["documents", "locator"].includes(r.kind) ||
-        ["visitors", "assistance", "demographic", "biometric"].includes(
-          r.topic,
-        ),
-    ) ||
-    base.messages?.some((m) =>
-      ["waiver", "clarify", "conflict"].includes(m.code),
-    ) ||
-    /^(?:what is a |what is |a )?(?:savings? account|fixed deposit|dbu|digital banking unit|aadhaar services|bachat khata|बचत खाता)\??$/.test(
-      q,
-    )
+    !compound &&
+    ((base.context === "royale" && base.hold) ||
+      base.results?.some(
+        (r) =>
+          ["documents", "locator"].includes(r.kind) ||
+          ["visitors", "assistance", "demographic", "biometric"].includes(
+            r.topic,
+          ),
+      ) ||
+      base.messages?.some(
+        (m) =>
+          ["waiver", "clarify", "conflict"].includes(m.code) &&
+          !(/आधार|aadhaar/i.test(q) && !base.context),
+      ) ||
+      /^(?:what is a |what is |a )?(?:savings? account|fixed deposit|dbu|digital banking unit|aadhaar services|bachat khata|बचत खाता)\??$/.test(
+        q,
+      ))
   )
     return base;
   const busy = pending >= 2;
@@ -169,7 +198,14 @@ export async function discover(
         : topic && follow
           ? q + " " + topic
           : q;
-    const hits = await retrieve(pages, query, busy);
+    profile.intent = performance.now() - startTurn;
+    const hits = await retrieve(pages, query, busy, profile);
+    const span = (chosen = 0) => {
+      const start = performance.now();
+      const answer = extractAnswer(base, query, hits, chosen, audit);
+      profile.verification = performance.now() - start;
+      return answer;
+    };
     const rows = hits.map((h) => h.row).filter((r) => !unsafe(r.text));
     if (audit) audit.hits = hits;
     if (!rows.length)
@@ -240,7 +276,53 @@ export async function discover(
               },
             ],
     };
+    if (
+      provider.select &&
+      !base.hold &&
+      !base.messages?.some(
+        (m) =>
+          ["scope", "conflict", "waiver"].includes(m.code) &&
+          !(
+            m.code === "scope" &&
+            /आधार|aadhaar/i.test(q) &&
+            !/royale|account|खाता/i.test(q)
+          ),
+      )
+    ) {
+      const preliminary = extractAnswer(base, query, hits);
+      if (
+        preliminary &&
+        (busy ||
+          compound ||
+          !/^explain\b/i.test(q) ||
+          /\b(?:unless|except|not|usually|eligib)\b/i.test(
+            preliminary.results[0].text,
+          ))
+      ) {
+        let selected = 0;
+        if (
+          !busy &&
+          !compound &&
+          preliminary.results.length === 1 &&
+          hits.length > 1 &&
+          hits[0].rank - hits[1].rank < 0.025
+        ) {
+          const before = performance.now();
+          try {
+            selected = await provider.select(
+              query,
+              hits.map((h) => h.row),
+            );
+          } catch {
+            profile.offline = true;
+          }
+          profile.selection = performance.now() - before;
+        }
+        return span(selected);
+      }
+    }
     if (busy) return { ...sourceOnly, degraded: true };
+    if (provider.select && !links.length && !base.hold) return sourceOnly;
     if (
       base.hold ||
       base.messages?.length ||
@@ -274,7 +356,9 @@ export async function discover(
       return base.results?.length ? base : sourceOnly;
     }
     try {
+      const before = performance.now();
       const draft = await provider.generate(query, base.language, rows);
+      profile.generation = performance.now() - before;
       const start = performance.now();
       if (audit) audit.rows = rows;
       const results = [];
@@ -307,7 +391,8 @@ export async function discover(
         });
       }
       if (audit) audit.verificationMs = performance.now() - start;
-      if (!results.length) return sourceOnly;
+      profile.verification = performance.now() - start;
+      if (!results.length) return (provider.select && span()) || sourceOnly;
       const partial = results.length !== draft.length;
       return {
         ...sourceOnly,
@@ -332,7 +417,7 @@ export async function discover(
           : [],
       };
     } catch {
-      return { ...sourceOnly, degraded: true };
+      return { ...((provider.select && span()) || sourceOnly), degraded: true };
     }
   } finally {
     if (!busy) pending--;

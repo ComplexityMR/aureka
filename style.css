@@ -366,3 +366,19 @@ pre {
   padding: 0.55rem 0;
   border-bottom: 1px solid #e2dbe8;
 }
+.evidenceRows {
+  margin: 0.85rem 0;
+  padding: 0.25rem 1rem 0.85rem;
+  border-left: 3px solid #693982;
+  background: #faf7fc;
+  overflow-wrap: anywhere;
+}
+.evidenceRows dt {
+  font-weight: 650;
+  font-size: 0.9rem;
+  margin-top: 0.55rem;
+}
+.evidenceRows dd {
+  margin: 0.1rem 0;
+  line-height: 1.55;
+}

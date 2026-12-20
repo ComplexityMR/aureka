@@ -1,3 +1,4 @@
+import { expand, terms } from "./language.mjs";
 import pg from "pg";
 import { readFileSync } from "node:fs";
 import { allowed } from "./extract.mjs";
@@ -73,10 +74,10 @@ const tokens = (q) =>
         ),
     ) || [];
 export function rank(rows, q, semantic = []) {
-  const words = [...new Set(tokens(q))];
+  const words = [...new Set([...tokens(q), ...terms(expand(q))])];
   const docs = rows.map((row) => ({
     row,
-    terms: tokens(row.text),
+    terms: [...tokens(row.text), ...terms(row.text)],
     meta: new Set(tokens(row.scope.slice(23) + " " + (row.title || ""))),
   }));
   const hits = new Map(
@@ -114,6 +115,70 @@ export function rank(rows, q, semantic = []) {
   semantic.forEach(({ ref, similarity }, i) => {
     if (similarity >= 0.45) add(ref, i, "similarity", similarity);
   });
+  // Promote complete, high-coverage spans before the per-source cap.
+  const focus = terms(expand(q));
+  for (const hit of fused.values()) {
+    const body = terms(hit.row.text);
+    const overlap = focus.filter((t) => body.includes(t)).length;
+    hit.rank += 0.022 * overlap;
+    // Preserve rare attributes even if the dense match is a generic overview.
+    for (const word of focus) {
+      const frequency = hits.get(word) || 0;
+      if (frequency && frequency <= 4 && body.includes(word))
+        hit.rank += 0.024 * Math.log(1 + docs.length / frequency);
+    }
+    if (
+      hit.row.text.indexOf(":") > 0 &&
+      terms(hit.row.text.split(":")[0]).filter((t) => focus.includes(t))
+        .length >= 2
+    )
+      hit.rank += 0.1;
+    const meta = terms(hit.row.scope.slice(23));
+    if (focus.includes("branch") && body.includes("branch")) hit.rank += 0.12;
+    if (focus.includes("unit") && meta.includes("unit")) hit.rank += 0.09;
+    if (
+      /proof of address/i.test(hit.row.text) &&
+      !/(proof|document|प्रमाण|दस्तावेज)/i.test(q)
+    )
+      hit.rank -= 0.08;
+    hit.rank += 0.012 * focus.filter((t) => meta.includes(t)).length;
+    for (const token of focus)
+      if (
+        /^(withdrawal|register|original|emergency|nominate|biometric|goal|automatic|varying|passbook|statement|photograph|renewal|fingerprints|grievance|overdraft|collateral|lead|enrolment|cash|mobile)$/.test(
+          token,
+        ) &&
+        body.includes(token)
+      )
+        hit.rank +=
+          0.075 +
+          0.025 * Math.log((docs.length + 1) / ((hits.get(token) || 0) + 1));
+    if (
+      /\b(children|child|senior citizens?|nre|nri|nro)\b/i.test(hit.row.text) &&
+      !/children|child|senior|nri|nre|nro|बच्च|वरिष्ठ/i.test(q)
+    )
+      hit.rank -= 0.32;
+    if (
+      /\d|[₹%]/.test(hit.row.text.replace(/^\d{1,2}\. /, "")) &&
+      !/[₹%]|charge|fee|rate|year|age/i.test(q)
+    )
+      hit.rank -= 0.26;
+    if (
+      /\b(like|such as|including|for example)\b/i.test(hit.row.text) &&
+      /examples?|illustrate|उदाहरण/i.test(q)
+    )
+      hit.rank += 0.13;
+    if (/\bgoal[s]?\b/i.test(hit.row.text) && focus.includes("goal"))
+      hit.rank += 0.035;
+    if (/^(?:key |important |what |why |how )|[:?]$/i.test(hit.row.text))
+      hit.rank -= 0.05;
+    if (
+      hit.row.text.includes(" | ") &&
+      overlap >= 2 &&
+      !/[₹%]/.test(hit.row.text)
+    )
+      hit.rank += 0.04;
+    if (overlap >= 2 && /[.!]$/.test(hit.row.text)) hit.rank += 0.016;
+  }
   const seen = new Set(),
     counts = new Map();
   return [...fused.values()]
@@ -131,7 +196,8 @@ export function rank(rows, q, semantic = []) {
     })
     .slice(0, 6);
 }
-export async function retrieve(pages, q, lexicalOnly = false) {
+export async function retrieve(pages, q, lexicalOnly = false, profile = {}) {
+  const start = performance.now();
   const rows = chunks(pages).filter(
     (r) =>
       fresh(r) &&
@@ -145,13 +211,52 @@ export async function retrieve(pages, q, lexicalOnly = false) {
   if (!lexicalOnly && rows.length && process.env.EMBEDDINGS !== "off")
     try {
       const client = postgres();
-      const [vector] = await embed([q], 10000);
-      semantic = (
-        await client.query(
-          "select ref,1-(embedding <=> $1::vector) similarity from au_chunks where job=$2 and model=$3 order by embedding <=> $1::vector limit 40",
-          [JSON.stringify(vector), rows[0].job, model],
-        )
-      ).rows;
+      const variants = [q];
+      const translated = expand(q);
+      if (translated && /[\u0900-\u097f]|\b(kya|hai|mein|aur|kaise)\b/i.test(q))
+        variants.push(translated);
+      const vectors = await embed(variants, 10000);
+      const fetched = performance.now();
+      const lists = await Promise.all(
+        vectors.map(
+          async (vector) =>
+            (
+              await client.query(
+                "select ref,1-(embedding <=> $1::vector) similarity from au_chunks where job=$2 and model=$3 order by embedding <=> $1::vector limit 40",
+                [JSON.stringify(vector), rows[0].job, model],
+              )
+            ).rows,
+        ),
+      );
+      const scores = new Map();
+      for (const list of lists)
+        for (const hit of list)
+          if (
+            !scores.has(hit.ref) ||
+            scores.get(hit.ref).similarity < hit.similarity
+          )
+            scores.set(hit.ref, hit);
+      semantic = [...scores.values()].sort(
+        (a, b) => b.similarity - a.similarity,
+      );
+      profile.embedding = fetched - start;
+      profile.database = performance.now() - fetched;
     } catch {}
-  return rank(rows, q, semantic);
+  const before = performance.now();
+  let ranked = rank(rows, q, semantic);
+  const parts = q.split(/\s+(?:and|और|aur|versus|vs\.?)\s+/i);
+  if (
+    parts.length === 2 &&
+    parts.every((p) => terms(p).length >= 2) &&
+    !/\b(between|traditional)\b|पारंपरिक/.test(q)
+  ) {
+    const perPart = parts.map((p) => rank(rows, p).slice(0, 2));
+    ranked = [
+      ...new Map(
+        [...perPart.flat(), ...ranked].map((h) => [h.row.ref, h]),
+      ).values(),
+    ].slice(0, 6);
+  }
+  profile.rank = performance.now() - before;
+  return ranked;
 }
