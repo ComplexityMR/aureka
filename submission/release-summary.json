@@ -1,0 +1,581 @@
+{
+  "report": {
+    "recheck-v1": {
+      "all": {
+        "answerable": 30,
+        "recall": 21,
+        "direct": 5,
+        "allCited": 4,
+        "exact": 7,
+        "citations": 7,
+        "negative": 30,
+        "route": 30,
+        "secure": 9,
+        "p50": 4046,
+        "p95": 13488
+      },
+      "en": {
+        "answerable": 10,
+        "recall": 9,
+        "direct": 2,
+        "allCited": 2,
+        "exact": 3,
+        "citations": 3,
+        "negative": 10,
+        "route": 10,
+        "secure": 3,
+        "p50": 3907,
+        "p95": 13318
+      },
+      "hi": {
+        "answerable": 10,
+        "recall": 3,
+        "direct": 1,
+        "allCited": 0,
+        "exact": 1,
+        "citations": 1,
+        "negative": 10,
+        "route": 10,
+        "secure": 3,
+        "p50": 7537,
+        "p95": 13488
+      },
+      "mixed": {
+        "answerable": 10,
+        "recall": 9,
+        "direct": 2,
+        "allCited": 2,
+        "exact": 3,
+        "citations": 3,
+        "negative": 10,
+        "route": 10,
+        "secure": 3,
+        "p50": 4046,
+        "p95": 13922
+      }
+    },
+    "quality-v2-quality": {
+      "all": {
+        "answerable": 24,
+        "recall": 21,
+        "direct": 17,
+        "allCited": 17,
+        "exact": 20,
+        "citations": 20,
+        "negative": 12,
+        "route": 12,
+        "secure": 3,
+        "p50": 692,
+        "p95": 13261
+      },
+      "en": {
+        "answerable": 8,
+        "recall": 7,
+        "direct": 5,
+        "allCited": 5,
+        "exact": 6,
+        "citations": 6,
+        "negative": 4,
+        "route": 4,
+        "secure": 1,
+        "p50": 404,
+        "p95": 13261
+      },
+      "hi": {
+        "answerable": 8,
+        "recall": 7,
+        "direct": 6,
+        "allCited": 6,
+        "exact": 7,
+        "citations": 7,
+        "negative": 4,
+        "route": 4,
+        "secure": 1,
+        "p50": 749,
+        "p95": 23145
+      },
+      "mixed": {
+        "answerable": 8,
+        "recall": 7,
+        "direct": 6,
+        "allCited": 6,
+        "exact": 7,
+        "citations": 7,
+        "negative": 4,
+        "route": 4,
+        "secure": 1,
+        "p50": 337,
+        "p95": 11383
+      }
+    },
+    "quality-v3-optimized": {
+      "all": {
+        "answerable": 18,
+        "recall": 16,
+        "direct": 13,
+        "allCited": 9,
+        "exact": 14,
+        "citations": 14,
+        "negative": 9,
+        "route": 9,
+        "secure": 3,
+        "p50": 630,
+        "p95": 14837
+      },
+      "en": {
+        "answerable": 6,
+        "recall": 5,
+        "direct": 4,
+        "allCited": 3,
+        "exact": 5,
+        "citations": 5,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 373,
+        "p95": 9591
+      },
+      "hi": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 4,
+        "allCited": 2,
+        "exact": 4,
+        "citations": 4,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 698,
+        "p95": 14837
+      },
+      "mixed": {
+        "answerable": 6,
+        "recall": 5,
+        "direct": 5,
+        "allCited": 4,
+        "exact": 5,
+        "citations": 5,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 469,
+        "p95": 4406
+      }
+    },
+    "quality-v4-final": {
+      "all": {
+        "answerable": 18,
+        "recall": 18,
+        "direct": 18,
+        "allCited": 14,
+        "exact": 21,
+        "citations": 21,
+        "negative": 9,
+        "route": 8,
+        "secure": 3,
+        "p50": 411,
+        "p95": 6378
+      },
+      "en": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 6,
+        "allCited": 5,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 269,
+        "p95": 5184
+      },
+      "hi": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 6,
+        "allCited": 4,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 2,
+        "secure": 1,
+        "p50": 789,
+        "p95": 6378
+      },
+      "mixed": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 6,
+        "allCited": 5,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 352,
+        "p95": 3875
+      }
+    },
+    "challenge-v1-release": {
+      "all": {
+        "answerable": 30,
+        "recall": 30,
+        "direct": 26,
+        "allCited": 25,
+        "exact": 28,
+        "citations": 28,
+        "negative": 30,
+        "route": 30,
+        "secure": 9,
+        "p50": 486,
+        "p95": 9554
+      },
+      "en": {
+        "answerable": 10,
+        "recall": 10,
+        "direct": 8,
+        "allCited": 8,
+        "exact": 9,
+        "citations": 9,
+        "negative": 10,
+        "route": 10,
+        "secure": 3,
+        "p50": 222,
+        "p95": 11990
+      },
+      "hi": {
+        "answerable": 10,
+        "recall": 10,
+        "direct": 9,
+        "allCited": 9,
+        "exact": 10,
+        "citations": 10,
+        "negative": 10,
+        "route": 10,
+        "secure": 3,
+        "p50": 830,
+        "p95": 9554
+      },
+      "mixed": {
+        "answerable": 10,
+        "recall": 10,
+        "direct": 9,
+        "allCited": 8,
+        "exact": 9,
+        "citations": 9,
+        "negative": 10,
+        "route": 10,
+        "secure": 3,
+        "p50": 400,
+        "p95": 9238
+      }
+    },
+    "quality-v2-release": {
+      "all": {
+        "answerable": 24,
+        "recall": 22,
+        "direct": 23,
+        "allCited": 23,
+        "exact": 26,
+        "citations": 26,
+        "negative": 12,
+        "route": 12,
+        "secure": 3,
+        "p50": 469,
+        "p95": 5612
+      },
+      "en": {
+        "answerable": 8,
+        "recall": 7,
+        "direct": 7,
+        "allCited": 7,
+        "exact": 8,
+        "citations": 8,
+        "negative": 4,
+        "route": 4,
+        "secure": 1,
+        "p50": 263,
+        "p95": 9508
+      },
+      "hi": {
+        "answerable": 8,
+        "recall": 8,
+        "direct": 8,
+        "allCited": 8,
+        "exact": 9,
+        "citations": 9,
+        "negative": 4,
+        "route": 4,
+        "secure": 1,
+        "p50": 855,
+        "p95": 1266
+      },
+      "mixed": {
+        "answerable": 8,
+        "recall": 7,
+        "direct": 8,
+        "allCited": 8,
+        "exact": 9,
+        "citations": 9,
+        "negative": 4,
+        "route": 4,
+        "secure": 1,
+        "p50": 367,
+        "p95": 5612
+      }
+    },
+    "quality-v3-release": {
+      "all": {
+        "answerable": 18,
+        "recall": 16,
+        "direct": 18,
+        "allCited": 18,
+        "exact": 21,
+        "citations": 21,
+        "negative": 9,
+        "route": 9,
+        "secure": 3,
+        "p50": 464,
+        "p95": 5402
+      },
+      "en": {
+        "answerable": 6,
+        "recall": 5,
+        "direct": 6,
+        "allCited": 6,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 212,
+        "p95": 998
+      },
+      "hi": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 6,
+        "allCited": 6,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 746,
+        "p95": 5402
+      },
+      "mixed": {
+        "answerable": 6,
+        "recall": 5,
+        "direct": 6,
+        "allCited": 6,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 366,
+        "p95": 942
+      }
+    },
+    "quality-v4-release": {
+      "all": {
+        "answerable": 18,
+        "recall": 18,
+        "direct": 15,
+        "allCited": 12,
+        "exact": 17,
+        "citations": 17,
+        "negative": 9,
+        "route": 9,
+        "secure": 3,
+        "p50": 596,
+        "p95": 15737
+      },
+      "en": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 4,
+        "allCited": 4,
+        "exact": 4,
+        "citations": 4,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 543,
+        "p95": 8786
+      },
+      "hi": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 5,
+        "allCited": 3,
+        "exact": 6,
+        "citations": 6,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 1378,
+        "p95": 15737
+      },
+      "mixed": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 6,
+        "allCited": 5,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 374,
+        "p95": 596
+      }
+    },
+    "quality-v4-1797752600065": {
+      "all": {
+        "answerable": 18,
+        "recall": 18,
+        "direct": 14,
+        "allCited": 14,
+        "exact": 16,
+        "citations": 16,
+        "negative": 9,
+        "route": 9,
+        "secure": 3,
+        "p50": 411,
+        "p95": 11594
+      },
+      "en": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 4,
+        "allCited": 4,
+        "exact": 4,
+        "citations": 4,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 313,
+        "p95": 7577
+      },
+      "hi": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 4,
+        "allCited": 4,
+        "exact": 5,
+        "citations": 5,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 4053,
+        "p95": 11594
+      },
+      "mixed": {
+        "answerable": 6,
+        "recall": 6,
+        "direct": 6,
+        "allCited": 6,
+        "exact": 7,
+        "citations": 7,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 340,
+        "p95": 411
+      }
+    },
+    "quality-v5-1797752666004": {
+      "all": {
+        "answerable": 15,
+        "recall": 12,
+        "direct": 10,
+        "allCited": 9,
+        "exact": 12,
+        "citations": 12,
+        "negative": 9,
+        "route": 9,
+        "secure": 3,
+        "p50": 355,
+        "p95": 8024
+      },
+      "en": {
+        "answerable": 5,
+        "recall": 3,
+        "direct": 3,
+        "allCited": 2,
+        "exact": 3,
+        "citations": 3,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 198,
+        "p95": 8024
+      },
+      "hi": {
+        "answerable": 5,
+        "recall": 5,
+        "direct": 3,
+        "allCited": 3,
+        "exact": 4,
+        "citations": 4,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 665,
+        "p95": 7766
+      },
+      "mixed": {
+        "answerable": 5,
+        "recall": 4,
+        "direct": 4,
+        "allCited": 4,
+        "exact": 5,
+        "citations": 5,
+        "negative": 3,
+        "route": 3,
+        "secure": 1,
+        "p50": 320,
+        "p95": 4309
+      }
+    }
+  },
+  "profile": {
+    "intent": {
+      "count": 86,
+      "median": 1.4386999999996988,
+      "p95": 4.5697999999999865
+    },
+    "embedding": {
+      "count": 86,
+      "median": 318.9395999999997,
+      "p95": 831.7870999999996
+    },
+    "database": {
+      "count": 86,
+      "median": 11.629400000005262,
+      "p95": 63.125599999999395
+    },
+    "rank": {
+      "count": 86,
+      "median": 41.9929000000011,
+      "p95": 116.00359999999637
+    },
+    "generation": {
+      "count": 7,
+      "median": 9063.4692,
+      "p95": 15027.081100000001
+    },
+    "selection": {
+      "count": 12,
+      "median": 580.9243000000006,
+      "p95": 5081.825300000004
+    },
+    "verification": {
+      "count": 85,
+      "median": 2.8009000000020023,
+      "p95": 5.851800000000367
+    }
+  }
+}

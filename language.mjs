@@ -118,6 +118,7 @@ function canonical(token) {
 const clean = (s) =>
   s
     .normalize("NFKC")
+    .replace(/साइबर\s+सुरक्षा/gu, "cyber security")
     .toLowerCase()
     .match(/[\p{L}\p{M}]+/gu) || [];
 export function terms(s) {

@@ -79,3 +79,19 @@ test("optional external adapter never sends data without a configured secret", a
   delete process.env.AUTHORIZED_EXTERNAL_INFERENCE;
   delete process.env.AI_PROVIDER;
 });
+
+test("product variants require evidence and cyber terminology preserves Hindi context", () => {
+  assert.deepEqual(terms("साइबर सुरक्षा"), terms("cyber security"));
+  assert.deepEqual(terms("सुरक्षा"), ["safety"]);
+  for (const q of [
+    "long term fixed deposit payout",
+    "traditional savings account access",
+  ]) {
+    const rows = chunks([
+      sample(
+        "Savings account access and fixed deposit payout choices vary by product.",
+      ),
+    ]);
+    assert.equal(reason(q, rows[0], rows), "product");
+  }
+});

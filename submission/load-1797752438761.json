@@ -1,0 +1,44 @@
+[
+  {
+    "users": 1,
+    "ms": 5694,
+    "rps": 0.17561693086302127,
+    "p50": 5694,
+    "p95": 5694,
+    "slowest": 5694,
+    "errors": 0,
+    "withLinks": 0,
+    "degraded": 0,
+    "extracted": 0,
+    "generated": 1,
+    "nodeRssMiB": 91
+  },
+  {
+    "users": 10,
+    "ms": 11675,
+    "rps": 0.8565466028162568,
+    "p50": 428,
+    "p95": 11674,
+    "slowest": 11674,
+    "errors": 0,
+    "withLinks": 0,
+    "degraded": 0,
+    "extracted": 8,
+    "generated": 2,
+    "nodeRssMiB": 73
+  },
+  {
+    "users": 20,
+    "ms": 12391,
+    "rps": 1.6141269162491043,
+    "p50": 935,
+    "p95": 11019,
+    "slowest": 12390,
+    "errors": 0,
+    "withLinks": 0,
+    "degraded": 0,
+    "extracted": 18,
+    "generated": 2,
+    "nodeRssMiB": 149
+  }
+]

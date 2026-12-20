@@ -9,9 +9,13 @@ for (const name of [
   "recheck-v1",
   "quality-v2-quality",
   "quality-v3-optimized",
-  "challenge-v1-final",
-  "quality-v2-final",
-  "quality-v3-final",
+  "quality-v4-final",
+  "challenge-v1-release",
+  "quality-v2-release",
+  "quality-v3-release",
+  "quality-v4-release",
+  "quality-v4-1797752600065",
+  "quality-v5-1797752666004",
 ]) {
   const rows = read(name).cases || read(name);
   report[name] = {};
@@ -45,8 +49,8 @@ for (const name of [
     if (lang === "all") console.log(name, stats);
   }
 }
-const final = ["challenge-v1", "quality-v2", "quality-v3"]
-  .flatMap((x) => read(x + "-final"))
+const final = ["challenge-v1", "quality-v2", "quality-v3", "quality-v4"]
+  .flatMap((x) => read(x + "-release"))
   .filter((r) => r.answerable);
 const profile = {};
 for (const key of [
@@ -67,6 +71,6 @@ for (const key of [
 }
 console.log(profile);
 writeFileSync(
-  "submission/quality-summary.json",
+  "submission/release-summary.json",
   JSON.stringify({ report, profile }, null, 2) + "\n",
 );

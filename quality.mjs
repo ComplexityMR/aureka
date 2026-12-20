@@ -5,7 +5,13 @@ import { fresh } from "./retrieval.mjs";
 const pages = validatedRows(open());
 const name = process.argv[2] || "challenge-v1";
 if (
-  !["challenge-v1", "quality-v2", "quality-v3", "quality-v4"].includes(name) ||
+  ![
+    "challenge-v1",
+    "quality-v2",
+    "quality-v3",
+    "quality-v4",
+    "quality-v5",
+  ].includes(name) ||
   !pages.length ||
   pages.some((p) => !fresh(p))
 )
@@ -78,14 +84,7 @@ for (const line of readFileSync(name + ".tsv", "utf8")
   }
 }
 writeFileSync(
-  "submission/" +
-    name +
-    (process.argv.includes("--release")
-      ? "-release.json"
-      : process.argv.includes("--final")
-        ? "-final.json"
-        : process.argv.includes("--repeat")
-          ? "-repeat.json"
-          : "-optimized.json"),
+  `submission/${name}-${Date.now()}.json`,
   JSON.stringify(output, null, 2) + "\n",
+  { flag: "wx" },
 );

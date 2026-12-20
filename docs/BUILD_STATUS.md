@@ -1,3 +1,7 @@
+# Quality review after e019c11
+
+42 Node checks, verify-live snapshot 7, isolated admin, npm audit and Chrome AI exit 0 (741 ms two-source UI). Preserved historical scores. Run node quality-report.mjs and node span-review.mjs. Four development replays found all required URLs in top six for 86/90, 82 direct responses, 78 complete citation sets, 60/60 negative routes. No inference of accuracy from URLs. V4 paired quote review found 12/18 complete after verification vs 10/18 before. Corrected generic variant substitution and Hindi cyber terminology afterwards. Targeted rerun in submission/quality-v4-1797752600065.json. Fresh v5 frozen before first scoring. No live bank requests. Pending review and slides.
+
 # 20 December · staged resume
 Remote 59f5c6e verified. node resume-worker.mjs 4 launched in the local Windows session (PID 27420 at launch). Local data/resume-job4.log confirmed waiting, earliest 10:39:32.992 UTC today. No bank traffic at launch. Worker requires an awake computer, rechecks deadline and target, re-reads robots, stops on restrictions and never activates this staged full job. Check the process and logs before restarting it. Three full-crawl tests passed, including blocked and interrupted recovery. New verification results follow separately.
 

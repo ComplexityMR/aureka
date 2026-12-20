@@ -166,6 +166,15 @@ export function reason(q, row, rows) {
     !/cash[ -]?back/i.test(q)
   )
     return "attribute";
+  // A product family alone cannot establish the requested variant.
+  if (query.includes("traditional") && !matched.has("traditional"))
+    return "product";
+  if (
+    query.includes("deposit") &&
+    query.includes("long") &&
+    !matched.has("long")
+  )
+    return "product";
   if (query.includes("fixed") && !matched.has("fixed")) return "product";
   if (specific.length && !specific.some((t) => matched.has(t)))
     return "attribute";

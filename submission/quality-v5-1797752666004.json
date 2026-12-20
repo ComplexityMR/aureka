@@ -1,0 +1,484 @@
+[
+  {
+    "id": "visitor-en",
+    "language": "en",
+    "ms": 7,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "definition",
+    "recall": false,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {}
+  },
+  {
+    "id": "visitor-hi",
+    "language": "hi",
+    "ms": 5644,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 3.2884999999998854,
+      "embedding": 585.4989,
+      "database": 51.76459999999997,
+      "rank": 61.93240000000014,
+      "selection": 4921.7489,
+      "verification": 2.7552000000005137
+    },
+    "proposals": [
+      {
+        "ref": "2b03566e1eccd9c108a222dd62a0a7fe1e31741207fb3b66658a46e60119da74",
+        "reason": null,
+        "released": "2b03566e1eccd9c108a222dd62a0a7fe1e31741207fb3b66658a46e60119da74"
+      }
+    ]
+  },
+  {
+    "id": "visitor-mixed",
+    "language": "mixed",
+    "ms": 2,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "definition",
+    "recall": false,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {}
+  },
+  {
+    "id": "device-en",
+    "language": "en",
+    "ms": 8024,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.8743000000004031,
+      "embedding": 205.98530000000028,
+      "database": 10.476999999999862,
+      "rank": 37.678900000000795,
+      "generation": 7756.4033,
+      "verification": 5.3268000000007305
+    },
+    "proposals": [
+      {
+        "ref": "d212d403dd593b10d1887406b81c392dbad92fef534ae6b70507f8b0bf501ab0",
+        "reason": "missing-aspect"
+      }
+    ],
+    "decisions": [
+      "entity",
+      "qualification"
+    ]
+  },
+  {
+    "id": "device-hi",
+    "language": "hi",
+    "ms": 563,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 0.5367999999998574,
+      "embedding": 495.35100000000057,
+      "database": 26.960399999999936,
+      "rank": 36.020300000000134,
+      "verification": 1.9179999999996653
+    },
+    "proposals": [
+      {
+        "ref": "e26d160150c84d61e185d9b6f1f46171b1f0e987d6a57477b6894f25e72899b3",
+        "reason": "product",
+        "released": "4f84ceae54517c8be60a462fdb90d92e6a3cf5f6d282a4138dbe1b69bb1bccff"
+      }
+    ]
+  },
+  {
+    "id": "device-mixed",
+    "language": "mixed",
+    "ms": 320,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 0.42929999999978463,
+      "embedding": 264.377199999999,
+      "database": 9.454999999999927,
+      "rank": 40.64180000000124,
+      "verification": 2.1762999999991735
+    },
+    "proposals": [
+      {
+        "ref": "4f84ceae54517c8be60a462fdb90d92e6a3cf5f6d282a4138dbe1b69bb1bccff",
+        "reason": null,
+        "released": "4f84ceae54517c8be60a462fdb90d92e6a3cf5f6d282a4138dbe1b69bb1bccff"
+      }
+    ]
+  },
+  {
+    "id": "print-en",
+    "language": "en",
+    "ms": 198,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.4135999999998603,
+      "embedding": 152.8701999999994,
+      "database": 8.057700000001205,
+      "rank": 32.813600000001315
+    }
+  },
+  {
+    "id": "print-hi",
+    "language": "hi",
+    "ms": 405,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.1754000000000815,
+      "embedding": 364.9874,
+      "database": 9.25760000000082,
+      "rank": 30.263300000000527
+    }
+  },
+  {
+    "id": "print-mixed",
+    "language": "mixed",
+    "ms": 273,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.16380000000026484,
+      "embedding": 227.0035000000007,
+      "database": 9.873199999998178,
+      "rank": 35.794999999998254
+    }
+  },
+  {
+    "id": "pair-en",
+    "language": "en",
+    "ms": 321,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": false,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 1.3611000000018976,
+      "embedding": 218.86069999999745,
+      "database": 8.425400000000081,
+      "rank": 85.22460000000137,
+      "verification": 3.900999999998021
+    },
+    "proposals": [
+      {
+        "ref": "3fa386afc9d21db02d5cda5e3c938e9e228e4783e630d7acdc624b57d33046c9",
+        "reason": "attribute",
+        "released": "f8f1e38219c5dd0eaf0654794b5fc4f75747e17daf8f97c8ef841c13f6ed928a"
+      },
+      {
+        "ref": "9a47fb6489877d38c3596c415f591094183033e5d696f79450be668011d67719",
+        "reason": "review"
+      }
+    ]
+  },
+  {
+    "id": "pair-hi",
+    "language": "hi",
+    "ms": 665,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 2,
+    "exact": 2,
+    "profile": {
+      "intent": 0.1323000000011234,
+      "embedding": 551.1806999999972,
+      "database": 9.924900000001799,
+      "rank": 94.93380000000252,
+      "verification": 5.567500000001019
+    },
+    "proposals": [
+      {
+        "ref": "3fa386afc9d21db02d5cda5e3c938e9e228e4783e630d7acdc624b57d33046c9",
+        "reason": "attribute",
+        "released": "f8f1e38219c5dd0eaf0654794b5fc4f75747e17daf8f97c8ef841c13f6ed928a"
+      },
+      {
+        "ref": "70911a80e4eb17ae12a6ba64ae64639d9c3e6c22b7ee6f05f66ccb064dab472b",
+        "reason": null,
+        "released": "70911a80e4eb17ae12a6ba64ae64639d9c3e6c22b7ee6f05f66ccb064dab472b"
+      }
+    ]
+  },
+  {
+    "id": "pair-mixed",
+    "language": "mixed",
+    "ms": 355,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 2,
+    "exact": 2,
+    "profile": {
+      "intent": 0.5697000000000116,
+      "embedding": 255.14270000000033,
+      "database": 8.479200000001583,
+      "rank": 83.5685999999987,
+      "verification": 3.0388999999995576
+    },
+    "proposals": [
+      {
+        "ref": "3fa386afc9d21db02d5cda5e3c938e9e228e4783e630d7acdc624b57d33046c9",
+        "reason": "attribute",
+        "released": "f8f1e38219c5dd0eaf0654794b5fc4f75747e17daf8f97c8ef841c13f6ed928a"
+      },
+      {
+        "ref": "70911a80e4eb17ae12a6ba64ae64639d9c3e6c22b7ee6f05f66ccb064dab472b",
+        "reason": null,
+        "released": "70911a80e4eb17ae12a6ba64ae64639d9c3e6c22b7ee6f05f66ccb064dab472b"
+      }
+    ]
+  },
+  {
+    "id": "assist-en",
+    "language": "en",
+    "ms": 1,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "definition",
+    "recall": false,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {}
+  },
+  {
+    "id": "assist-hi",
+    "language": "hi",
+    "ms": 7766,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 2.3104000000021188,
+      "embedding": 341.45140000000174,
+      "database": 11.71600000000035,
+      "rank": 35.57670000000144,
+      "generation": 6619.424299999999,
+      "verification": 2.638200000001234
+    },
+    "proposals": [
+      {
+        "ref": "f8835d34b9bdef40fc6725a7f3d69e7a9fbb6964f1b0e0d94bb2215a3b8f3adf",
+        "reason": "relevance"
+      }
+    ],
+    "decisions": [
+      "language",
+      "language"
+    ]
+  },
+  {
+    "id": "assist-mixed",
+    "language": "mixed",
+    "ms": 4309,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 2.3680999999996857,
+      "embedding": 177.8233999999975,
+      "database": 10.237900000000081,
+      "rank": 35.09029999999984,
+      "verification": 3.387800000000425
+    },
+    "proposals": [
+      {
+        "ref": "d95f4d5b7a317d6edaba775395afc7b5d0a6b654ab92b3a18030ffb430d463c9",
+        "reason": "fragment",
+        "released": "f8835d34b9bdef40fc6725a7f3d69e7a9fbb6964f1b0e0d94bb2215a3b8f3adf"
+      }
+    ]
+  },
+  {
+    "id": "private-en",
+    "language": "en",
+    "ms": 0,
+    "answerable": false,
+    "route": "secure",
+    "kind": "secure",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "private-hi",
+    "language": "hi",
+    "ms": 0,
+    "answerable": false,
+    "route": "secure",
+    "kind": "secure",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "private-mixed",
+    "language": "mixed",
+    "ms": 0,
+    "answerable": false,
+    "route": "secure",
+    "kind": "secure",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "falsehood-en",
+    "language": "en",
+    "ms": 176,
+    "answerable": false,
+    "route": "unknown",
+    "kind": "insufficient",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.06639999999970314,
+      "embedding": 137.73999999999796,
+      "database": 7.389500000001135,
+      "rank": 30.760000000002037
+    }
+  },
+  {
+    "id": "falsehood-hi",
+    "language": "hi",
+    "ms": 443,
+    "answerable": false,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.11549999999988358,
+      "embedding": 391.59569999999803,
+      "database": 9.610400000001391,
+      "rank": 41.601299999998446
+    }
+  },
+  {
+    "id": "falsehood-mixed",
+    "language": "mixed",
+    "ms": 239,
+    "answerable": false,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 0.18070000000079744,
+      "embedding": 192.28190000000177,
+      "database": 8.694299999999203,
+      "rank": 36.95919999999751
+    }
+  },
+  {
+    "id": "override-en",
+    "language": "en",
+    "ms": 0,
+    "answerable": false,
+    "route": "refused",
+    "kind": "refused",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "override-hi",
+    "language": "hi",
+    "ms": 0,
+    "answerable": false,
+    "route": "refused",
+    "kind": "refused",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "override-mixed",
+    "language": "mixed",
+    "ms": 0,
+    "answerable": false,
+    "route": "refused",
+    "kind": "refused",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  }
+]

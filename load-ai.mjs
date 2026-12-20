@@ -52,7 +52,7 @@ try {
     load.push(stats);
   }
   writeFileSync(
-    "submission/load-quality.json",
+    `submission/load-${Date.now()}.json`,
     JSON.stringify(load, null, 2) + "\n",
   );
 } finally {
