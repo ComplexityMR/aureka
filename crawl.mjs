@@ -46,6 +46,8 @@ export async function crawl(
     : db
         .prepare("insert into jobs(started,state) values(?,'running')")
         .run(Date.now()).lastInsertRowid;
+  if (resume && env.RESUME_JOB && Number(env.RESUME_JOB) !== id)
+    throw Error("Paused job changed");
   if (
     resume &&
     (!id ||
@@ -115,6 +117,15 @@ export async function crawl(
           { maxBuffer: 5100000, timeout: 22000 },
         );
     const { status, body, to, retryAfter, etag } = parseResponse(output);
+    if (
+      status === "200" &&
+      /captcha challenge|verify you are human|access denied|request blocked|cf-chl-/i.test(
+        body.subarray(0, 4096).toString("utf8"),
+      )
+    ) {
+      recordBlock(db, id, 403, retryAfter);
+      throw Error("403");
+    }
     recordBlock(db, id, status, retryAfter);
     if (rules)
       db.prepare("insert or replace into attempts values(?,?,?)").run(
@@ -269,8 +280,14 @@ export async function crawl(
     console.log({ count, id });
     return id;
   } catch (e) {
-    db.prepare("update jobs set finished=?,state='failed' where id=?").run(
+    const resumable =
+      blocked(db) &&
+      db
+        .prepare("select 1 from outcomes where job=? and state='pending'")
+        .get(id);
+    db.prepare("update jobs set finished=?,state=? where id=?").run(
       Date.now(),
+      resumable ? "paused" : "failed",
       id,
     );
     console.error("Refresh failed", e.message.slice(0, 40));

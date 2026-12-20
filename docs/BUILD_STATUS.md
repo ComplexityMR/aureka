@@ -1,3 +1,6 @@
+# 20 December · staged resume
+Remote 59f5c6e verified. node resume-worker.mjs 4 launched in the local Windows session (PID 27420 at launch). Local data/resume-job4.log confirmed waiting, earliest 10:39:32.992 UTC today. No bank traffic at launch. Worker requires an awake computer, rechecks deadline and target, re-reads robots, stops on restrictions and never activates this staged full job. Check the process and logs before restarting it. Three full-crawl tests passed, including blocked and interrupted recovery. New verification results follow separately.
+
 # 20 December · recovered quality checkpoint
 Resumed from 701427b. Preserved the interrupted working tree and all four evaluation series. Reported browser failure did not reproduce. Tool recorded TurnAborted. Separate runs of browser.mjs and browser-ai.mjs exited 0 including actual generation, two-source Hindi journey (854 ms), axe, widget and admin. 40 Node tests passed. admin-check.mjs passed in isolation. Formatting and JS syntax clean. PostgreSQL 478 rows. No bank traffic, no cloud calls. Snapshot 7 earliest expiry 16:02:54 IST precedes cooldown floor 16:09:32 IST. New experiments in submission, raw paired traces under ignored data. Next reconcile answer-level reviews with URLs and refresh the slide deck. No release approval.
 

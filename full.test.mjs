@@ -103,3 +103,32 @@ test("conditional recheck accepts only a matching stored validator and reuses th
   assert.notEqual(fresh.job, old.job);
   db.close();
 });
+test("delayed worker honors legacy and extended blocks, pause and challenge", async () => {
+  const { plan } = await import("./resume-worker.mjs");
+  const db = open(":memory:");
+  const now = Date.now();
+  db.exec(
+    "insert into jobs(id,state) values(1,'paused'),(2,'failed');insert into runs(job,scope,staged) values(1,'full',1);insert into outcomes values(2,'limited','429'),(1,'pending','pending')",
+  );
+  db.prepare("update jobs set finished=? where id=2").run(now);
+  assert.equal(plan(db, 1, now).delay, 86400000);
+  db.prepare("insert into cooldown values(2,?,429)").run(now + 172800000);
+  assert.equal(plan(db, 1, now).delay, 172800000);
+  assert.equal(plan(db, 1, now + 172800001).state, "eligible");
+  db.exec("update runs set paused=1");
+  assert.equal(plan(db, 1).state, "stop");
+  db.exec(
+    "update runs set paused=0;update jobs set finished=0; update cooldown set until_ms=0",
+  );
+  await assert.rejects(
+    crawl(
+      db,
+      () => Buffer.from("Verify you are human\n200\n\n"),
+      { RESUME_JOB: "1" },
+      true,
+    ),
+    /403/,
+  );
+  assert.equal(plan(db, 1).state, "waiting");
+  db.close();
+});

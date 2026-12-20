@@ -99,6 +99,7 @@ export function coverage(db, id) {
 }
 export function report(db) {
   return {
+    resumeAfter: resumeAfter(db),
     schedule: refreshState(db),
     facts: inspectFacts(rows(db)),
     jobs: db
@@ -124,18 +125,19 @@ export function report(db) {
       .all(),
   };
 }
-export function blocked(db) {
-  if (
-    db
-      .prepare("select 1 from cooldown where until_ms>? limit 1")
-      .get(Date.now())
-  )
-    return true;
-  return !!db
+export function resumeAfter(db) {
+  const header = db
+    .prepare("select max(until_ms) deadline from cooldown")
+    .get().deadline;
+  const legacy = db
     .prepare(
-      "select 1 from jobs join outcomes on jobs.id=outcomes.job where outcomes.state in ('429','403','503') and jobs.finished>? limit 1",
+      "select max(jobs.finished) t from jobs join outcomes on jobs.id=outcomes.job where outcomes.state in ('429','403','503')",
     )
-    .get(Date.now() - 86400000);
+    .get().t;
+  return Math.max(header || 0, legacy ? legacy + 86400000 : 0);
+}
+export function blocked(db) {
+  return resumeAfter(db) > Date.now();
 }
 export function recordBlock(db, id, code, retryAfter = "", now = Date.now()) {
   if (![403, 429, 503].includes(Number(code))) return;
