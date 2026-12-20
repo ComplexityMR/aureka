@@ -20,11 +20,19 @@ function validate(r) {
     throw Error("Invalid, restricted or expired document");
 }
 export function stage(db, additions) {
-  const current = rows(db);
   if (!additions.length) throw Error("Empty batch");
   const now = Date.now();
   db.exec("begin immediate");
   try {
+    // Only allow a revalidated copy to replace an inherited version.
+    const renewal = new Map(additions.map((x) => [x.url, x]));
+    const current = rows(db).filter((old) => {
+      const candidate = renewal.get(old.url);
+      if (!candidate) return true;
+      if (candidate.hash !== old.hash || candidate.checked <= old.checked)
+        throw Error("Duplicate or changed baseline requires a separate review");
+      return false;
+    });
     const job = db
       .prepare(
         "insert into jobs(started,finished,state,eligible) values(?,?,'review',?)",
@@ -99,7 +107,7 @@ export function approve(db, id) {
             (r) =>
               r.url === old.url &&
               r.hash === old.hash &&
-              r.checked === old.checked,
+              r.checked >= old.checked,
           ),
       ) ||
       inspectFacts(batch).some((x) => x.reason === "conflict")

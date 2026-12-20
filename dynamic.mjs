@@ -44,7 +44,7 @@ export function variantMatch(query, row) {
 // A dated discontinuation notice is a historical quotation, never a current offer.
 export function historicalNotice(query, hits, corpus, now = Date.now()) {
   if (
-    !/discontinu|offered|happened|closed|available|status|मिलता|बंद|milta|band\b|kab/i.test(
+    !/discontinu|still get|offered|happened|closed|available|status|मिलता|बंद|milta|band\b|kab/i.test(
       query,
     ) ||
     /\d|rates?|fees?|charge|interest|balance|documents?|eligib|waiver|compare|\band\b|और|शुल्क|ब्याज|दर|दस्तावेज/i.test(
@@ -254,8 +254,11 @@ export async function discover(
       typeof context === "string" && context.startsWith("ref:")
         ? chunks(pages).find((r) => "ref:" + r.ref === context && fresh(r))
         : null;
+    const priorLabel = prior?.text.match(
+      /^([a-z ]{3,65} account): this product variant\b/i,
+    )?.[1];
     const follow =
-      /\b(it|them|these|there|वहाँ|wahan|that|those|its|also|simpler|compare|fees?|documents?|charges?|iske|uske)\b|इसके|उसके|सरल|दस्तावेज/.test(
+      /\b(it|them|these|there|वहाँ|wahan|that|those|its|also|simpler|compare|fees?|documents?|charges?|iske|uske|ye|yeh)\b|यह|वहाँ|इसके|उसके|सरल|दस्तावेज/.test(
         q,
       );
     const topic =
@@ -270,6 +273,20 @@ export async function discover(
       prior && follow
         ? q +
           " (context: " +
+          (priorLabel &&
+          !terms(q).some((t) =>
+            [
+              "account",
+              "loan",
+              "deposit",
+              "card",
+              "priority",
+              "prime",
+              "imperial",
+            ].includes(t),
+          )
+            ? priorLabel + " "
+            : "") +
           prior.scope.split("/").pop().replaceAll("-", " ") +
           ")"
         : topic && follow

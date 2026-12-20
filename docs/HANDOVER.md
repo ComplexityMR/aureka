@@ -1,3 +1,7 @@
+# Resume here · snapshot 8
+
+Use node coverage.mjs and docs/COVERAGE.md. The earlier worker 27420 was replaced while waiting by PID 25256. Verify data/resume-coverage4.log before any action. Do not launch a duplicate. The initial source expiry precedes the earliest permitted crawl. Validate new evidence and recheck inherited stale URLs before activation. Never change timestamps manually. Earlier snapshot 7 and the Docker volume are intact. Pending full website access, independent review and real voice scoring.
+
 # Current continuation
 
 Read QUALITY_RELEASE.md first. Verified feature bafd425. Keep private traces and snapshot 7. Check Get-Process -Id 27420 and Get-Content data/resume-job4.log -Tail 5 before taking any action. One-shot staged worker, no second concurrent crawl. Earliest resume 20 December 2026 16:09:32.992 IST subject to newer restrictions. Active evidence starts expiring at 16:02:54 IST. Do not disable expiry. Check job state after the wait, then review any failures, refresh completeness and index consistency. V5 is now development-visible. Next quality priority is verifiable fee table scope and effective dates, then Hindi follow-up relevance. Current slides and guide are under submission.

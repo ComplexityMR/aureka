@@ -12,6 +12,7 @@ if (
     "quality-v4",
     "quality-v5",
     "coverage-v1",
+    "coverage-v2",
   ].includes(name) ||
   !pages.length ||
   pages.some((p) => !fresh(p))

@@ -61,3 +61,18 @@ test("account variants cannot share availability evidence", () => {
   assert.ok(!variantMatch("Priority Plus Savings Account", row));
   assert.ok(!variantMatch("savings account", row));
 });
+
+test("same-digest revalidation can renew an expired baseline without deleting its history", () => {
+  const db = open(":memory:"),
+    a = imported(rec, bytes);
+  const one = stage(db, [a]).job;
+  approve(db, one);
+  activate(db, one);
+  db.prepare("update snapshot set checked=1 where job=?").run(one);
+  const two = stage(db, [a]).job;
+  approve(db, two);
+  activate(db, two);
+  assert.equal(rows(db)[0].checked, rec.checked);
+  assert.equal(rows(db, one)[0].checked, 1);
+  db.close();
+});

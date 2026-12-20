@@ -115,3 +115,10 @@ test("exact discontinuation notices reject sibling, altered, future, conflicting
   );
   assert.ok(!historicalNotice(q, [r], [r], Date.now() + 86401000));
 });
+
+test("plural units and change requests stay distinct from fees", async () => {
+  const { terms } = await import("./language.mjs");
+  assert.deepEqual(terms("DBUs"), terms("units"));
+  assert.deepEqual(terms("changes"), terms("update"));
+  assert.notDeepEqual(terms("changes"), terms("charges"));
+});

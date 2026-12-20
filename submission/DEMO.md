@@ -1,3 +1,7 @@
+# Snapshot 8 · current opening sequence
+
+Check node coverage.mjs and node verify-live.mjs before the demo. Skip live claims if evidence has expired. Use the README local AI startup. Ask “Car loan” to inspect official navigation links for pending pages, with no verified claim. Clear chat, then ask “फिनकेयर इम्पीरियल बचत खाता कब बंद हुआ?” and inspect the exact historical notice. Clear again and ask “Fincare Priority Savings Account” followed by “Is it available everywhere?” The excerpt restricts availability without naming individual locations. Show the reconstructed sitemap breakdown in local admin. Never disclose the token. See docs/COVERAGE.md for timing and evaluation caveats.
+
 # Measured AI walkthrough
 
 Use the AI startup in README first with a fresh authorized snapshot. The older deterministic walkthrough below uses a separate configuration. Keep the worker separate and never trigger a second sweep.

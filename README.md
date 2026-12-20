@@ -1,6 +1,10 @@
 # AU Navigator AI
 Independent AUReka 2026 UC1 prototype by doomslord, Aditya Goel and Manthan Duggar. Public information only. Do not enter personal information. Development build with a bounded sample.
 
+## Snapshot 8 and full-scope recovery
+
+Run `node coverage.mjs` to check current counts and expiry. The local snapshot at review held 14 unique documents with 487 embedded passages, including one linked PDF. The paused full job remains separate. See [coverage, approved import and evaluation](docs/COVERAGE.md) for the worker, provenance checks and limitations. Do not launch another crawl while the worker is active. Unindexed pages can appear as official navigation links only. The optional `navigation` array on an unknown /v1/ask response contains URL and label fields, separate from citations. Clone setup requires fresh authorized content.
+
 ## Current local AI mode
 
 Use Node 24, Docker Desktop with Linux containers, Ollama and installed Chrome. A fresh validated SQLite snapshot is required. No customer corpus ships with Git. For this existing installation the images, packages and models are already present. On first setup run npm.cmd ci --ignore-scripts, ollama pull qwen3:1.7b and ollama pull qwen3-embedding:0.6b. Start Docker and Ollama. Build the permitted snapshot only after restrictions clear as described below.

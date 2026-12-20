@@ -1,3 +1,7 @@
+# Coverage release · 20 December 2026
+
+Verified checkpoints bbc8e6a and 721f38c. See COVERAGE.md for current measurements, import and staged recovery. Active snapshot 8 has 14 documents and 487 passages. 13 of 3151 reconstructed sitemap entries matched directly. Job 4 has 3159 pending URLs under HTTP 429. Worker PID 25256 is waiting. No live requests during recovery. 51 Node tests passed. Agent V2 initial 7/12 direct, final replay 12/12 direct with eight complete and four partial. Both 6/6 safety. 23-slide PowerPoint rendered, no height overflow detected. Next inspect job 4 after restriction expiry and validate fresh versions. Submission remains blocked.
+
 # Coverage checkpoint after bbc8e6a
 
 49 tests passed. Chrome at 390 and 1280 confirmed navigation-only links without unrelated excerpts, zero axe violations in those views, historical notice and category display. Job 4 worker replaced while waiting, PID 25256, data/resume-coverage4.log confirmed waiting under the original deadline. No live fetch. New blocked pages retain pending state. Active 13 reconstructed sitemap matches plus 1 linked PDF. Pending 3138 sitemap and 21 linked. First Fincare run retrieved 9/9 but delivered 3/9. A constrained historical quotation check recovered 9/9 on development replay. All six safety routes matched in both.

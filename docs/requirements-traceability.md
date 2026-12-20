@@ -1,3 +1,7 @@
+# Latest UC1 evidence
+
+[Snapshot 8](COVERAGE.md) supersedes older coverage estimates. Task 1 partial under HTTP 429. expand.test.mjs covers export integrity and rollback. inventory.test.mjs covers paused final-page recovery, navigation, variants and historical dates. Tasks 2–3 use coverage-v2 multilingual replay. Tasks 4–5 use safety routes and browser-coverage.mjs at 390 and 1280 pixels. Independent acceptance and complete ingestion outstanding.
+
 # Acceptance evidence
 All rows remain partial unless a specific test result is given. See REVIEW for scoring and limitations.
 

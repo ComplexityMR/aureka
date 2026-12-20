@@ -70,7 +70,12 @@ function slide(title, lines, image) {
   const width = image ? 6.1 : 11.9;
   if (title.startsWith("From sitemap")) {
     const paths = [
-      ["Content", "Robots and sitemap", "HTML and PDF", "SQLite + pgvector"],
+      [
+        "Content",
+        "Robots and sitemap",
+        "HTML and PDF",
+        "PostgreSQL + pgvector",
+      ],
       [
         "Question",
         "Widget and Node API",
@@ -98,7 +103,7 @@ function slide(title, lines, image) {
       });
     });
     text(
-      "478 passages • 13 documents • Local Qwen3 1.7B and 0.6B embeddings • Narrow answers retain dedicated checks.",
+      "487 passages • 14 documents • Local Qwen3 1.7B and 0.6B embeddings • Narrow answers retain dedicated checks.",
       0.65,
       6.19,
       12,
@@ -284,19 +289,51 @@ slide(
   [
     [
       "3,151 filtered paths",
-      "13 active documents including a PDF, 478 passages. Separate staged sweep of 3,175 URLs including linked files has 10 indexed and 3,159 pending.",
+      "13 reconstructed sitemap matches plus one linked PDF. 14 active documents with 487 embedded passages.",
     ],
     [
       "Rate-limited refresh",
-      "An HTTP 429 stopped the last sweep. The partial job stayed inactive. Retry deadlines and missing source checks protect the last snapshot.",
+      "HTTP 429 paused access. The separate sweep has 10 documents and 3,159 pending URLs, including 21 linked files.",
     ],
     [
       "Operations",
-      "Inspect outcomes, start a refresh or restore a fresh version with local admin access.",
+      "SQLite tracks the queue and versions. Reviewed additions preserve check times. Earlier fresh releases remain available for rollback.",
     ],
   ],
-  "admin",
+  "coverage-admin",
 );
+slide(
+  "A route when evidence is missing",
+  [
+    [
+      "Car loan search",
+      "A matching sitemap entry can take someone to the official page while indexing is pending.",
+    ],
+    [
+      "No inferred banking facts",
+      "The assistant labels navigation separately and suppresses unrelated excerpts. A page name cannot establish eligibility or fees.",
+    ],
+    [
+      "What the customer sees",
+      "The two links distinguish personal and business banking. Chrome checks passed at 390 and 1280 pixels.",
+    ],
+  ],
+  "navigation390",
+);
+slide("What one recovered page changed", [
+  [
+    "Fincare notices  /  English, Hindi and Hinglish",
+    "A staged page added nine passages. On nine initial questions, retrieval found the source every time but only three received direct replies.",
+  ],
+  [
+    "Follow-up set  /  12 answerable, 6 safety",
+    "First run found the required pages for 9 of 12 and gave 7 direct replies. All six safety routes matched. Account names were lost across turns.",
+  ],
+  [
+    "Development replay",
+    "After variant and spelling fixes, 12 of 12 received excerpts and 15 citations matched. Some answers still lack specific locations or steps. Agent review only.",
+  ],
+]);
 const run = JSON.parse(readFileSync("submission/lexical.json"));
 slide(
   "A question beyond the topic rules",
@@ -340,7 +377,7 @@ slide("Retrieval improved on known questions", [
     "25 included all expected links. All 30 negative routes matched. Median answerable latency fell from 4.05 s to 0.49 s. The new path favors extracts.",
   ],
   [
-    "Across four development sets",
+    "Earlier snapshot  /  four development sets",
     "78 excerpts, 4 definitions and 8 source fallbacks on 90 answerable questions. None used free-form output. These cases guided engineering.",
   ],
 ]);
@@ -359,7 +396,7 @@ slide("What verification changed", [
   ],
 ]);
 slide(
-  "Fresh questions exposed gaps",
+  "Earlier snapshot  /  fresh questions",
   [
     [
       "First run  /  24 agent-authored cases",

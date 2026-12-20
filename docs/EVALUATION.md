@@ -1,3 +1,7 @@
+# Current snapshot 8
+
+See [coverage review](COVERAGE.md) for the first exposures and subsequent development replays of coverage-v1 and coverage-v2. V2 first 5 complete, 2 partial and 5 abstentions. Latest replay 8 complete, 4 partial. Both sets are now development-visible. Legacy suite results below describe earlier snapshots.
+
 # Evaluation protocol · December 20
 
 ## Three distinct experiments
