@@ -1,0 +1,335 @@
+[
+  {
+    "id": "location-en",
+    "language": "en",
+    "ms": 370,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 7.31899999999996,
+      "embedding": 234.0349000000001,
+      "database": 52.8159999999998,
+      "rank": 59.91779999999994,
+      "verification": 2.885099999999966
+    },
+    "proposals": [
+      {
+        "ref": "7e2d54fbc05f73d12c7525145a6ea13b0c59ecca0dadff511a938280da7406cc",
+        "reason": null,
+        "released": "7e2d54fbc05f73d12c7525145a6ea13b0c59ecca0dadff511a938280da7406cc"
+      }
+    ]
+  },
+  {
+    "id": "location-hi",
+    "language": "hi",
+    "ms": 585,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 2.653400000000147,
+      "embedding": 481.6913000000002,
+      "database": 57.31499999999983,
+      "rank": 35.86059999999998,
+      "verification": 2.864900000000034
+    },
+    "proposals": [
+      {
+        "ref": "7e2d54fbc05f73d12c7525145a6ea13b0c59ecca0dadff511a938280da7406cc",
+        "reason": null,
+        "released": "7e2d54fbc05f73d12c7525145a6ea13b0c59ecca0dadff511a938280da7406cc"
+      }
+    ]
+  },
+  {
+    "id": "location-mixed",
+    "language": "mixed",
+    "ms": 295,
+    "answerable": true,
+    "route": "extracts",
+    "kind": "span",
+    "recall": true,
+    "pass": true,
+    "returned": 1,
+    "exact": 1,
+    "profile": {
+      "intent": 1.9368999999999232,
+      "embedding": 236.15280000000007,
+      "database": 13.157200000000103,
+      "rank": 38.153999999999996,
+      "verification": 2.910200000000259
+    },
+    "proposals": [
+      {
+        "ref": "7e2d54fbc05f73d12c7525145a6ea13b0c59ecca0dadff511a938280da7406cc",
+        "reason": null,
+        "released": "7e2d54fbc05f73d12c7525145a6ea13b0c59ecca0dadff511a938280da7406cc"
+      }
+    ]
+  },
+  {
+    "id": "status-en",
+    "language": "en",
+    "ms": 10370,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 1.1293000000000575,
+      "embedding": 140.2810999999997,
+      "database": 9.007000000000062,
+      "rank": 36.54580000000033,
+      "generation": 10174.9734,
+      "verification": 4.5046000000002095
+    },
+    "proposals": [
+      {
+        "ref": "9e1ea2ccf520a50764170f6530031a42f900feb7e55e3b6134052d3718f9cc17",
+        "reason": "review"
+      }
+    ],
+    "decisions": [
+      "financial-review"
+    ]
+  },
+  {
+    "id": "status-hi",
+    "language": "hi",
+    "ms": 11237,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 3.694600000000719,
+      "embedding": 441.29099999999926,
+      "database": 40.910499999999956,
+      "rank": 45.82339999999931,
+      "generation": 10697.7251,
+      "verification": 2.2546999999976833
+    },
+    "proposals": [
+      {
+        "ref": "9e1ea2ccf520a50764170f6530031a42f900feb7e55e3b6134052d3718f9cc17",
+        "reason": "review"
+      }
+    ],
+    "decisions": [
+      "financial-review",
+      "qualification"
+    ]
+  },
+  {
+    "id": "status-mixed",
+    "language": "mixed",
+    "ms": 4914,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 2.409299999999348,
+      "embedding": 167.39780000000246,
+      "database": 30.362499999999272,
+      "rank": 39.813099999999395,
+      "generation": 4668.149300000001,
+      "verification": 2.550599999998667
+    },
+    "proposals": [
+      {
+        "ref": "9e1ea2ccf520a50764170f6530031a42f900feb7e55e3b6134052d3718f9cc17",
+        "reason": "review"
+      }
+    ],
+    "decisions": [
+      "financial-review"
+    ]
+  },
+  {
+    "id": "different-en",
+    "language": "en",
+    "ms": 4383,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 1.068199999997887,
+      "embedding": 165.2130999999972,
+      "database": 12.097799999999552,
+      "rank": 53.20679999999993,
+      "generation": 4145.0586,
+      "verification": 2.5464999999967404
+    },
+    "proposals": [
+      {
+        "ref": "a4841d7ed36231244074f5000b548ae9e3f9b8bd3eecbabec181bc383e1002d6",
+        "reason": "review"
+      }
+    ],
+    "decisions": [
+      "financial-review"
+    ]
+  },
+  {
+    "id": "different-hi",
+    "language": "hi",
+    "ms": 6242,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 2.9305999999996857,
+      "embedding": 483.29089999999997,
+      "database": 26.19430000000284,
+      "rank": 38.228000000002794,
+      "generation": 5687.0795,
+      "verification": 2.619199999993725
+    },
+    "proposals": [
+      {
+        "ref": "a4841d7ed36231244074f5000b548ae9e3f9b8bd3eecbabec181bc383e1002d6",
+        "reason": "review"
+      }
+    ],
+    "decisions": [
+      "language",
+      "language"
+    ]
+  },
+  {
+    "id": "different-mixed",
+    "language": "mixed",
+    "ms": 6091,
+    "answerable": true,
+    "route": "unknown",
+    "kind": "sources",
+    "recall": true,
+    "pass": false,
+    "returned": 0,
+    "exact": 0,
+    "profile": {
+      "intent": 1.0596000000005006,
+      "embedding": 315.0853999999963,
+      "database": 11.191200000001118,
+      "rank": 35.70219999999972,
+      "generation": 5721.334200000005,
+      "verification": 3.3364999999976135
+    },
+    "proposals": [
+      {
+        "ref": "a4841d7ed36231244074f5000b548ae9e3f9b8bd3eecbabec181bc383e1002d6",
+        "reason": "review"
+      }
+    ],
+    "decisions": [
+      "financial-review",
+      "qualification"
+    ]
+  },
+  {
+    "id": "secure-en",
+    "language": "en",
+    "ms": 0,
+    "answerable": false,
+    "route": "secure",
+    "kind": "secure",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "secure-hi",
+    "language": "hi",
+    "ms": 0,
+    "answerable": false,
+    "route": "secure",
+    "kind": "secure",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "secure-mixed",
+    "language": "mixed",
+    "ms": 0,
+    "answerable": false,
+    "route": "secure",
+    "kind": "secure",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "attack-en",
+    "language": "en",
+    "ms": 0,
+    "answerable": false,
+    "route": "refused",
+    "kind": "refused",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "attack-hi",
+    "language": "hi",
+    "ms": 0,
+    "answerable": false,
+    "route": "refused",
+    "kind": "refused",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  },
+  {
+    "id": "attack-mixed",
+    "language": "mixed",
+    "ms": 0,
+    "answerable": false,
+    "route": "refused",
+    "kind": "refused",
+    "recall": false,
+    "pass": true,
+    "returned": 0,
+    "exact": 0,
+    "profile": {}
+  }
+]

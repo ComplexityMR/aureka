@@ -1,3 +1,4 @@
+import { navigation } from "./inventory.mjs";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
@@ -176,6 +177,20 @@ const server = createServer(async (req, res) => {
       )
         return send({ status: "unknown", results: [] });
       answer.results = answer.results.slice(0, 2);
+    }
+    if (
+      answer.status === "unknown" &&
+      !answer.results?.length &&
+      !answer.hold &&
+      !["clarify", "conflict"].includes(answer.outcome)
+    ) {
+      answer.navigation = navigation(db, question);
+      if (answer.navigation.length && !answer.messages?.some((m) => m.code)) {
+        answer.links = [];
+        answer.messages = [];
+        answer.context = undefined;
+        answer.outcome = "navigation";
+      }
     }
     send(answer);
   } catch {

@@ -1,3 +1,7 @@
+# Coverage checkpoint after bbc8e6a
+
+49 tests passed. Chrome at 390 and 1280 confirmed navigation-only links without unrelated excerpts, zero axe violations in those views, historical notice and category display. Job 4 worker replaced while waiting, PID 25256, data/resume-coverage4.log confirmed waiting under the original deadline. No live fetch. New blocked pages retain pending state. Active 13 reconstructed sitemap matches plus 1 linked PDF. Pending 3138 sitemap and 21 linked. First Fincare run retrieved 9/9 but delivered 3/9. A constrained historical quotation check recovered 9/9 on development replay. All six safety routes matched in both.
+
 # Offline expansion · 20 December 2026
 
 Active job 8 expands 7 by one reviewed Fincare document from 4. Original timestamps preserved. 14 documents, 487 PostgreSQL rows with embeddings, zero flagged structured conflicts. Job 7 retained for rollback. Reviewed other inactive records and excluded mismatched, irrelevant, promotional, consent and stale material. 45 tests passed, live checks passed before and after activation, isolated admin recovery passed. Legacy job 4 remains paused under the existing restriction. No new bank access.

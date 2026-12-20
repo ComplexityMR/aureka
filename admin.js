@@ -18,7 +18,8 @@ async function update(action) {
     }
     const data = await r.json();
     out.textContent = data.blocked
-      ? "Crawl paused after a site restriction. Retry blocked for at least 24 hours."
+      ? "Crawl paused by site. Earliest retry " +
+        new Date(data.resumeAfter).toLocaleString()
       : "";
     const current = data.jobs.find((j) => j.id === data.active);
     const summary = document.createElement("article");
@@ -26,7 +27,7 @@ async function update(action) {
       ? data.sources.length +
         " indexed / " +
         current.eligible +
-        (current.scope === "reviewed"
+        (["reviewed", "increment"].includes(current.scope)
           ? " selected for local review · "
           : " eligible · ") +
         current.excluded +
@@ -36,6 +37,43 @@ async function update(action) {
         new Date(current.finished).toLocaleString()
       : "No active snapshot";
     list.append(summary);
+    const map = data.sitemap;
+    if (map) {
+      const info = document.createElement("details"),
+        caption = document.createElement("summary");
+      caption.textContent =
+        (map.inferred ? "Reconstructed" : "Recorded") +
+        " sitemap · " +
+        map.active +
+        " active / " +
+        map.eligible +
+        " eligible · " +
+        map.excluded +
+        " exclusions · sweep " +
+        map.job +
+        " indexed " +
+        map.staged +
+        " · " +
+        map.pending +
+        " pending";
+      info.append(caption);
+      for (const [name, c] of Object.entries(map.categories)) {
+        const p = document.createElement("p");
+        p.textContent =
+          name +
+          " · " +
+          c.active +
+          "/" +
+          c.eligible +
+          " active · " +
+          c.staged +
+          " staged · " +
+          c.pending +
+          " pending";
+        info.append(p);
+      }
+      list.append(info);
+    }
     const facts = document.createElement("details"),
       label = document.createElement("summary");
     label.textContent =
@@ -67,9 +105,12 @@ async function update(action) {
         ["Sitemap", c.discovered],
         ["Eligible", c.eligible],
         ["Queued", c.queued],
-        ["Fetched", c.fetched],
+        ["Recorded HTTP 200", c.fetched ?? "unknown"],
+        ["URL exclusions", c.excluded],
+        ["Empty", c.empty],
+        ["Indexed URLs", c.indexedUrls],
         ["Extracted", c.extracted],
-        ["Indexed", c.documents],
+        ["Unique documents", c.documents],
         ["Chunks", c.chunks],
         ["Duplicates", c.duplicates],
         ["Canonical mismatch", c.canonical],
@@ -119,6 +160,8 @@ async function update(action) {
           o.state +
           " · " +
           o.url +
+          (o.diagnosis ? " · " + o.diagnosis : "") +
+          (o.target && o.target !== o.url ? " → " + o.target : "") +
           (source ? " · " + new Date(source.checked).toLocaleString() : "");
         details.append(p);
       }

@@ -336,7 +336,11 @@ form.onsubmit = async (event) => {
         ),
         box,
       );
-    if (!answer.messages?.length && answer.status !== "extracts")
+    if (
+      !answer.navigation?.length &&
+      !answer.messages?.length &&
+      answer.status !== "extracts"
+    )
       node(
         "p",
         {
@@ -476,6 +480,34 @@ form.onsubmit = async (event) => {
       note.className = "notice";
       node("h2", message.heading, note);
       node("p", message.body, note);
+    }
+    if (answer.navigation?.length) {
+      const panel = node("section", "", box);
+      node(
+        "h2",
+        tr(
+          "Official navigation only",
+          "केवल आधिकारिक लिंक",
+          "Sirf official links",
+        ),
+        panel,
+      );
+      node(
+        "p",
+        tr(
+          "I couldn't verify the answer. These sitemap pages have not been indexed.",
+          "उत्तर की पुष्टि नहीं हुई। ये पेज अभी इंडेक्स नहीं हुए हैं।",
+          "Answer verify nahi hua. Ye pages abhi index nahi hue hain.",
+        ),
+        panel,
+      );
+      for (const item of answer.navigation) {
+        const link = node("a", item.label + " ↗", panel);
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.className = "sourceLink";
+      }
     }
     for (const source of answer.links || []) {
       const link = node("a", source.title + " ↗", box);

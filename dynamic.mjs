@@ -41,6 +41,65 @@ export function variantMatch(query, row) {
     ].every((t) => !q.includes(t) || label.includes(t))
   );
 }
+// A dated discontinuation notice is a historical quotation, never a current offer.
+export function historicalNotice(query, hits, corpus, now = Date.now()) {
+  if (
+    !/discontinu|offered|happened|closed|available|status|मिलता|बंद|milta|band\b|kab/i.test(
+      query,
+    ) ||
+    /\d|rates?|fees?|charge|interest|balance|documents?|eligib|waiver|compare|\band\b|और|शुल्क|ब्याज|दर|दस्तावेज/i.test(
+      query,
+    )
+  )
+    return;
+  const candidates = hits.filter(
+    (r) =>
+      variantMatch(query, r) &&
+      /^[a-z ]{3,65} account: this product variant has been discontinued effective [a-z]+ 20\d\d$/i.test(
+        r.text,
+      ),
+  );
+  if (candidates.length !== 1) return;
+  const row = candidates[0],
+    label = row.text.split(":")[0].toLowerCase();
+  const date = row.text.split(/ effective /i)[1];
+  const start = Date.parse("1 " + date + " 00:00:00 GMT");
+  if (
+    !Number.isFinite(start) ||
+    start > now ||
+    new Date(start).toLocaleString("en-US", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }) !== date ||
+    unsafe(row.text) ||
+    verify(row, corpus, now) !== "supported"
+  )
+    return;
+  if (
+    corpus.some(
+      (r) =>
+        r.text !== row.text &&
+        fresh(r, now) &&
+        r.text.toLowerCase().includes(label) &&
+        /available|offer|discontinu|withdrawn|relaunch|closed/i.test(r.text),
+    )
+  )
+    return;
+  return {
+    ...row,
+    kind: "span",
+    answer: row.text,
+    start: 0,
+    end: row.text.length,
+    passport: {
+      id: row.ref,
+      decision: "supported",
+      category: "historical notice",
+      method: "exact notice, variant and effective month",
+    },
+  };
+}
 export async function checkDraft(c, question, rows, provider = ollama) {
   if (
     !c ||
@@ -231,6 +290,30 @@ export async function discover(
     if (!rows.length)
       return { ...base, status: "unknown", results: [], context: undefined };
     const lang = ["en", "hi", "mixed"].indexOf(base.language);
+    if (
+      !base.hold &&
+      !base.messages?.length &&
+      rows.some((r) => /discontinued effective/i.test(r.text))
+    ) {
+      const note = historicalNotice(query, rows, chunks(pages));
+      if (note)
+        return {
+          ...base,
+          status: "extracts",
+          outcome: "verified",
+          context: "ref:" + note.ref,
+          results: [
+            {
+              ...note,
+              heading: [
+                "Historical notice in the bank’s original English",
+                "बैंक की पुरानी सूचना (मूल अंग्रेज़ी में)",
+                "Bank ka historical notice (original English)",
+              ][lang],
+            },
+          ],
+        };
+    }
     const links = [
       ...new Map(
         rows

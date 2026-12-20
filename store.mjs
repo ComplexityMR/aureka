@@ -1,3 +1,4 @@
+import { overview } from "./inventory.mjs";
 import { createHash } from "node:crypto";
 import { inspectFacts } from "./facts.mjs";
 import { DatabaseSync } from "node:sqlite";
@@ -21,7 +22,8 @@ create table if not exists attempts(job integer,url text,status text,primary key
 create table if not exists validators(url text primary key,hash text,etag text,pdfs text);
 create table if not exists releases(job integer primary key);
 insert or ignore into releases select job from active;
-pragma user_version=7;`);
+create table if not exists crawl_detail(job integer,url text,target text,diagnosis text,primary key(job,url));
+pragma user_version=8;`);
   return db;
 }
 export function rows(
@@ -103,7 +105,7 @@ export function coverage(db, id) {
     .get(id);
   const outcomes = db
     .prepare(
-      "select count(*) queued,sum(state='pending') pending,sum(state='duplicate') duplicates,sum(state='canonical') canonical,sum(state in ('new','unchanged','duplicate')) extracted,sum(state not in ('new','unchanged','duplicate','pending','excluded') and state not like 'from job %') failed from outcomes where job=?",
+      "select count(*) queued,sum(state='pending') pending,sum(state='duplicate') duplicates,sum(state='canonical') canonical,sum(state in ('new','unchanged','duplicate')) extracted,sum(state not in ('new','unchanged','duplicate','pending','excluded') and state not like 'from job %' and state!='approved export') failed from outcomes where job=?",
     )
     .get(id);
   const indexed = db
@@ -117,6 +119,11 @@ export function coverage(db, id) {
   return {
     ...outcomes,
     ...indexed,
+    ...db
+      .prepare(
+        "select count(*) filter(where state='excluded') excluded,count(*) filter(where state='empty') empty,count(*) filter(where state in ('new','unchanged') or state like 'from job %' or state='approved export') indexedUrls from outcomes where job=?",
+      )
+      .get(id),
     fetched,
     discovered: inventory.n || null,
     eligible: inventory.eligible,
@@ -124,6 +131,7 @@ export function coverage(db, id) {
 }
 export function report(db) {
   return {
+    sitemap: overview(db),
     resumeAfter: resumeAfter(db),
     schedule: refreshState(db),
     facts: inspectFacts(rows(db)),
@@ -145,7 +153,7 @@ export function report(db) {
       .all(),
     outcomes: db
       .prepare(
-        "select * from outcomes where state!='pending' order by job desc,rowid desc limit 200",
+        "select o.*,c.target,c.diagnosis from outcomes o left join crawl_detail c using(job,url) where state!='pending' order by o.job desc,o.rowid desc limit 200",
       )
       .all(),
   };

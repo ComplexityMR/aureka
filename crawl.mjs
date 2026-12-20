@@ -214,7 +214,7 @@ export async function crawl(
         db.prepare("update jobs set state='paused' where id=?").run(id);
         return id;
       }
-      let state;
+      let state, diagnosis, target, vectorPage;
       try {
         if (
           /signator|direct-selling-agent|employee|unclaimed|defaulter/i.test(
@@ -224,6 +224,17 @@ export async function crawl(
           throw Error("excluded");
         const { body, url, reused, etag } = await get(link);
         const page = reused || parseContent(body, url);
+        target = allowed(page.target) ? page.target : null;
+        if (!page.passages.length) {
+          const html = body.toString("utf8");
+          diagnosis = /^%PDF-/.test(html)
+            ? "no printable PDF lines"
+            : /<script\b/i.test(html) && !/<(?:p|li|table|dd)\b/i.test(html)
+              ? "possible script shell"
+              : /<(?:p|li|table|dd)\b/i.test(html)
+                ? "no eligible passages after filtering"
+                : "no supported content blocks";
+        }
         if (page.target.replace(/\/$/, "") !== url.replace(/\/$/, ""))
           throw Error("canonical");
         if (!permitted(page.target)) throw Error("canonical");
@@ -237,6 +248,8 @@ export async function crawl(
           ),
         );
         state = savePage(db, id, page);
+        if (["new", "unchanged"].includes(state))
+          vectorPage = { passages: JSON.stringify(page.passages) };
         if (!reused) {
           db.prepare("delete from validators where url=?").run(url);
           if (etag && page.target === url)
@@ -245,7 +258,9 @@ export async function crawl(
             ).run(etag, JSON.stringify(page.pdfs), id, url);
         }
       } catch (e) {
-        state = ["excluded", "canonical"].includes(e.message)
+        if (e.message === "invalid PDF") diagnosis = "non-PDF payload";
+        if (e.message === "scope") diagnosis = "robots or redirect scope";
+        state = ["excluded", "canonical", "scope"].includes(e.message)
           ? e.message
           : /^\d{3}$/.test(e.message)
             ? e.message
@@ -253,13 +268,30 @@ export async function crawl(
               ? "unreadable-pdf"
               : "failed";
       }
+      db.prepare("insert or replace into crawl_detail values(?,?,?,?)").run(
+        id,
+        link,
+        target ?? null,
+        diagnosis ?? null,
+      );
+      if (["403", "429", "503"].includes(state)) throw Error("blocked");
       db.prepare("update outcomes set state=? where job=? and url=?").run(
         state,
         id,
         link,
       );
       console.log(id, state);
-      if (["403", "429", "503"].includes(state)) throw Error("blocked");
+      if (vectorPage && env.EMBEDDINGS === "on")
+        await indexVectors(db, [vectorPage]).catch(() =>
+          console.warn("Embedding deferred"),
+        );
+      if (vectorPage) {
+        const total = db
+          .prepare("select count(*) n from snapshot where job=?")
+          .get(id).n;
+        if ([100, 300, 1000].includes(total))
+          console.log(JSON.stringify({ job: id, indexed: total }));
+      }
     }
     const count = db
       .prepare("select count(*) n from snapshot where job=?")

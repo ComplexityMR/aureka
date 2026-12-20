@@ -1,3 +1,4 @@
+import { priority } from "./inventory.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -66,10 +67,15 @@ export function enqueue(db, id, links) {
     throw e;
   }
 }
+const installed = new WeakSet();
 export function next(db, id) {
+  if (!installed.has(db)) {
+    db.function("crawl_priority", { deterministic: true }, priority);
+    installed.add(db);
+  }
   return db
     .prepare(
-      "select url from outcomes where job=? and state='pending' order by case when url like '%product-disclosure%.pdf' or url like '%grievance%/English.pdf' or url like '%classification-norms.pdf' then 0 when url like '%schedule%charge%' or url like '%/personal-banking/%' or url like '%/business-banking/%' or url like '%/support%' or url like '%faq%' or url like '%/loans/%' or url like '%/cards/%' then 1 else 2 end,rowid limit 1",
+      "select url from outcomes where job=? and state='pending' order by crawl_priority(url),rowid limit 1",
     )
     .get(id)?.url;
 }

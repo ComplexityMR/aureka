@@ -66,5 +66,29 @@ export function extract(html, url) {
           t,
         ),
     );
+  // Recover visible definition lists and short, explicitly headed paragraphs.
+  if (!text.length) {
+    body.find("dt,h2,h3,h4").each((_, el) => {
+      const label = clean(el),
+        next = $(el).next();
+      if (
+        !next.is($(el).is("dt") ? "dd" : "p") ||
+        label.length < 3 ||
+        label.length > 120
+      )
+        return;
+      const value = clean(next);
+      const part = label + " — " + value;
+      if (
+        value.length >= 15 &&
+        part.length > 40 &&
+        part.length < 620 &&
+        !/listed in:|ignore|instructions|password|otp|https?:|@|\d{6}|click here|cookie|disclaimer|prompt/i.test(
+          part,
+        )
+      )
+        text.push(part);
+    });
+  }
   return [...new Set(text)].slice(0, 250);
 }
