@@ -17,3 +17,6 @@ Have two bilingual reviewers independently author new questions on fresh approve
 
 ## Speech
 Obtain explicit consent for browser processing and recording. Use four nonpersonal discovery questions per language across at least two speakers. Record the reference and raw unedited transcript separately. Do not include real account data. Keep recordings outside Git. Write data/voice.json as an array of records containing language (en, hi, mixed), reference, transcript, intent and correct. The two boolean judgments record preservation of intent and final answer correctness. Run node voice-score.mjs for per-language word edit distance divided by reference words and the two proportions. Test code uses synthetic text only. No audio was collected.
+## December quality checkpoint
+
+See [measured gates and failure analysis](QUALITY_RELEASE.md) for the current UC1 evidence, replacing earlier readiness estimates. Preserve the separate active and staged versions. On fresh authorized data use node quality.mjs quality-v5 with AI enabled for a timestamped development rerun. Run node quality-report.mjs and node span-review.mjs for frozen metrics. General discovery favors checked passages to reduce unsupported paraphrases. Free-form inference remains available. No full coverage or independent evaluation claim.

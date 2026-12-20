@@ -27,3 +27,7 @@ See gate register below for current outcomes. No numeric project completion perc
 |J Submission|PARTIAL|Deck, AI captures, benchmark files, prior silent walkthrough and Teams guide prepared.|Quality gates remain open. Prior video predates model. No publication, merge, deployment or submission.|
 
 This is a single-agent engineering review. It cannot establish independent acceptance. The submission remains on hold.
+
+## December quality checkpoint
+
+See [measured gates and failure analysis](QUALITY_RELEASE.md) for the current UC1 evidence, replacing earlier readiness estimates. Preserve the separate active and staged versions. On fresh authorized data use node quality.mjs quality-v5 with AI enabled for a timestamped development rerun. Run node quality-report.mjs and node span-review.mjs for frozen metrics. General discovery favors checked passages to reduce unsupported paraphrases. Free-form inference remains available. No full coverage or independent evaluation claim.

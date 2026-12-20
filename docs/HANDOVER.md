@@ -1,3 +1,7 @@
+# Current continuation
+
+Read QUALITY_RELEASE.md first. Verified feature bafd425. Keep private traces and snapshot 7. Check Get-Process -Id 27420 and Get-Content data/resume-job4.log -Tail 5 before taking any action. One-shot staged worker, no second concurrent crawl. Earliest resume 20 December 2026 16:09:32.992 IST subject to newer restrictions. Active evidence starts expiring at 16:02:54 IST. Do not disable expiry. Check job state after the wait, then review any failures, refresh completeness and index consistency. V5 is now development-visible. Next quality priority is verifiable fee table scope and effective dates, then Hindi follow-up relevance. Current slides and guide are under submission.
+
 ## December 20 · start here
 Read BUILD_STATUS and REMEDIATION_AUDIT. Docker container au-navigator-pg17 and both Ollama models installed. Keep the database and data/postgres.env private. Use README AI mode. No active Node server required for tests. Model-heavy checks run sequentially. Original paired trace is data/paired-1797714012766.jsonl. The newer trace belongs to the recheck and requires fresh labels. Never overwrite historical grades with new drafts.
 

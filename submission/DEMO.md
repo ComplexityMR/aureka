@@ -1,3 +1,13 @@
+# Measured AI walkthrough
+
+Use the AI startup in README first with a fresh authorized snapshot. The older deterministic walkthrough below uses a separate configuration. Keep the worker separate and never trigger a second sweep.
+
+1. Ask “Explain tenure diversification”. Inspect the evidence and any withheld claims. A generated partial response was observed. If the model abstains, show that state.
+2. Try “डीबीयू में शिकायत पंजीकरण और आधार में उंगलियों के निशान अपडेट की सुविधा है?” Inspect both original English excerpts.
+3. Ask “DBU kya hai?” then “Wahan staff assistance milegi?” Clear chat before the next example.
+4. Ask “How much is the colour printout for Find your Aadhaar?” Show the guarded source fallback. Use a synthetic balance question without identifiers for secure routing.
+5. Open the host demo, then show active versus staged counts in local admin. Keep tokens off screen. Use docs/QUALITY_RELEASE.md for scores and limitations. Earlier video and deterministic runs predate this AI build.
+
 # AU Navigator AI · Teams demonstration
 
 Use a local Windows checkout with Node 24 and a fresh approved index. From the project root, run the following in PowerShell. The optional embedding service is unnecessary for these examples.

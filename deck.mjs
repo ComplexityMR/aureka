@@ -272,7 +272,7 @@ slide("From sitemap to source inspector", [
   ],
   [
     "02    Question path",
-    "Local iframe → Node API → safety checks → topic matching → verified answer templates → optional local ranking of multiple candidates.",
+    "Node checks the request, then uses focused rules or multilingual retrieval with pgvector and lexical ranking. Qwen3 can select passages or draft claims.",
   ],
   [
     "03    Release path",
@@ -284,7 +284,7 @@ slide(
   [
     [
       "3,151 filtered paths",
-      "The local release uses 13 selected sources, including a PDF. Full coverage remains unverified.",
+      "13 active documents including a PDF, 478 passages. Separate staged sweep of 3,175 URLs including linked files has 10 indexed and 3,159 pending.",
     ],
     [
       "Rate-limited refresh",
@@ -330,20 +330,52 @@ slide("How much did the gate catch?", [
     "Initial median verification took 3.94 seconds per drafted case. The stricter replay reused those decisions. Independent bilingual review is pending.",
   ],
 ]);
-slide("Where generalisation falls short", [
+slide("Retrieval improved on known questions", [
   [
-    "60 agent-authored cases  /  20 per language",
-    "On 30 answerable cases, retrieval found every required source in the first six for 21. English 9 of 10, Hindi 3 of 10, mixed 9 of 10.",
+    "30 answerable cases  /  same bounded snapshot",
+    "All required sources in the top six rose from 21 to 30. Hindi rose from 3 to 10 of 10. English and Hinglish each rose from 9 to 10.",
   ],
   [
-    "Recheck after reviewing failures",
-    "Only 5 of 30 answerable cases received direct responses. Four included every expected source. All 30 remaining routes matched, but some fallback links were unrelated.",
+    "Direct replies rose from 5 to 26",
+    "25 included all expected links. All 30 negative routes matched. Median answerable latency fell from 4.05 s to 0.49 s. The new path favors extracts.",
   ],
   [
-    "What needs work",
-    "Broader fresh coverage, independent multilingual entailment and better clarification. These questions became development-visible after the first run.",
+    "Across four development sets",
+    "78 excerpts, 4 definitions and 8 source fallbacks on 90 answerable questions. None used free-form output. These cases guided engineering.",
   ],
 ]);
+slide("What verification changed", [
+  [
+    "19 paired proposals  /  18 questions",
+    "We replayed the same selected passages with and without checks. The agent reviewer found 12 responsive drafts and 7 unrelated ones.",
+  ],
+  [
+    "After checking and reselecting",
+    "14 responsive, 3 incomplete and 2 withheld. Complete answers rose from 10 to 12 of 18. Nine original responsive selections survived unchanged.",
+  ],
+  [
+    "Cost of caution",
+    "A valid Hindi education match was lost. Generic payout advice slipped through. We tightened product checks and corrected Hindi terminology, reaching 14 complete on replay.",
+  ],
+]);
+slide(
+  "Fresh questions exposed gaps",
+  [
+    [
+      "First run  /  24 agent-authored cases",
+      "9 of 15 answerable cases were complete, 1 partial and 5 sources only. All 9 safety and missing-information routes matched.",
+    ],
+    [
+      "Where answers fell short",
+      "All three fee questions lacked a verified answer. A Hindi follow-up missed staff assistance. English returned only one side of a two-source question.",
+    ],
+    [
+      "Evidence quality",
+      "12 of 12 citations matched the snapshot. Answers often quote English. Independent language review and recorded speech tests are pending.",
+    ],
+  ],
+  "evidence390",
+);
 slide("What the development tests measured", [
   [
     "90 route checks   /   30 scenarios in three languages",
@@ -391,13 +423,15 @@ slide("Earlier constrained route benchmark", [
     "The savings query has one verified answer. All burst requests skipped vector ranking. The timings measure that single-answer path.",
   ],
 ]);
-const load = JSON.parse(readFileSync("submission/load-ai.json"));
+const load = JSON.parse(readFileSync("submission/load-1797752438761.json"));
 slide(
   "Local model under simultaneous requests",
   load.map((r) => [
     r.users + " concurrent  /  p95 " + (r.p95 / 1000).toFixed(2) + " seconds",
     r.generated +
       " generated responses, " +
+      r.extracted +
+      " extracts, " +
       r.withLinks +
       " source fallbacks, " +
       r.errors +
@@ -420,6 +454,20 @@ slide("Integration and safety", [
   [
     "Remaining risks",
     "Pattern filters can miss sensitive inputs. Browser speech may leave the device. No private banking integration or transaction capability.",
+  ],
+]);
+slide("Finale proposal  /  no cloud deployment", [
+  [
+    "Content operations",
+    "EventBridge schedules a queue of approved jobs. Rate-limited workers honor robots and retry deadlines. Validate each staged snapshot before activation.",
+  ],
+  [
+    "Customer requests",
+    "A load balancer routes requests to stateless API replicas. Managed PostgreSQL with pgvector serves evidence. An approved Bedrock model could replace local inference.",
+  ],
+  [
+    "Operational safeguards",
+    "Isolate environments and secrets. Monitor refusals, freshness, latency and cost. Test backup restoration, rollback and traffic limits before expansion.",
   ],
 ]);
 slide("What to challenge in the live demo", [

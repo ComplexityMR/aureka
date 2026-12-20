@@ -1,3 +1,7 @@
+# Latest decision · 20 December 2026
+
+Verified GitHub bafd4256ee34381be43dfcb73630eb18da8221e7 following e019c11 and 59f5c6e. See QUALITY_RELEASE.md for latest gate decisions. V5 fresh 9 complete, one partial, five source-only of 15. 9/9 negative routes. No real voice or independent scoring. Deck rendered in local PowerPoint, 21 slides, no detected height overflow. Job 4 worker PID 27420 observed waiting. Next check staged progress and restrictions, then validate fresh data and review guarded table attribution before any numeric expansion. No submission.
+
 # Quality review after e019c11
 
 42 Node checks, verify-live snapshot 7, isolated admin, npm audit and Chrome AI exit 0 (741 ms two-source UI). Preserved historical scores. Run node quality-report.mjs and node span-review.mjs. Four development replays found all required URLs in top six for 86/90, 82 direct responses, 78 complete citation sets, 60/60 negative routes. No inference of accuracy from URLs. V4 paired quote review found 12/18 complete after verification vs 10/18 before. Corrected generic variant substitution and Hindi cyber terminology afterwards. Targeted rerun in submission/quality-v4-1797752600065.json. Fresh v5 frozen before first scoring. No live bank requests. Pending review and slides.

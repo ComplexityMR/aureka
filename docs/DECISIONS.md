@@ -21,3 +21,7 @@ Use narrow service-specific source patterns and multilingual summaries so the or
 Keep SQLite authoritative for crawler jobs and atomic activation. Mirror active documents as versioned chunks with URL, title, digest, timestamp, passage and 1024-dimensional embeddings in local PostgreSQL. Index in one transaction. Join search hits against validated active source references before prompting. Missing PG falls back to lexical. A rollback without a matching mirror requires reindexing for semantic search. No bulk source redistribution.
 
 Generation and assessment use separate stateless requests through an injectable interface. GPU cold-start timed out, so local Qwen3 1.7B runs CPU-only with 4096 tokens. No external provider is necessary. Omit arbitrary URLs and use integer passage references. The second pass was demonstrably over-permissive. A strict material-term check now vetoes unsupported wording. Preserve original paired failures. Do not lower thresholds merely to boost response count.
+
+## December quality checkpoint
+
+See [measured gates and failure analysis](QUALITY_RELEASE.md) for the current UC1 evidence, replacing earlier readiness estimates. Preserve the separate active and staged versions. On fresh authorized data use node quality.mjs quality-v5 with AI enabled for a timestamped development rerun. Run node quality-report.mjs and node span-review.mjs for frozen metrics. General discovery favors checked passages to reduce unsupported paraphrases. Free-form inference remains available. No full coverage or independent evaluation claim.
